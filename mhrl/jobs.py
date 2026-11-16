@@ -7,6 +7,9 @@ kinds:
   (2026-11-12) tune_static / tune_schedule accept "tune_seed" N: an independent rerun of the same
   tuner (other Sobol scramble, CRN draws, CMA seed); writes static_t<N>.json / schedule_<label>.json
   with label "sched<K>_t<N>", warm-started from static_t<N>; eval labels "static_t<N>", "sched<K>_t<N>".
+  (2026-11-16) the same for algo "ues" (ues_bridge tuners, identical seed derivation).
+  (2026-11-16) eval param "band" (mhrl/bands.py): extraction / confirmation / confirmation_regen,
+  results under cells/<cell>/<band>/; replay labels rpmed_/rpmedb_/rpyoke_/rpmean_ (mhrl/replay.py).
   tune_static  random (Sobol) search for the best constant action on training
                instances -> the "best fixed configuration" baseline (algo "ues":
                constant UES Action over the g12 knobs, ues_bridge.job_tune_static_ues)
@@ -242,9 +245,7 @@ def job_tune_static(p):
     from .algorithms import get_algorithm
 
     algo, fid, dim = p["algo"], int(p["fid"]), int(p["dim"])
-    if algo == "ues" and p.get("tune_seed") is not None:
-        raise ValueError("tune_seed is implemented for the mhrl engines only")
-    if algo == "ues":  # constant Action over the g12 knobs (mhrl/ues_bridge.py)
+    if algo == "ues":  # constant Action over the g12 knobs (mhrl/ues_bridge.py; tune_seed 2026-11-16)
         from .ues_bridge import job_tune_static_ues
         return job_tune_static_ues(p, settings()["workers"])
     n_cand = int(p.get("n_candidates", 128))
@@ -302,9 +303,7 @@ def job_tune_schedule(p):
     from .cmaes import CMAES
 
     algo, fid, dim = p["algo"], int(p["fid"]), int(p["dim"])
-    if algo == "ues" and p.get("tune_seed") is not None:
-        raise ValueError("tune_seed is implemented for the mhrl engines only")
-    if algo == "ues":  # open-loop K-phase schedule of UES Actions (mhrl/ues_bridge.py)
+    if algo == "ues":  # open-loop K-phase schedule of UES Actions (mhrl/ues_bridge.py; tune_seed 2026-11-16)
         from .ues_bridge import job_tune_schedule_ues
         return job_tune_schedule_ues(p, settings()["workers"])
     label = p.get("label", "sched3")

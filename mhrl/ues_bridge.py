@@ -323,8 +323,10 @@ def _run_one(args):
 def resolve(fid, dim, label):
     if label == "default":
         return {"type": "ref", "final_segment": "rest"}
-    if label == "static":
-        f = cell_dir("ues", fid, dim) / "static_best.json"
+    if label == "static" or label.startswith("static_t"):
+        # "static_t<N>" (2026-11-16): the UES tuner rerun with tune_seed N (static_t<N>.json)
+        f = cell_dir("ues", fid, dim) / ("static_best.json" if label == "static"
+                                         else f"{label}.json")
         return {"type": "static", "fields": json.loads(f.read_text())["fields"],
                 "final_segment": "rest"}
     if label.startswith("sched"):
@@ -467,10 +469,14 @@ def job_tune_static_ues(p, workers):
     budget = int(p.get("budget", BUDGET_FACTOR * dim))
     cont = tuple(k for k in CONTINUOUS if k.name in knobs)
     cat = next(c for c in CATEGORICAL if c.name == "c0_source")
-    rng = np.random.default_rng(1234 + fid)
+    # tune_seed (2026-11-16): an independent rerun, seeded exactly as jobs.job_tune_static does
+    # for the mhrl engines; None = the original stream (bit-identical), output static_best.json
+    ts = p.get("tune_seed")
+    rng = np.random.default_rng(1234 + fid if ts is None else [1234 + fid, int(ts)])
     ref = Action()
     cands = [{k.name: getattr(ref, k.name) for k in cont} | {cat.name: ref.c0_source}]
-    for u in qmc.Sobol(len(cont) + 1, scramble=True, seed=fid).random(n_cand):
+    sob_seed = fid if ts is None else fid + 100_003 * int(ts)
+    for u in qmc.Sobol(len(cont) + 1, scramble=True, seed=sob_seed).random(n_cand):
         cands.append(_decode_candidate(cont, cat, u))
 
     def evaluate(cl, n_runs):
@@ -498,7 +504,12 @@ def job_tune_static_ues(p, workers):
                       for i, s in zip(order, refine)],
            "screen_best": float(screen.min()), "screen_default": float(screen[0]),
            "budget": budget, "seconds": time.time() - t0}
-    (cell_dir("ues", fid, dim) / "static_best.json").write_text(json.dumps(out, indent=1))
+    if ts is None:
+        out_name = "static_best.json"
+    else:
+        out["tune_seed"] = int(ts)
+        out_name = f"static_t{int(ts)}.json"
+    (cell_dir("ues", fid, dim) / out_name).write_text(json.dumps(out, indent=1))
     ref_ref = float(refine[order.index(0)])
     return (f"ues static: picked cand {best} refine={float(np.min(refine)):.3f} "
             f"(REF={ref_ref:.3f}, default={best == 0})")
@@ -543,12 +554,18 @@ def job_tune_schedule_ues(p, workers):
     cont = tuple(k for k in CONTINUOUS if k.name in knobs)
     cat = next(c for c in CATEGORICAL if c.name == "c0_source")
     A = len(cont) + 1
-    rng = np.random.default_rng(4321 + 97 * fid + K)
+    # tune_seed (2026-11-16): as jobs.job_tune_schedule; warm start from static_t<N>.json
+    ts = p.get("tune_seed")
+    if ts is not None and not label.endswith(f"_t{int(ts)}"):
+        raise ValueError("a re-tuned schedule's label must end in _t<tune_seed>, e.g. sched3_t1")
+    rng = np.random.default_rng(4321 + 97 * fid + K if ts is None
+                                else [4321 + 97 * fid + K, int(ts)])
 
     ref = Action()
     ref_z = np.array([k.encode(getattr(ref, k.name)) for k in cont]
                      + [_cat_center(cat, ref.c0_source)])
-    sf = cell_dir("ues", fid, dim) / "static_best.json"
+    sf = cell_dir("ues", fid, dim) / ("static_best.json" if ts is None
+                                      else f"static_t{int(ts)}.json")
     if sf.exists():
         fs = json.loads(sf.read_text())["fields"]
         st_z = np.array([k.encode(fs[k.name]) for k in cont] + [_cat_center(cat, fs[cat.name])])
@@ -572,7 +589,8 @@ def job_tune_schedule_ues(p, workers):
                 res = pool.map(_run_one, tasks, chunksize=1)
         return np.array([r["score"] for r in res]).reshape(len(cands), n_runs).mean(axis=1)
 
-    es = CMAES(x0, sigma0, popsize=int(p.get("popsize", 12)), seed=fid * 10 + K)
+    es = CMAES(x0, sigma0, popsize=int(p.get("popsize", 12)),
+               seed=fid * 10 + K + (0 if ts is None else 100_003 * int(ts)))
     hist = []
     t0 = time.time()
     for g in range(gens):
@@ -595,6 +613,8 @@ def job_tune_schedule_ues(p, workers):
            "generations": gens, "runs": runs, "popsize": es.lam, "budget": budget,
            "train_runs_used": gens * es.lam * runs + len(finalists) * refine_runs,
            "seconds": time.time() - t0}
+    if ts is not None:
+        out["tune_seed"] = int(ts)
     (cell_dir("ues", fid, dim) / f"schedule_{label}.json").write_text(json.dumps(out, indent=1))
     return (f"ues {label}: picked {names[b]} refine={refine[b]:.3f} "
             f"(static_tiled={refine[1]:.3f}, ref={refine[2]:.3f})")
