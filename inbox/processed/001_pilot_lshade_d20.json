@@ -1,0 +1,370 @@
+{
+ "jobs": [
+  {
+   "key": "lshade/f08/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f08/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f08/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "lshade/f08/d20/tune_static"
+   ],
+   "priority": 102
+  },
+  {
+   "key": "lshade/f08/d20/train/ppo_lstm",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "variant": "ppo_lstm",
+    "timesteps": 1000000
+   },
+   "priority": 100
+  },
+  {
+   "key": "lshade/f08/d20/eval/ppo_lstm",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "label": "ppo_lstm"
+   },
+   "depends": [
+    "lshade/f08/d20/train/ppo_lstm"
+   ],
+   "priority": 101
+  },
+  {
+   "key": "lshade/f15/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f15/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f15/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "lshade/f15/d20/tune_static"
+   ],
+   "priority": 102
+  },
+  {
+   "key": "lshade/f15/d20/train/ppo_lstm",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "variant": "ppo_lstm",
+    "timesteps": 1000000
+   },
+   "priority": 100
+  },
+  {
+   "key": "lshade/f15/d20/eval/ppo_lstm",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "label": "ppo_lstm"
+   },
+   "depends": [
+    "lshade/f15/d20/train/ppo_lstm"
+   ],
+   "priority": 101
+  },
+  {
+   "key": "lshade/f17/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f17/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f17/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "lshade/f17/d20/tune_static"
+   ],
+   "priority": 102
+  },
+  {
+   "key": "lshade/f17/d20/train/ppo_lstm",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "variant": "ppo_lstm",
+    "timesteps": 1000000
+   },
+   "priority": 100
+  },
+  {
+   "key": "lshade/f17/d20/eval/ppo_lstm",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "label": "ppo_lstm"
+   },
+   "depends": [
+    "lshade/f17/d20/train/ppo_lstm"
+   ],
+   "priority": 101
+  },
+  {
+   "key": "lshade/f21/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f21/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f21/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "lshade/f21/d20/tune_static"
+   ],
+   "priority": 102
+  },
+  {
+   "key": "lshade/f21/d20/train/ppo_lstm",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "variant": "ppo_lstm",
+    "timesteps": 1000000
+   },
+   "priority": 100
+  },
+  {
+   "key": "lshade/f21/d20/eval/ppo_lstm",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "label": "ppo_lstm"
+   },
+   "depends": [
+    "lshade/f21/d20/train/ppo_lstm"
+   ],
+   "priority": 101
+  },
+  {
+   "key": "lshade/f22/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f22/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f22/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "lshade/f22/d20/tune_static"
+   ],
+   "priority": 102
+  },
+  {
+   "key": "lshade/f22/d20/train/ppo_lstm",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "variant": "ppo_lstm",
+    "timesteps": 1000000
+   },
+   "priority": 100
+  },
+  {
+   "key": "lshade/f22/d20/eval/ppo_lstm",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "label": "ppo_lstm"
+   },
+   "depends": [
+    "lshade/f22/d20/train/ppo_lstm"
+   ],
+   "priority": 101
+  },
+  {
+   "key": "lshade/f24/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f24/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20
+   },
+   "priority": 102
+  },
+  {
+   "key": "lshade/f24/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "lshade/f24/d20/tune_static"
+   ],
+   "priority": 102
+  },
+  {
+   "key": "lshade/f24/d20/train/ppo_lstm",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_lstm",
+    "timesteps": 1000000
+   },
+   "priority": 100
+  },
+  {
+   "key": "lshade/f24/d20/eval/ppo_lstm",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_lstm"
+   },
+   "depends": [
+    "lshade/f24/d20/train/ppo_lstm"
+   ],
+   "priority": 101
+  }
+ ]
+}

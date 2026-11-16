@@ -1,0 +1,109 @@
+{
+ "jobs": [
+  {
+   "key": "bipop/f16/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f16/d20/tune_static"
+   ],
+   "priority": 30
+  },
+  {
+   "key": "bipop/f16/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "bipop/f16/d20/train/ppo_res_v1"
+   ],
+   "priority": 31
+  },
+  {
+   "key": "bipop/f23/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 23,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f23/d20/tune_static"
+   ],
+   "priority": 30
+  },
+  {
+   "key": "bipop/f23/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 23,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "bipop/f23/d20/train/ppo_res_v1"
+   ],
+   "priority": 31
+  },
+  {
+   "key": "bipop/f24/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f24/d20/tune_static"
+   ],
+   "priority": 30
+  },
+  {
+   "key": "bipop/f24/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "bipop/f24/d20/train/ppo_res_v1"
+   ],
+   "priority": 31
+  }
+ ]
+}

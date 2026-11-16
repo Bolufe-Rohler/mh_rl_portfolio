@@ -1,0 +1,73 @@
+{
+ "rule": "A function is 'strongly solved' and archived when arms of at least two different algorithm FAMILIES each solve 60/60 test runs (success rate 1.0, error <= 1e-8, budget 10^4*D). Any arm counts (default, static, schedule, RL). Archived = no new tuning or RL arms; results are kept and stay in the portfolio tables; new algorithms still get eval/default there (port check, algorithm-selection data). Antonio, 2026-11-02.",
+ "families": {
+  "DE": [
+   "lshade",
+   "jso"
+  ],
+  "CMA-ES": [
+   "bipop",
+   "bipopa",
+   "lqcma"
+  ],
+  "UES": [
+   "ues"
+  ]
+ },
+ "families_note": "UES-CMA-ES is its own family (confirmed by Antonio 2026-11-02).",
+ "archived": {
+  "bbob_d20": {
+   "fids": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17
+   ],
+   "date": "2026-11-02"
+  },
+  "cec22_d20": {
+   "fids": [
+    1001,
+    1003,
+    1005
+   ],
+   "date": "2026-11-06",
+   "note": "F1 Zakharov, F3 Schaffer F7, F5 Levy: DE (lshade, jso) and CMA-ES (bipop, bipopa) arms each 60/60 on the official instance. UES gets eval/default only there."
+  }
+ },
+ "active": {
+  "bbob_d20": [
+   3,
+   4,
+   15,
+   16,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "cec22_d20": [
+   1002,
+   1004,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012
+  ]
+ }
+}

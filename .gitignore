@@ -1,0 +1,11 @@
+# Kept on the desktop only (too large for plain git, > 1 GB): trained models and checkpoints
+models/
+# Machine-local state and environments
+.venv/
+state/
+exports/
+__pycache__/
+*.pyc
+*.tmp
+# Original zip of external/uescmaes-rl (the unpacked copy is tracked)
+uescmaes-rl-main.zip

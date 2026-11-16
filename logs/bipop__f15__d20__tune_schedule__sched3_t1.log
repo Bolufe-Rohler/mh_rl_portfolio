@@ -1,0 +1,14 @@
+
+===== 2026-11-12 09:58:19 attempt 1 =====
+[job] bipop/f15/d20/tune_schedule/sched3_t1 kind=tune_schedule params={'algo': 'bipop', 'fid': 15, 'dim': 20, 'label': 'sched3_t1', 'phases': 3, 'tune_seed': 1}
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:201: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(x, axis, dtype, out, keepdims=keepdims, where=where)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+[job] finished in 238s: sched3_t1: picked best_seen_1 refine=-7.947 (static_tiled=-4.403, default=-1.118)

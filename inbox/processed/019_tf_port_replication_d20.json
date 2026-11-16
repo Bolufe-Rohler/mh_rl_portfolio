@@ -1,0 +1,328 @@
+{
+ "jobs": [
+  {
+   "key": "bipop/f16/d20/train/ppo_res_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_res_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0
+   },
+   "priority": 56
+  },
+  {
+   "key": "bipop/f16/d20/eval/ppo_res_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_tf"
+   },
+   "priority": 57,
+   "depends": [
+    "bipop/f16/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipop/f16/d20/eval/ppo_res_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_tf_stoch"
+   },
+   "priority": 57,
+   "depends": [
+    "bipop/f16/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/train/ppo_res_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "variant": "ppo_res_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0
+   },
+   "priority": 56
+  },
+  {
+   "key": "bipopa/f18/d20/eval/ppo_res_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_res_tf"
+   },
+   "priority": 57,
+   "depends": [
+    "bipopa/f18/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/eval/ppo_res_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_res_tf_stoch"
+   },
+   "priority": 57,
+   "depends": [
+    "bipopa/f18/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "lshade/f03/d20/train/ppo_res_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "lshade",
+    "fid": 3,
+    "dim": 20,
+    "variant": "ppo_res_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0
+   },
+   "priority": 55
+  },
+  {
+   "key": "lshade/f03/d20/eval/ppo_res_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_res_tf"
+   },
+   "priority": 56,
+   "depends": [
+    "lshade/f03/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "lshade/f03/d20/eval/ppo_res_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_res_tf_stoch"
+   },
+   "priority": 56,
+   "depends": [
+    "lshade/f03/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f22/d20/train/ppo_res_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 22,
+    "dim": 20,
+    "variant": "ppo_res_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0
+   },
+   "priority": 54
+  },
+  {
+   "key": "bipopa/f22/d20/eval/ppo_res_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 22,
+    "dim": 20,
+    "label": "ppo_res_tf"
+   },
+   "priority": 55,
+   "depends": [
+    "bipopa/f22/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f22/d20/eval/ppo_res_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 22,
+    "dim": 20,
+    "label": "ppo_res_tf_stoch"
+   },
+   "priority": 55,
+   "depends": [
+    "bipopa/f22/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipop/f20/d20/train/ppo_res_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 20,
+    "dim": 20,
+    "variant": "ppo_res_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0
+   },
+   "priority": 54
+  },
+  {
+   "key": "bipop/f20/d20/eval/ppo_res_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 20,
+    "dim": 20,
+    "label": "ppo_res_tf"
+   },
+   "priority": 55,
+   "depends": [
+    "bipop/f20/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipop/f20/d20/eval/ppo_res_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 20,
+    "dim": 20,
+    "label": "ppo_res_tf_stoch"
+   },
+   "priority": 55,
+   "depends": [
+    "bipop/f20/d20/train/ppo_res_tf"
+   ]
+  },
+  {
+   "key": "bipop/f16/d20/train/ppo_res_s3_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_res_s3_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "obs_stack": 3
+   },
+   "priority": 53
+  },
+  {
+   "key": "bipop/f16/d20/eval/ppo_res_s3_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_s3_tf"
+   },
+   "priority": 54,
+   "depends": [
+    "bipop/f16/d20/train/ppo_res_s3_tf"
+   ]
+  },
+  {
+   "key": "bipop/f16/d20/eval/ppo_res_s3_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_s3_tf_stoch"
+   },
+   "priority": 54,
+   "depends": [
+    "bipop/f16/d20/train/ppo_res_s3_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/train/ppo_res_s3_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "variant": "ppo_res_s3_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "obs_stack": 3
+   },
+   "priority": 53
+  },
+  {
+   "key": "bipopa/f18/d20/eval/ppo_res_s3_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_res_s3_tf"
+   },
+   "priority": 54,
+   "depends": [
+    "bipopa/f18/d20/train/ppo_res_s3_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/eval/ppo_res_s3_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_res_s3_tf_stoch"
+   },
+   "priority": 54,
+   "depends": [
+    "bipopa/f18/d20/train/ppo_res_s3_tf"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "algo": "ues",
+ "fid": 5,
+ "dim": 20,
+ "knobs": [
+  "segment_budget_frac",
+  "fe_fraction_ues",
+  "c_rel",
+  "alpha_start",
+  "step_ratio",
+  "gamma",
+  "sigma0_k",
+  "lambda_mult",
+  "init_radius",
+  "c0_source"
+ ],
+ "fields": {
+  "segment_budget_frac": 0.08,
+  "fe_fraction_ues": 0.6,
+  "alpha_start": 0.1,
+  "gamma": 2.0,
+  "c_rel": 0.5,
+  "step_ratio": 2.0,
+  "init_radius": 0.2,
+  "sigma0_k": 100.0,
+  "lambda_mult": 1.0,
+  "c0_source": "retained"
+ },
+ "best_is_default": true,
+ "refine": [
+  {
+   "fields": {
+    "segment_budget_frac": 0.08,
+    "fe_fraction_ues": 0.6,
+    "alpha_start": 0.1,
+    "gamma": 2.0,
+    "c_rel": 0.5,
+    "step_ratio": 2.0,
+    "init_radius": 0.2,
+    "sigma0_k": 100.0,
+    "lambda_mult": 1.0,
+    "c0_source": "retained"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 0
+  },
+  {
+   "fields": {
+    "segment_budget_frac": 0.38618404923006894,
+    "fe_fraction_ues": 0.2368540344759822,
+    "alpha_start": 0.07794861201875768,
+    "gamma": 3.428738737013191,
+    "c_rel": 0.3489821189015145,
+    "step_ratio": 1.7716813627630472,
+    "init_radius": 0.4043709021061659,
+    "sigma0_k": 73.55660388129114,
+    "lambda_mult": 0.7366404151543975,
+    "c0_source": "ues_population_empirical"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 1
+  },
+  {
+   "fields": {
+    "segment_budget_frac": 0.17362685091793534,
+    "fe_fraction_ues": 0.5889833392575383,
+    "alpha_start": 0.046593173046434726,
+    "gamma": 0.7864454388618469,
+    "c_rel": 0.11043604449286615,
+    "step_ratio": 3.3986271722242236,
+    "init_radius": 0.6417076475918293,
+    "sigma0_k": 57.30681138764072,
+    "lambda_mult": 3.7321425350382924,
+    "c0_source": "retained"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 2
+  },
+  {
+   "fields": {
+    "segment_budget_frac": 0.04013093966990709,
+    "fe_fraction_ues": 0.4594407398253679,
+    "alpha_start": 0.4326804965714914,
+    "gamma": 3.922695262823254,
+    "c_rel": 0.09579915995356118,
+    "step_ratio": 3.0021773232147098,
+    "init_radius": 0.234999755397439,
+    "sigma0_k": 16.79893257611007,
+    "lambda_mult": 2.514656698331237,
+    "c0_source": "retained"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 3
+  },
+  {
+   "fields": {
+    "segment_budget_frac": 0.5513967745192349,
+    "fe_fraction_ues": 0.8748781345784664,
+    "alpha_start": 0.013648036605110688,
+    "gamma": 2.54578725900501,
+    "c_rel": 0.5849822788245802,
+    "step_ratio": 1.4649660680443048,
+    "init_radius": 0.9996773898601532,
+    "sigma0_k": 245.09323434501667,
+    "lambda_mult": 2.0105859339237213,
+    "c0_source": "identity"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 4
+  },
+  {
+   "fields": {
+    "segment_budget_frac": 0.46001789733767506,
+    "fe_fraction_ues": 0.26431593392044306,
+    "alpha_start": 0.037973218656065864,
+    "gamma": 2.1669797096401453,
+    "c_rel": 0.7902903937093603,
+    "step_ratio": 2.4481172123923898,
+    "init_radius": 0.06814910098910332,
+    "sigma0_k": 14.785196977430042,
+    "lambda_mult": 2.7739709592424333,
+    "c0_source": "identity"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 5
+  },
+  {
+   "fields": {
+    "segment_budget_frac": 0.0932832028530538,
+    "fe_fraction_ues": 0.9133280804380774,
+    "alpha_start": 0.16019417223856755,
+    "gamma": 4.578285324852914,
+    "c_rel": 0.059153117305260725,
+    "step_ratio": 3.8933396227657795,
+    "init_radius": 0.8229991253465414,
+    "sigma0_k": 353.1073411181838,
+    "lambda_mult": 1.7504241238348186,
+    "c0_source": "ues_population_empirical"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 6
+  },
+  {
+   "fields": {
+    "segment_budget_frac": 0.2634490745700896,
+    "fe_fraction_ues": 0.04134620726108551,
+    "alpha_start": 0.018349859123388348,
+    "gamma": 1.5370673732832074,
+    "c_rel": 0.20961205358532867,
+    "step_ratio": 2.6941382326185703,
+    "init_radius": 0.2924509271979332,
+    "sigma0_k": 174.05178890027736,
+    "lambda_mult": 0.9959412203170359,
+    "c0_source": "identity"
+   },
+   "score_mean": -8.96780015625,
+   "cand": 7
+  }
+ ],
+ "screen_best": -8.967926250000001,
+ "screen_default": -8.967926250000001,
+ "budget": 200000,
+ "seconds": 133.3510160446167
+}

@@ -1,0 +1,502 @@
+{
+ "algo": "lshade",
+ "fid": 21,
+ "dim": 20,
+ "label": "ppo_lstm",
+ "controller": {
+  "type": "rppo",
+  "path": "/home/aboluferohler/Desktop/MH-RL portfolio/models/lshade_f21_d20/ppo_lstm/model.zip"
+ },
+ "budget_factor": 10000,
+ "n_intervals": 50,
+ "n_runs": 60,
+ "score_mean": -6.710693151449371,
+ "score_median": -8.5703225,
+ "success_rate": 0.7666666666666667,
+ "final_log_err_mean": -6.318924818116037,
+ "final_log_err_median": -8.0,
+ "runs": [
+  {
+   "iid": 1,
+   "seed": 100000,
+   "score": -8.60486,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 79028
+  },
+  {
+   "iid": 1,
+   "seed": 100001,
+   "score": -8.60341,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 79318
+  },
+  {
+   "iid": 1,
+   "seed": 100002,
+   "score": -8.59725,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 80550
+  },
+  {
+   "iid": 1,
+   "seed": 100003,
+   "score": -8.114045,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 177191
+  },
+  {
+   "iid": 2,
+   "seed": 200000,
+   "score": 0.2872956154618153,
+   "final_log_err": 0.2872956154618153,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 2,
+   "seed": 200001,
+   "score": -8.547595,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 90481
+  },
+  {
+   "iid": 2,
+   "seed": 200002,
+   "score": 0.2560003942965934,
+   "final_log_err": 0.2560003942965934,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 2,
+   "seed": 200003,
+   "score": -8.05402,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 189196
+  },
+  {
+   "iid": 3,
+   "seed": 300000,
+   "score": -8.58451,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 83098
+  },
+  {
+   "iid": 3,
+   "seed": 300001,
+   "score": -8.586925,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 82615
+  },
+  {
+   "iid": 3,
+   "seed": 300002,
+   "score": -8.11032,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 177936
+  },
+  {
+   "iid": 3,
+   "seed": 300003,
+   "score": -8.11655,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 176690
+  },
+  {
+   "iid": 4,
+   "seed": 400000,
+   "score": -8.592565,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 81487
+  },
+  {
+   "iid": 4,
+   "seed": 400001,
+   "score": -8.59758,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 80484
+  },
+  {
+   "iid": 4,
+   "seed": 400002,
+   "score": -0.1599837163893799,
+   "final_log_err": -0.1599837163893799,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 4,
+   "seed": 400003,
+   "score": -8.129765,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 174047
+  },
+  {
+   "iid": 5,
+   "seed": 500000,
+   "score": -0.1599837163893219,
+   "final_log_err": -0.1599837163893219,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 5,
+   "seed": 500001,
+   "score": -6.555761812911557,
+   "final_log_err": -6.555761812911557,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 5,
+   "seed": 500002,
+   "score": -8.568235,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 86353
+  },
+  {
+   "iid": 5,
+   "seed": 500003,
+   "score": -8.566355,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 86729
+  },
+  {
+   "iid": 6,
+   "seed": 600000,
+   "score": 0.25600039429660754,
+   "final_log_err": 0.25600039429660754,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 6,
+   "seed": 600001,
+   "score": 0.19396171696554382,
+   "final_log_err": 0.19396171696554382,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 6,
+   "seed": 600002,
+   "score": 0.25600039429660754,
+   "final_log_err": 0.25600039429660754,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 6,
+   "seed": 600003,
+   "score": -5.222961557708942,
+   "final_log_err": -5.222961557708942,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 7,
+   "seed": 700000,
+   "score": -0.031518270622708615,
+   "final_log_err": -0.031518270622708615,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 7,
+   "seed": 700001,
+   "score": -0.031518270622708615,
+   "final_log_err": -0.031518270622708615,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 7,
+   "seed": 700002,
+   "score": -8.56831,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 86338
+  },
+  {
+   "iid": 7,
+   "seed": 700003,
+   "score": -0.031518270622708615,
+   "final_log_err": -0.031518270622708615,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 8,
+   "seed": 800000,
+   "score": -8.59,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 82000
+  },
+  {
+   "iid": 8,
+   "seed": 800001,
+   "score": -8.6161,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 76780
+  },
+  {
+   "iid": 8,
+   "seed": 800002,
+   "score": -8.607215,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 78557
+  },
+  {
+   "iid": 8,
+   "seed": 800003,
+   "score": -8.60163,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 79674
+  },
+  {
+   "iid": 9,
+   "seed": 900000,
+   "score": -0.0315182706227053,
+   "final_log_err": -0.0315182706227053,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 9,
+   "seed": 900001,
+   "score": -8.066885,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 186623
+  },
+  {
+   "iid": 9,
+   "seed": 900002,
+   "score": -8.569984999999999,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 86003
+  },
+  {
+   "iid": 9,
+   "seed": 900003,
+   "score": -8.54923,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 90154
+  },
+  {
+   "iid": 10,
+   "seed": 1000000,
+   "score": -8.534015,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 93197
+  },
+  {
+   "iid": 10,
+   "seed": 1000001,
+   "score": -8.57066,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 85868
+  },
+  {
+   "iid": 10,
+   "seed": 1000002,
+   "score": -8.56783,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 86434
+  },
+  {
+   "iid": 10,
+   "seed": 1000003,
+   "score": -0.15998371638935757,
+   "final_log_err": -0.15998371638935757,
+   "solved": false,
+   "nfe": 200000
+  },
+  {
+   "iid": 11,
+   "seed": 1100000,
+   "score": -8.628805,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 74239
+  },
+  {
+   "iid": 11,
+   "seed": 1100001,
+   "score": -8.62613,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 74774
+  },
+  {
+   "iid": 11,
+   "seed": 1100002,
+   "score": -8.63144,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 73712
+  },
+  {
+   "iid": 11,
+   "seed": 1100003,
+   "score": -8.621535,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 75693
+  },
+  {
+   "iid": 12,
+   "seed": 1200000,
+   "score": -8.15869,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 168262
+  },
+  {
+   "iid": 12,
+   "seed": 1200001,
+   "score": -8.587625,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 82475
+  },
+  {
+   "iid": 12,
+   "seed": 1200002,
+   "score": -8.59137,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 81726
+  },
+  {
+   "iid": 12,
+   "seed": 1200003,
+   "score": -8.58449,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 83102
+  },
+  {
+   "iid": 13,
+   "seed": 1300000,
+   "score": -8.59718,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 80564
+  },
+  {
+   "iid": 13,
+   "seed": 1300001,
+   "score": -8.57126,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 85748
+  },
+  {
+   "iid": 13,
+   "seed": 1300002,
+   "score": -8.592245,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 81551
+  },
+  {
+   "iid": 13,
+   "seed": 1300003,
+   "score": -8.606595,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 78681
+  },
+  {
+   "iid": 14,
+   "seed": 1400000,
+   "score": -8.624885,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 75023
+  },
+  {
+   "iid": 14,
+   "seed": 1400001,
+   "score": -8.61304,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 77392
+  },
+  {
+   "iid": 14,
+   "seed": 1400002,
+   "score": -8.59672,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 80656
+  },
+  {
+   "iid": 14,
+   "seed": 1400003,
+   "score": -8.1579,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 168420
+  },
+  {
+   "iid": 15,
+   "seed": 1500000,
+   "score": -8.6207,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 75860
+  },
+  {
+   "iid": 15,
+   "seed": 1500001,
+   "score": -8.630615,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 73877
+  },
+  {
+   "iid": 15,
+   "seed": 1500002,
+   "score": -8.621315,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 75737
+  },
+  {
+   "iid": 15,
+   "seed": 1500003,
+   "score": -8.627715,
+   "final_log_err": -8.0,
+   "solved": true,
+   "nfe": 74457
+  }
+ ],
+ "seconds": 4.432504653930664,
+ "finished": "2026-10-27 18:31:51"
+}

@@ -1,0 +1,114 @@
+
+===== 2026-11-12 11:52:49 attempt 1 =====
+[job] bipop/synth_f07/d20/tune_schedule/sched3_t2 kind=tune_schedule params={'algo': 'bipop', 'fid': 2007, 'dim': 20, 'label': 'sched3_t2', 'phases': 3, 'tune_seed': 2}
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:61: RuntimeWarning: overflow encountered in power
+  return np.where(pos, xp ** (1.0 + beta * e * np.sqrt(xp)), x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: invalid value encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: invalid value encountered in cos
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:61: RuntimeWarning: overflow encountered in power
+  return np.where(pos, xp ** (1.0 + beta * e * np.sqrt(xp)), x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: invalid value encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: invalid value encountered in cos
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:61: RuntimeWarning: overflow encountered in power
+  return np.where(pos, xp ** (1.0 + beta * e * np.sqrt(xp)), x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: invalid value encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: invalid value encountered in cos
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: overflow encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:61: RuntimeWarning: overflow encountered in power
+  return np.where(pos, xp ** (1.0 + beta * e * np.sqrt(xp)), x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: invalid value encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:61: RuntimeWarning: overflow encountered in power
+  return np.where(pos, xp ** (1.0 + beta * e * np.sqrt(xp)), x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: invalid value encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: invalid value encountered in cos
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:61: RuntimeWarning: overflow encountered in power
+  return np.where(pos, xp ** (1.0 + beta * e * np.sqrt(xp)), x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: invalid value encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: invalid value encountered in cos
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: overflow encountered in multiply
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: overflow encountered in multiply
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:61: RuntimeWarning: overflow encountered in power
+  return np.where(pos, xp ** (1.0 + beta * e * np.sqrt(xp)), x)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: invalid value encountered in matmul
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:85: RuntimeWarning: invalid value encountered in cos
+  return 10.0 * (d - np.sum(np.cos(2 * np.pi * z), axis=-1)) + np.sum(z * z, axis=-1)
+/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/synth.py:128: RuntimeWarning: overflow encountered in multiply
+  return ((u @ self.Q.T) * self.L) @ self.R.T
+[job] finished in 420s: sched3_t2: picked best_seen_2 refine=-7.681 (static_tiled=-2.633, default=-1.252)

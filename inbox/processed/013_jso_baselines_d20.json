@@ -1,0 +1,1636 @@
+{
+ "jobs": [
+  {
+   "key": "jso/f01/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 1,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f01/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 1,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f01/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 1,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f01/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f01/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 1,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f01/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f01/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 1,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f01/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f02/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 2,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f02/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 2,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f02/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 2,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f02/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f02/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 2,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f02/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f02/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 2,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f02/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f03/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 3,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f03/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 3,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f03/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 3,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f03/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f03/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 3,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f03/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f03/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 3,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f03/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f04/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 4,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f04/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 4,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f04/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 4,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f04/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f04/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 4,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f04/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f04/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 4,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f04/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f05/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 5,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f05/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 5,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f05/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 5,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f05/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f05/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 5,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f05/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f05/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 5,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f05/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f06/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 6,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f06/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 6,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f06/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 6,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f06/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f06/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 6,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f06/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f06/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 6,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f06/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f07/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 7,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f07/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 7,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f07/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 7,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f07/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f07/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 7,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f07/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f07/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 7,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f07/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f08/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 8,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f08/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 8,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f08/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 8,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f08/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f08/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 8,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f08/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f08/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 8,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f08/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f09/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 9,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f09/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 9,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f09/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 9,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f09/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f09/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 9,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f09/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f09/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 9,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f09/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f10/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 10,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f10/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 10,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f10/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 10,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f10/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f10/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 10,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f10/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f10/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 10,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f10/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f11/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 11,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f11/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 11,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f11/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 11,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f11/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f11/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 11,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f11/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f11/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 11,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f11/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f12/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 12,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f12/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 12,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f12/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 12,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f12/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f12/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 12,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f12/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f12/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 12,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f12/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f13/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 13,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f13/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 13,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f13/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 13,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f13/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f13/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 13,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f13/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f13/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 13,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f13/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f14/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 14,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f14/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 14,
+    "dim": 20
+   },
+   "priority": 33
+  },
+  {
+   "key": "jso/f14/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 14,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f14/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f14/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 14,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f14/d20/tune_static"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f14/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 14,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f14/d20/tune_schedule/sched3"
+   ],
+   "priority": 33
+  },
+  {
+   "key": "jso/f15/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 15,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f15/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 15,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f15/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 15,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f15/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f15/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 15,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f15/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f15/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 15,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f15/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f16/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 16,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f16/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 16,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f16/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 16,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f16/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f16/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 16,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f16/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f16/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 16,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f16/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f17/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 17,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f17/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 17,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f17/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 17,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f17/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f17/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 17,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f17/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f17/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 17,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f17/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f18/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 18,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f18/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 18,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f18/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 18,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f18/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f18/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 18,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f18/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f18/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 18,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f18/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f19/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 19,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f19/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 19,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f19/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 19,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f19/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f19/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 19,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f19/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f19/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 19,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f19/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f20/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 20,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f20/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 20,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f20/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 20,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f20/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f20/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 20,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f20/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f20/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 20,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f20/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f21/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 21,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f21/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 21,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f21/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 21,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f21/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f21/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 21,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f21/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f21/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 21,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f21/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f22/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 22,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f22/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 22,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f22/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 22,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f22/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f22/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 22,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f22/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f22/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 22,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f22/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f23/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 23,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f23/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 23,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f23/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 23,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f23/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f23/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 23,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f23/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f23/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 23,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f23/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f24/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 24,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f24/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "jso",
+    "fid": 24,
+    "dim": 20
+   },
+   "priority": 34
+  },
+  {
+   "key": "jso/f24/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 24,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "jso/f24/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f24/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "jso",
+    "fid": 24,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3,
+    "generations": 30,
+    "runs": 8,
+    "refine_runs": 32,
+    "popsize": 12
+   },
+   "depends": [
+    "jso/f24/d20/tune_static"
+   ],
+   "priority": 34
+  },
+  {
+   "key": "jso/f24/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 24,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "depends": [
+    "jso/f24/d20/tune_schedule/sched3"
+   ],
+   "priority": 34
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+
+===== 2026-11-12 08:15:56 attempt 1 =====
+[job] bipopa/f22/d20/train/ppo_res_tf_s1 kind=train_tf params={'algo': 'bipopa', 'fid': 22, 'dim': 20, 'variant': 'ppo_res_tf_s1', 'updates': 600, 'episodes_per_update': 32, 'base': 'static', 'reward_mode': 'score', 'action_scale': 1.0, 'log_std_init': -1.0, 'seed': 1}
+Traceback (most recent call last):
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/run_job.py", line 33, in main
+    msg = jobs.run(job) or ""
+          ^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 409, in run
+    return KINDS[job["kind"]](job.get("params", {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 371, in job_train_tf
+    return _t(p)
+           ^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/tfppo.py", line 151, in job_train_tf
+    raise ValueError("TF RL labels must end in '_tf' (never reuse a PyTorch label)")
+ValueError: TF RL labels must end in '_tf' (never reuse a PyTorch label)
+
+===== 2026-11-12 08:16:02 attempt 2 =====
+[job] bipopa/f22/d20/train/ppo_res_tf_s1 kind=train_tf params={'algo': 'bipopa', 'fid': 22, 'dim': 20, 'variant': 'ppo_res_tf_s1', 'updates': 600, 'episodes_per_update': 32, 'base': 'static', 'reward_mode': 'score', 'action_scale': 1.0, 'log_std_init': -1.0, 'seed': 1}
+Traceback (most recent call last):
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/run_job.py", line 33, in main
+    msg = jobs.run(job) or ""
+          ^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 409, in run
+    return KINDS[job["kind"]](job.get("params", {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 371, in job_train_tf
+    return _t(p)
+           ^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/tfppo.py", line 151, in job_train_tf
+    raise ValueError("TF RL labels must end in '_tf' (never reuse a PyTorch label)")
+ValueError: TF RL labels must end in '_tf' (never reuse a PyTorch label)
+
+===== 2026-11-12 08:16:08 attempt 3 =====
+[job] bipopa/f22/d20/train/ppo_res_tf_s1 kind=train_tf params={'algo': 'bipopa', 'fid': 22, 'dim': 20, 'variant': 'ppo_res_tf_s1', 'updates': 600, 'episodes_per_update': 32, 'base': 'static', 'reward_mode': 'score', 'action_scale': 1.0, 'log_std_init': -1.0, 'seed': 1}
+Traceback (most recent call last):
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/run_job.py", line 33, in main
+    msg = jobs.run(job) or ""
+          ^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 409, in run
+    return KINDS[job["kind"]](job.get("params", {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 371, in job_train_tf
+    return _t(p)
+           ^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/tfppo.py", line 151, in job_train_tf
+    raise ValueError("TF RL labels must end in '_tf' (never reuse a PyTorch label)")
+ValueError: TF RL labels must end in '_tf' (never reuse a PyTorch label)

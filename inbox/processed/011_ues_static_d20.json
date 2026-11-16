@@ -1,0 +1,580 @@
+{
+ "jobs": [
+  {
+   "key": "ues/f15/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 15,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f15/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 15,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f15/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f16/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 16,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f16/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 16,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f16/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f17/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 17,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f17/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 17,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f17/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f18/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 18,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f18/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 18,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f18/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f19/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 19,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f19/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 19,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f19/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f20/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 20,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f20/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 20,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f20/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f21/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 21,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f21/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 21,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f21/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f22/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 22,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f22/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 22,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f22/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f23/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 23,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f23/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 23,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f23/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f24/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 24,
+    "dim": 20
+   },
+   "priority": 66
+  },
+  {
+   "key": "ues/f24/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 24,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f24/d20/tune_static"
+   ],
+   "priority": 66
+  },
+  {
+   "key": "ues/f01/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f01/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f01/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f02/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 2,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f02/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f02/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f03/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f03/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f03/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f04/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 4,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f04/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 4,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f04/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f05/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 5,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f05/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 5,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f05/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f06/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 6,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f06/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 6,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f06/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f07/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 7,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f07/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 7,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f07/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f08/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 8,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f08/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 8,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f08/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f09/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 9,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f09/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 9,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f09/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f10/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 10,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f10/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 10,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f10/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f11/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 11,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f11/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 11,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f11/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f12/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 12,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f12/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 12,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f12/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f13/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 13,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f13/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 13,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f13/d20/tune_static"
+   ],
+   "priority": 45
+  },
+  {
+   "key": "ues/f14/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 14,
+    "dim": 20
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/f14/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 14,
+    "dim": 20,
+    "label": "static"
+   },
+   "depends": [
+    "ues/f14/d20/tune_static"
+   ],
+   "priority": 45
+  }
+ ]
+}

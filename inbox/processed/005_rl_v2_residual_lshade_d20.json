@@ -1,0 +1,1588 @@
+{
+ "jobs": [
+  {
+   "key": "lshade/f01/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 1,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f01/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f01/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f01/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f01/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 1,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f01/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f01/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f02/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 2,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f02/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f02/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 2,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f02/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f02/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 2,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f02/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 2,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f02/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f03/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 3,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f03/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f03/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f03/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f03/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 3,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f03/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f03/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f04/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 4,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f04/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f04/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 4,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f04/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f04/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 4,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f04/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 4,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f04/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f05/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 5,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f05/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f05/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 5,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f05/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f05/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 5,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f05/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 5,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f05/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f06/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 6,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f06/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f06/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 6,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f06/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f06/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 6,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f06/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 6,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f06/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f07/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 7,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f07/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f07/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 7,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f07/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f07/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 7,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f07/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 7,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f07/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f08/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f08/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f08/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f08/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f08/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f08/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 8,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f08/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f09/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 9,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f09/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f09/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 9,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f09/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f09/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 9,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f09/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 9,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f09/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f10/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 10,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f10/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f10/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 10,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f10/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f10/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 10,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f10/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 10,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f10/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f11/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 11,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f11/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f11/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 11,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f11/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f11/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 11,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f11/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 11,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f11/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f12/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 12,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f12/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f12/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 12,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f12/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f12/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 12,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f12/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 12,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f12/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f13/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 13,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f13/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f13/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 13,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f13/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f13/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 13,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f13/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 13,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f13/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f14/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 14,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f14/d20/tune_static"
+   ],
+   "priority": 41
+  },
+  {
+   "key": "lshade/f14/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 14,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f14/d20/train/ppo_res_v1"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f14/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 14,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 40
+  },
+  {
+   "key": "lshade/f14/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 14,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f14/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 42
+  },
+  {
+   "key": "lshade/f15/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f15/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f15/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f15/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f15/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f15/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 15,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f15/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f16/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f16/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f16/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f16/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f16/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f16/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f16/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f17/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f17/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f17/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f17/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f17/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f17/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 17,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f17/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f18/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 18,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f18/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f18/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f18/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f18/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 18,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f18/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f18/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f19/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 19,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f19/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f19/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 19,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f19/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f19/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 19,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f19/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 19,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f19/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f20/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 20,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f20/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f20/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 20,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f20/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f20/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 20,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f20/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 20,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f20/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f21/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f21/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f21/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f21/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f21/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f21/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 21,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f21/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f22/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f22/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f22/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f22/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f22/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f22/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 22,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f22/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f23/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 23,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f23/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f23/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 23,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f23/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f23/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 23,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f23/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 23,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f23/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f24/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "lshade/f24/d20/tune_static"
+   ],
+   "priority": 61
+  },
+  {
+   "key": "lshade/f24/d20/eval/ppo_res_v1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_res_v1"
+   },
+   "depends": [
+    "lshade/f24/d20/train/ppo_res_v1"
+   ],
+   "priority": 62
+  },
+  {
+   "key": "lshade/f24/d20/train/ppo_lstm_v2",
+   "kind": "train_rl",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_lstm_v2",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [],
+   "priority": 60
+  },
+  {
+   "key": "lshade/f24/d20/eval/ppo_lstm_v2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_lstm_v2"
+   },
+   "depends": [
+    "lshade/f24/d20/train/ppo_lstm_v2"
+   ],
+   "priority": 62
+  }
+ ]
+}

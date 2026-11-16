@@ -1,0 +1,964 @@
+{
+ "jobs": [
+  {
+   "key": "bipop/f15/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/f15/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f15/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f15/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f15/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f18/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 18,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/f18/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f18/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f18/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 18,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f18/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f19/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 19,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/f19/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 19,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f19/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f19/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 19,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f19/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f21/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 21,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/f21/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 21,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f21/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f21/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 21,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f21/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f22/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 22,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/f22/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 22,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f22/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f22/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 22,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f22/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f23/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 23,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/f23/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 23,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f23/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f23/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 23,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f23/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f24/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/f24/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f24/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/f24/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/f24/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f15/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 15,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/f15/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 15,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f15/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f15/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 15,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f15/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f16/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/f16/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f16/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f16/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 16,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f16/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f19/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 19,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/f19/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 19,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f19/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f19/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 19,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f19/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f20/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 20,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/f20/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 20,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f20/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f20/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 20,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f20/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/f21/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f21/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f21/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f23/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 23,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/f23/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 23,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f23/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f23/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 23,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f23/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f24/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/f24/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f24/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/f24/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 24,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/f24/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "lshade/cec22_f10/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "lshade/cec22_f10/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "lshade/cec22_f10/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/cec22_f11/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/cec22_f11/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/cec22_f11/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f07/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1007,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/cec22_f07/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1007,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/cec22_f07/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f07/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1007,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/cec22_f07/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f08/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1008,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipopa/cec22_f08/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1008,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/cec22_f08/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f08/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1008,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipopa/cec22_f08/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "jso/cec22_f06/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "jso",
+    "fid": 1006,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "jso/cec22_f06/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 1006,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "jso/cec22_f06/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "jso/cec22_f06/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 1006,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "jso/cec22_f06/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f04/d20/train/ppo_res_e10_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "variant": "ppo_res_e10_tf",
+    "updates": 600,
+    "episodes_per_update": 32,
+    "base": "static",
+    "reward_mode": "score",
+    "action_scale": 1.0,
+    "log_std_init": -1.0,
+    "seed": 0,
+    "epochs": 10,
+    "entropy_coef": 0.0
+   },
+   "priority": 45
+  },
+  {
+   "key": "bipop/cec22_f04/d20/eval/ppo_res_e10_tf",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "ppo_res_e10_tf"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/cec22_f04/d20/train/ppo_res_e10_tf"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f04/d20/eval/ppo_res_e10_tf_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "ppo_res_e10_tf_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "bipop/cec22_f04/d20/train/ppo_res_e10_tf"
+   ]
+  }
+ ]
+}

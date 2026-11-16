@@ -1,0 +1,33 @@
+
+===== 2026-11-16 11:10:00 attempt 1 =====
+[job] archive/snapshot_20261116 kind=archive params={'out': 'exports/snapshot_20261116.tar.gz'}
+Traceback (most recent call last):
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/run_job.py", line 33, in main
+    msg = jobs.run(job) or ""
+          ^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 448, in run
+    return KINDS[job["kind"]](job.get("params", {}))
+           ~~~~~^^^^^^^^^^^^^
+KeyError: 'archive'
+
+===== 2026-11-16 11:10:05 attempt 2 =====
+[job] archive/snapshot_20261116 kind=archive params={'out': 'exports/snapshot_20261116.tar.gz'}
+Traceback (most recent call last):
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/run_job.py", line 33, in main
+    msg = jobs.run(job) or ""
+          ^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 448, in run
+    return KINDS[job["kind"]](job.get("params", {}))
+           ~~~~~^^^^^^^^^^^^^
+KeyError: 'archive'
+
+===== 2026-11-16 11:10:10 attempt 3 =====
+[job] archive/snapshot_20261116 kind=archive params={'out': 'exports/snapshot_20261116.tar.gz'}
+Traceback (most recent call last):
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/run_job.py", line 33, in main
+    msg = jobs.run(job) or ""
+          ^^^^^^^^^^^^^
+  File "/home/aboluferohler/Desktop/MH-RL portfolio/mhrl/jobs.py", line 448, in run
+    return KINDS[job["kind"]](job.get("params", {}))
+           ~~~~~^^^^^^^^^^^^^
+KeyError: 'archive'

@@ -1,0 +1,230 @@
+
+===== 2026-11-08 02:40:00 attempt 1 =====
+[job] ues/synth_f04/d20/train/ppo_g12 kind=train_ues params={'fid': 2004, 'dim': 20, 'variant': 'ppo_g12', 'authority': 'segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source', 'updates': 900, 'episodes_per_update': 32, 'width': 128, 'depth': 2, 'lr': 0.0003, 'entropy_coef': 0.01, 'init': 'ref', 'final_segment': 'rest', 'explore': 'anneal', 'det_eval_every': 50, 'det_eval_seeds': 16, 'seed': 0}
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+TensorFlow 2.20.0 | obs 108 | 12 workers | final segment: rest | observations: state | starting update 0/900
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+/home/aboluferohler/Desktop/MH-RL portfolio/.venv/lib/python3.12/site-packages/cma/s.py:17: UserWarning: Could not import matplotlib.pyplot, therefore ``cma.plot()`` etc. is not available
+  _warnings.warn('Could not import matplotlib.pyplot, therefore'
+[     14s] update    0 return   -0.921 median error  7.960e+00 kl 0.0087
+[     64s] update    5 return   -0.842 median error  7.508e+00 kl 0.0072
+[    118s] update   10 return   -0.460 median error  6.965e+00 kl 0.0077
+[    167s] update   15 return   -0.829 median error  6.965e+00 kl 0.0074
+[    218s] update   20 return   -0.813 median error  6.965e+00 kl 0.0106
+[    271s] update   25 return   -0.790 median error  6.504e+00 kl 0.0095
+[    322s] update   30 return   -0.737 median error  5.970e+00 kl 0.0121
+[    371s] update   35 return   -0.403 median error  6.467e+00 kl 0.0076
+[    418s] update   40 return   -0.343 median error  5.472e+00 kl 0.0088
+[    467s] update   45 return   -0.659 median error  4.975e+00 kl 0.0086
+           deterministic after 50 updates: solved 0/16, mean R -0.00
+[    518s] update   50 return   -0.240 median error  3.980e+00 kl 0.0074
+[    567s] update   55 return   -0.629 median error  4.647e+00 kl 0.0080
+[    619s] update   60 return   -0.343 median error  5.472e+00 kl 0.0104
+[    671s] update   65 return   -0.564 median error  4.477e+00 kl 0.0128
+[    722s] update   70 return   -0.669 median error  4.975e+00 kl 0.0070
+[    768s] update   75 return    0.508 median error  3.980e+00 kl 0.0118
+[    813s] update   80 return   -0.579 median error  3.980e+00 kl 0.0081
+[    854s] update   85 return   -0.179 median error  2.985e+00 kl 0.0133
+[    895s] update   90 return   -0.292 median error  3.980e+00 kl 0.0086
+[    935s] update   95 return    0.080 median error  2.985e+00 kl 0.0134
+           deterministic after 100 updates: solved 0/16, mean R 0.72
+[    979s] update  100 return   -0.478 median error  2.390e+00 kl 0.0099
+[   1020s] update  105 return   -0.103 median error  3.980e+00 kl 0.0130
+[   1062s] update  110 return   -0.310 median error  4.975e+00 kl 0.0134
+[   1107s] update  115 return   -0.157 median error  3.980e+00 kl 0.0091
+[   1148s] update  120 return    0.501 median error  3.482e+00 kl 0.0121
+[   1187s] update  125 return    0.267 median error  2.986e+00 kl 0.0058
+[   1223s] update  130 return   -0.270 median error  3.980e+00 kl 0.0114
+[   1261s] update  135 return    0.329 median error  2.985e+00 kl 0.0055
+[   1301s] update  140 return    1.126 median error  2.985e+00 kl 0.0052
+[   1339s] update  145 return   -0.021 median error  2.488e+00 kl 0.0079
+           deterministic after 150 updates: solved 10/16, mean R 7.83
+[   1378s] update  150 return    1.170 median error  1.990e+00 kl 0.0082
+[   1412s] update  155 return    0.766 median error  1.990e+00 kl 0.0076
+[   1447s] update  160 return    1.079 median error  1.990e+00 kl 0.0073
+[   1481s] update  165 return    0.019 median error  2.985e+00 kl 0.0074
+[   1515s] update  170 return    1.340 median error  1.990e+00 kl 0.0104
+[   1549s] update  175 return   -0.068 median error  2.985e+00 kl 0.0062
+[   1582s] update  180 return   -0.044 median error  2.985e+00 kl 0.0129
+[   1615s] update  185 return    1.568 median error  1.990e+00 kl 0.0094
+[   1646s] update  190 return    1.181 median error  1.990e+00 kl 0.0082
+[   1678s] update  195 return    0.707 median error  1.990e+00 kl 0.0122
+           deterministic after 200 updates: solved 5/16, mean R 3.10
+[   1712s] update  200 return   -0.058 median error  2.487e+00 kl 0.0083
+[   1745s] update  205 return    1.475 median error  2.489e+00 kl 0.0134
+[   1776s] update  210 return    1.549 median error  1.990e+00 kl 0.0101
+[   1807s] update  215 return    0.974 median error  1.990e+00 kl 0.0092
+[   1837s] update  220 return    0.401 median error  2.985e+00 kl 0.0083
+[   1868s] update  225 return    0.462 median error  1.990e+00 kl 0.0110
+[   1896s] update  230 return    0.019 median error  1.990e+00 kl 0.0068
+[   1924s] update  235 return    1.189 median error  1.990e+00 kl 0.0162
+[   1954s] update  240 return    0.812 median error  2.985e+00 kl 0.0090
+[   1982s] update  245 return    1.883 median error  1.990e+00 kl 0.0079
+           deterministic after 250 updates: solved 9/16, mean R 6.71
+[   2015s] update  250 return    0.210 median error  2.985e+00 kl 0.0100
+[   2042s] update  255 return    1.131 median error  2.247e+00 kl 0.0044
+[   2068s] update  260 return    1.557 median error  1.990e+00 kl 0.0094
+[   2093s] update  265 return    1.369 median error  1.990e+00 kl 0.0069
+[   2116s] update  270 return    0.858 median error  1.990e+00 kl 0.0150
+[   2141s] update  275 return    1.704 median error  1.990e+00 kl 0.0057
+[   2167s] update  280 return    2.240 median error  1.990e+00 kl 0.0111
+[   2195s] update  285 return    1.871 median error  1.990e+00 kl 0.0082
+[   2224s] update  290 return    1.667 median error  1.497e+00 kl 0.0089
+[   2253s] update  295 return    1.726 median error  1.990e+00 kl 0.0054
+           deterministic after 300 updates: solved 8/16, mean R 5.96
+[   2284s] update  300 return    0.962 median error  1.990e+00 kl 0.0082
+[   2315s] update  305 return    0.740 median error  1.990e+00 kl 0.0062
+[   2345s] update  310 return   -0.026 median error  1.990e+00 kl 0.0087
+[   2373s] update  315 return    0.787 median error  1.990e+00 kl 0.0123
+[   2400s] update  320 return    2.075 median error  1.990e+00 kl 0.0082
+[   2430s] update  325 return    1.031 median error  2.487e+00 kl 0.0118
+[   2460s] update  330 return    1.791 median error  1.990e+00 kl 0.0102
+[   2494s] update  335 return    1.288 median error  9.950e-01 kl 0.0068
+[   2527s] update  340 return    1.041 median error  9.950e-01 kl 0.0099
+[   2558s] update  345 return    1.045 median error  1.040e+00 kl 0.0089
+           deterministic after 350 updates: solved 7/16, mean R 5.19
+[   2594s] update  350 return    1.980 median error  1.990e+00 kl 0.0101
+[   2625s] update  355 return    2.967 median error  1.990e+00 kl 0.0110
+[   2656s] update  360 return    0.752 median error  1.990e+00 kl 0.0130
+[   2692s] update  365 return    1.569 median error  1.990e+00 kl 0.0115
+[   2724s] update  370 return    0.812 median error  1.990e+00 kl 0.0102
+[   2757s] update  375 return    2.309 median error  9.950e-01 kl 0.0076
+[   2787s] update  380 return    0.896 median error  1.990e+00 kl 0.0121
+[   2815s] update  385 return    1.656 median error  1.990e+00 kl 0.0071
+[   2842s] update  390 return    2.003 median error  9.950e-01 kl 0.0081
+[   2872s] update  395 return    1.908 median error  9.950e-01 kl 0.0073
+           deterministic after 400 updates: solved 10/16, mean R 7.34
+[   2904s] update  400 return    2.303 median error  9.950e-01 kl 0.0037
+[   2934s] update  405 return    2.832 median error  9.950e-01 kl 0.0064
+[   2965s] update  410 return    0.911 median error  1.492e+00 kl 0.0076
+[   2994s] update  415 return    3.117 median error  9.950e-01 kl 0.0155
+[   3021s] update  420 return    2.958 median error  1.492e+00 kl 0.0063
+[   3050s] update  425 return    2.157 median error  9.957e-01 kl 0.0168
+[   3078s] update  430 return    2.306 median error  1.492e+00 kl 0.0119
+[   3110s] update  435 return    1.982 median error  1.492e+00 kl 0.0101
+[   3140s] update  440 return    1.541 median error  9.950e-01 kl 0.0069
+[   3171s] update  445 return    3.547 median error  1.492e+00 kl 0.0076
+           deterministic after 450 updates: solved 8/16, mean R 5.93
+[   3206s] update  450 return    0.861 median error  1.990e+00 kl 0.0105
+[   3238s] update  455 return    3.011 median error  9.950e-01 kl 0.0142
+[   3267s] update  460 return    2.582 median error  9.950e-01 kl 0.0103
+[   3294s] update  465 return    3.827 median error  9.950e-01 kl 0.0087
+[   3322s] update  470 return    1.868 median error  9.950e-01 kl 0.0189
+[   3351s] update  475 return    3.120 median error  9.950e-01 kl 0.0191
+[   3378s] update  480 return    3.609 median error  9.950e-01 kl 0.0118
+[   3408s] update  485 return    3.555 median error  9.950e-01 kl 0.0209
+[   3436s] update  490 return    2.499 median error  9.950e-01 kl 0.0208
+[   3462s] update  495 return    3.833 median error  9.950e-01 kl 0.0069
+           deterministic after 500 updates: solved 13/16, mean R 9.75
+[   3492s] update  500 return    3.417 median error  9.950e-01 kl 0.0190
+[   3517s] update  505 return    2.864 median error  9.950e-01 kl 0.0234
+[   3542s] update  510 return    3.588 median error  9.950e-01 kl 0.0183
+[   3570s] update  515 return    2.828 median error  9.950e-01 kl 0.0221
+[   3598s] update  520 return    4.371 median error  9.950e-01 kl 0.0124
+[   3624s] update  525 return    3.905 median error  9.950e-01 kl 0.0094
+[   3652s] update  530 return    2.481 median error  9.950e-01 kl 0.0207
+[   3678s] update  535 return    4.478 median error  9.950e-01 kl 0.0121
+[   3705s] update  540 return    4.966 median error  9.950e-01 kl 0.0145
+[   3732s] update  545 return    5.569 median error  4.975e-01 kl 0.0177
+           deterministic after 550 updates: solved 9/16, mean R 6.70
+[   3762s] update  550 return    3.590 median error  9.950e-01 kl 0.0230
+[   3791s] update  555 return    2.816 median error  9.950e-01 kl 0.0205
+[   3818s] update  560 return    3.286 median error  9.950e-01 kl 0.0195
+[   3843s] update  565 return    5.385 median error  9.950e-01 kl 0.0120
+[   3868s] update  570 return    4.271 median error  9.950e-01 kl 0.0247
+[   3893s] update  575 return    4.007 median error  9.950e-01 kl 0.0194
+[   3918s] update  580 return    4.746 median error  9.950e-01 kl 0.0256
+[   3943s] update  585 return    3.881 median error  9.950e-01 kl 0.0161
+[   3968s] update  590 return    4.732 median error  9.950e-01 kl 0.0240
+[   3993s] update  595 return    5.108 median error  9.950e-01 kl 0.0246
+           deterministic after 600 updates: solved 11/16, mean R 8.20
+[   4020s] update  600 return    5.422 median error  9.950e-01 kl 0.0178
+[   4046s] update  605 return    4.779 median error  9.950e-01 kl 0.0160
+[   4072s] update  610 return    2.894 median error  9.950e-01 kl 0.0202
+[   4097s] update  615 return    6.890 median error  2.143e-13 kl 0.0225
+[   4123s] update  620 return    6.516 median error  8.338e-12 kl 0.0210
+[   4148s] update  625 return    4.036 median error  9.950e-01 kl 0.0256
+[   4173s] update  630 return    4.421 median error  9.950e-01 kl 0.0226
+[   4198s] update  635 return    4.410 median error  9.950e-01 kl 0.0193
+[   4226s] update  640 return    4.343 median error  9.950e-01 kl 0.0164
+[   4252s] update  645 return    4.018 median error  9.950e-01 kl 0.0235
+           deterministic after 650 updates: solved 14/16, mean R 10.45
+[   4279s] update  650 return    6.333 median error  3.929e-13 kl 0.0198
+[   4305s] update  655 return    5.954 median error  4.975e-01 kl 0.0235
+[   4330s] update  660 return    4.079 median error  9.950e-01 kl 0.0203
+[   4357s] update  665 return    4.053 median error  9.950e-01 kl 0.0251
+[   4385s] update  670 return    5.839 median error  4.975e-01 kl 0.0256
+[   4412s] update  675 return    5.156 median error  9.950e-01 kl 0.0228
+[   4438s] update  680 return    5.949 median error  4.975e-01 kl 0.0237
+[   4464s] update  685 return    6.318 median error  1.608e-13 kl 0.0305
+[   4492s] update  690 return    4.429 median error  9.950e-01 kl 0.0169
+[   4520s] update  695 return    4.014 median error  9.950e-01 kl 0.0293
+           deterministic after 700 updates: solved 14/16, mean R 10.44
+[   4552s] update  700 return    4.771 median error  9.950e-01 kl 0.0195
+[   4579s] update  705 return    3.628 median error  9.950e-01 kl 0.0273
+[   4607s] update  710 return    6.323 median error  5.271e-18 kl 0.0208
+[   4633s] update  715 return    6.323 median error  7.928e-18 kl 0.0208
+[   4660s] update  720 return    5.174 median error  9.950e-01 kl 0.0235
+[   4688s] update  725 return    5.195 median error  9.950e-01 kl 0.0191
+[   4715s] update  730 return    5.911 median error  4.975e-01 kl 0.0218
+[   4742s] update  735 return    3.319 median error  9.950e-01 kl 0.0359
+[   4769s] update  740 return    4.036 median error  9.950e-01 kl 0.0254
+[   4797s] update  745 return    6.680 median error  3.639e-20 kl 0.0254
+           deterministic after 750 updates: solved 10/16, mean R 7.50
+[   4827s] update  750 return    6.736 median error  1.056e-17 kl 0.0273
+[   4855s] update  755 return    4.415 median error  9.950e-01 kl 0.0273
+[   4883s] update  760 return    5.905 median error  4.975e-01 kl 0.0176
+[   4909s] update  765 return    5.531 median error  9.950e-01 kl 0.0251
+[   4935s] update  770 return    4.449 median error  9.950e-01 kl 0.0243
+[   4961s] update  775 return    6.345 median error  1.675e-19 kl 0.0270
+[   4987s] update  780 return    5.189 median error  9.950e-01 kl 0.0227
+[   5014s] update  785 return    7.827 median error  2.096e-19 kl 0.0285
+[   5040s] update  790 return    7.491 median error  2.318e-18 kl 0.0192
+[   5066s] update  795 return    5.982 median error  4.975e-01 kl 0.0272
+           deterministic after 800 updates: solved 13/16, mean R 9.73
+[   5095s] update  800 return    6.320 median error  1.145e-17 kl 0.0211
+[   5121s] update  805 return    5.930 median error  4.975e-01 kl 0.0449
+[   5148s] update  810 return    6.704 median error  3.442e-19 kl 0.0190
+[   5174s] update  815 return    7.810 median error  2.545e-18 kl 0.0214
+[   5200s] update  820 return    5.963 median error  4.975e-01 kl 0.0218
+[   5224s] update  825 return    4.774 median error  9.950e-01 kl 0.0258
+[   5249s] update  830 return    6.727 median error  3.583e-14 kl 0.0331
+[   5274s] update  835 return    5.554 median error  9.950e-01 kl 0.0250
+[   5299s] update  840 return    5.418 median error  9.950e-01 kl 0.0211
+[   5323s] update  845 return    5.527 median error  9.950e-01 kl 0.0242
+           deterministic after 850 updates: solved 14/16, mean R 10.50
+[   5350s] update  850 return    4.391 median error  9.950e-01 kl 0.0276
+[   5375s] update  855 return    5.592 median error  9.950e-01 kl 0.0276
+[   5400s] update  860 return    5.152 median error  9.950e-01 kl 0.0265
+[   5425s] update  865 return    6.333 median error  1.110e-17 kl 0.0220
+[   5451s] update  870 return    6.665 median error  4.039e-17 kl 0.0253
+[   5477s] update  875 return    7.044 median error  4.890e-20 kl 0.0291
+[   5503s] update  880 return    5.232 median error  9.950e-01 kl 0.0258
+[   5528s] update  885 return    7.501 median error  1.052e-21 kl 0.0234
+[   5553s] update  890 return    4.089 median error  9.950e-01 kl 0.0252
+[   5577s] update  895 return    5.921 median error  4.975e-01 kl 0.0298
+[   5597s] update  899 return    5.195 median error  9.950e-01 kl 0.0308
+           deterministic after 900 updates: solved 11/16, mean R 8.22
+[job] finished in 5602s: trained ues/ppo_g12 f2004: 900 updates

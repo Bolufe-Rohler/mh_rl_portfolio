@@ -1,0 +1,4 @@
+
+===== 2026-11-15 23:38:38 attempt 1 =====
+[job] bipop/f16/d20/train/ppo_res_lstm_tf kind=train_tf params={'algo': 'bipop', 'fid': 16, 'dim': 20, 'variant': 'ppo_res_lstm_tf', 'updates': 600, 'episodes_per_update': 32, 'base': 'static', 'reward_mode': 'score', 'action_scale': 1.0, 'log_std_init': -1.0, 'seed': 0, 'epochs': 10, 'entropy_coef': 0.0, 'policy': 'lstm', 'lstm_units': 64, 'width': 64, 'depth': 2, 'minibatch_episodes': 8}
+[job] finished in 2236s: trained bipop/ppo_res_lstm_tf (lstm) f16: 600 updates, 19200 episodes

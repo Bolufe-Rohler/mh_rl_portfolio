@@ -1,0 +1,1501 @@
+{
+ "jobs": [
+  {
+   "key": "lshade/synth_f01/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 2001,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "jso/synth_f01/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 2001,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/synth_f01/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2001,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipopa/synth_f01/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2001,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "ues/synth_f01/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2001,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "lshade/synth_f02/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 2002,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "jso/synth_f02/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 2002,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/synth_f02/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2002,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipopa/synth_f02/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2002,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "ues/synth_f02/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2002,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "lshade/synth_f03/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 2003,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "jso/synth_f03/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "jso",
+    "fid": 2003,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/synth_f03/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2003,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipopa/synth_f03/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2003,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "ues/synth_f03/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2003,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 64
+  },
+  {
+   "key": "ues/synth_f01/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 2001,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 47
+  },
+  {
+   "key": "ues/synth_f01/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2001,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 48,
+   "depends": [
+    "ues/synth_f01/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/synth_f01/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2001,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 48,
+   "depends": [
+    "ues/synth_f01/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/synth_f03/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 2003,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 47
+  },
+  {
+   "key": "ues/synth_f03/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2003,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 48,
+   "depends": [
+    "ues/synth_f03/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/synth_f03/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2003,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 48,
+   "depends": [
+    "ues/synth_f03/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/synth_f02/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 2002,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 46
+  },
+  {
+   "key": "ues/synth_f02/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2002,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 48,
+   "depends": [
+    "ues/synth_f02/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/synth_f02/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 2002,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 48,
+   "depends": [
+    "ues/synth_f02/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/f03/d20/train/ppo_g12_i1001",
+   "kind": "train_ues",
+   "params": {
+    "fid": 3,
+    "dim": 20,
+    "variant": "ppo_g12_i1001",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0,
+    "train_instances": [
+     1001
+    ]
+   },
+   "priority": 48
+  },
+  {
+   "key": "ues/f03/d20/eval/ppo_g12_i1001",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_g12_i1001"
+   },
+   "priority": 49,
+   "depends": [
+    "ues/f03/d20/train/ppo_g12_i1001"
+   ]
+  },
+  {
+   "key": "ues/f03/d20/xeval_i1001/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20,
+    "label": "default",
+    "xeval_iid": 1001,
+    "runs": 60
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/f03/d20/xeval_i1001/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_g12",
+    "xeval_iid": 1001,
+    "runs": 60
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/f03/d20/xeval_i1001/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_g12_stoch",
+    "xeval_iid": 1001,
+    "runs": 60
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/f03/d20/xeval_i1001/ppo_g12_i1001",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_g12_i1001",
+    "xeval_iid": 1001,
+    "runs": 60
+   },
+   "priority": 49,
+   "depends": [
+    "ues/f03/d20/train/ppo_g12_i1001"
+   ]
+  },
+  {
+   "key": "ues/f03/d20/xeval_i1001/ppo_g12_i1001_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 3,
+    "dim": 20,
+    "label": "ppo_g12_i1001_stoch",
+    "xeval_iid": 1001,
+    "runs": 60
+   },
+   "priority": 49,
+   "depends": [
+    "ues/f03/d20/train/ppo_g12_i1001"
+   ]
+  },
+  {
+   "key": "ues/cec22_f01/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1001,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f02/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1002,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f03/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1003,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f04/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1004,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f05/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1005,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f06/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1006,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f07/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1007,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f08/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1008,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f09/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1009,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f10/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1010,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f11/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1011,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f12/d20/eval/default",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1012,
+    "dim": 20,
+    "label": "default"
+   },
+   "priority": 63
+  },
+  {
+   "key": "ues/cec22_f04/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1004,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f04/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1004,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f04/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f04/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f04/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f04/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f04/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f04/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1004,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/cec22_f04/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1004,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f04/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f04/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1004,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f04/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f02/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1002,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f02/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1002,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f02/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f02/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1002,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f02/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f02/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1002,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f02/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f02/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1002,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/cec22_f02/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1002,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f02/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f02/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1002,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f02/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f11/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1011,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f11/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1011,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f11/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f11/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1011,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f11/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f11/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1011,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f11/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f11/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1011,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 45
+  },
+  {
+   "key": "ues/cec22_f11/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1011,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f11/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f11/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1011,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f11/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f10/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1010,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f10/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1010,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f10/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f10/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1010,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f10/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f10/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1010,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f10/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f10/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1010,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 44
+  },
+  {
+   "key": "ues/cec22_f10/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1010,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f10/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f10/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1010,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f10/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f06/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1006,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f06/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1006,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f06/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f06/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1006,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f06/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f06/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1006,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f06/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f06/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1006,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 44
+  },
+  {
+   "key": "ues/cec22_f06/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1006,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f06/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f06/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1006,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f06/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f07/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1007,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f07/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1007,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f07/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f07/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1007,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f07/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f07/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1007,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f07/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f07/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1007,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 44
+  },
+  {
+   "key": "ues/cec22_f07/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1007,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f07/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f07/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1007,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f07/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f08/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1008,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f08/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1008,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f08/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f08/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1008,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f08/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f08/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1008,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f08/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f08/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1008,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 44
+  },
+  {
+   "key": "ues/cec22_f08/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1008,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f08/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f08/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1008,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f08/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f09/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1009,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f09/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1009,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f09/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f09/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1009,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f09/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f09/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1009,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f09/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f09/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1009,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 44
+  },
+  {
+   "key": "ues/cec22_f09/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1009,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f09/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f09/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1009,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f09/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f12/d20/tune_static",
+   "kind": "tune_static",
+   "params": {
+    "algo": "ues",
+    "fid": 1012,
+    "dim": 20
+   },
+   "priority": 58
+  },
+  {
+   "key": "ues/cec22_f12/d20/eval/static",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1012,
+    "dim": 20,
+    "label": "static"
+   },
+   "priority": 58,
+   "depends": [
+    "ues/cec22_f12/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f12/d20/tune_schedule/sched3",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "ues",
+    "fid": 1012,
+    "dim": 20,
+    "label": "sched3",
+    "phases": 3
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f12/d20/tune_static"
+   ]
+  },
+  {
+   "key": "ues/cec22_f12/d20/eval/sched3",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1012,
+    "dim": 20,
+    "label": "sched3"
+   },
+   "priority": 57,
+   "depends": [
+    "ues/cec22_f12/d20/tune_schedule/sched3"
+   ]
+  },
+  {
+   "key": "ues/cec22_f12/d20/train/ppo_g12",
+   "kind": "train_ues",
+   "params": {
+    "fid": 1012,
+    "dim": 20,
+    "variant": "ppo_g12",
+    "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+    "updates": 900,
+    "episodes_per_update": 32,
+    "width": 128,
+    "depth": 2,
+    "lr": 0.0003,
+    "entropy_coef": 0.01,
+    "init": "ref",
+    "final_segment": "rest",
+    "explore": "anneal",
+    "det_eval_every": 50,
+    "det_eval_seeds": 16,
+    "seed": 0
+   },
+   "priority": 44
+  },
+  {
+   "key": "ues/cec22_f12/d20/eval/ppo_g12",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1012,
+    "dim": 20,
+    "label": "ppo_g12"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f12/d20/train/ppo_g12"
+   ]
+  },
+  {
+   "key": "ues/cec22_f12/d20/eval/ppo_g12_stoch",
+   "kind": "eval",
+   "params": {
+    "algo": "ues",
+    "fid": 1012,
+    "dim": 20,
+    "label": "ppo_g12_stoch"
+   },
+   "priority": 46,
+   "depends": [
+    "ues/cec22_f12/d20/train/ppo_g12"
+   ]
+  }
+ ]
+}

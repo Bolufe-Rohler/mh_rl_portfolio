@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "key": "bipop/f16/d20/train/smoketest_tf",
+   "kind": "train_tf",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "variant": "smoketest_tf",
+    "updates": 1,
+    "episodes_per_update": 12,
+    "base": "static",
+    "seed": 0
+   },
+   "priority": 99
+  }
+ ]
+}

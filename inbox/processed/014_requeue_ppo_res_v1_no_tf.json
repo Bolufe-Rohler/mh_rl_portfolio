@@ -1,0 +1,383 @@
+{
+ "replace": true,
+ "jobs": [
+  {
+   "key": "bipop/f15/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f15/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipop/f16/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f16/d20/tune_static"
+   ],
+   "priority": 30
+  },
+  {
+   "key": "bipop/f18/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 18,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f18/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipop/f19/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 19,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f19/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipop/f20/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 20,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f20/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipop/f21/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 21,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f21/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipop/f22/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 22,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f22/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipop/f23/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 23,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f23/d20/tune_static"
+   ],
+   "priority": 30
+  },
+  {
+   "key": "bipop/f24/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipop",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipop/f24/d20/tune_static"
+   ],
+   "priority": 30
+  },
+  {
+   "key": "bipopa/f15/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 15,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f15/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f16/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 16,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f16/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f18/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f18/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f19/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 19,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f19/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f20/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 20,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f20/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f21/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f21/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f22/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 22,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f22/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f23/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 23,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f23/d20/tune_static"
+   ],
+   "priority": 22
+  },
+  {
+   "key": "bipopa/f24/d20/train/ppo_res_v1",
+   "kind": "train_rl",
+   "params": {
+    "algo": "bipopa",
+    "fid": 24,
+    "dim": 20,
+    "variant": "ppo_res_v1",
+    "timesteps": 1000000,
+    "reward_mode": "score",
+    "base": "static",
+    "action_scale": 1.0,
+    "hyperparams": {
+     "gamma": 1.0
+    }
+   },
+   "depends": [
+    "bipopa/f24/d20/tune_static"
+   ],
+   "priority": 22
+  }
+ ]
+}

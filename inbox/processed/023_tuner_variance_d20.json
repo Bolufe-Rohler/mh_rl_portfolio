@@ -1,0 +1,1104 @@
+{
+ "jobs": [
+  {
+   "key": "bipop/cec22_f04/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipop/cec22_f04/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/cec22_f04/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f04/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/cec22_f04/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f04/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/cec22_f04/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/cec22_f04/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/cec22_f04/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/cec22_f04/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipop/synth_f05/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipop/synth_f05/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/synth_f05/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/synth_f05/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/synth_f05/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/synth_f05/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/synth_f05/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipopa/synth_f05/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipopa/synth_f05/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/synth_f05/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/synth_f05/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/synth_f05/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/synth_f05/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/synth_f05/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipop/synth_f07/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipop/synth_f07/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/synth_f07/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/synth_f07/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/synth_f07/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/synth_f07/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/synth_f07/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipop/f15/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipop/f15/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/f15/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/f15/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/f15/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/f15/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/f15/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipopa/f21/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/f21/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/f21/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/f21/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipop/cec22_f11/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/cec22_f11/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/cec22_f11/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipop/cec22_f11/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "lshade/cec22_f10/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "lshade/cec22_f10/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "lshade/cec22_f10/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "lshade/cec22_f10/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/tune_static_t1",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "tune_seed": 1
+   },
+   "priority": 65
+  },
+  {
+   "key": "bipopa/f18/d20/eval/static_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "static_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/f18/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/tune_schedule/sched3_t1",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "sched3_t1",
+    "phases": 3,
+    "tune_seed": 1
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/f18/d20/tune_static_t1"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/eval/sched3_t1",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "sched3_t1"
+   },
+   "priority": 65,
+   "depends": [
+    "bipopa/f18/d20/tune_schedule/sched3_t1"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f04/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/cec22_f04/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/cec22_f04/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f04/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/cec22_f04/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f04/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/cec22_f04/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/cec22_f04/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/cec22_f04/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/cec22_f04/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 1004,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/cec22_f04/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipop/synth_f05/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/synth_f05/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/synth_f05/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/synth_f05/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/synth_f05/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/synth_f05/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/synth_f05/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipopa/synth_f05/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipopa/synth_f05/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/synth_f05/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/synth_f05/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/synth_f05/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/synth_f05/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 2005,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/synth_f05/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipop/synth_f07/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/synth_f07/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/synth_f07/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/synth_f07/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/synth_f07/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/synth_f07/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 2007,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/synth_f07/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipop/f15/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/f15/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/f15/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/f15/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/f15/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/f15/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 15,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/f15/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipopa/f21/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/f21/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/f21/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/f21/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 21,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/f21/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipop/cec22_f11/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/cec22_f11/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/cec22_f11/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipop/cec22_f11/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipop",
+    "fid": 1011,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipop/cec22_f11/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "lshade/cec22_f10/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "lshade/cec22_f10/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "lshade/cec22_f10/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "lshade/cec22_f10/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "lshade",
+    "fid": 1010,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "lshade/cec22_f10/d20/tune_schedule/sched3_t2"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/tune_static_t2",
+   "kind": "tune_static",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "tune_seed": 2
+   },
+   "priority": 64
+  },
+  {
+   "key": "bipopa/f18/d20/eval/static_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "static_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/f18/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/tune_schedule/sched3_t2",
+   "kind": "tune_schedule",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "sched3_t2",
+    "phases": 3,
+    "tune_seed": 2
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/f18/d20/tune_static_t2"
+   ]
+  },
+  {
+   "key": "bipopa/f18/d20/eval/sched3_t2",
+   "kind": "eval",
+   "params": {
+    "algo": "bipopa",
+    "fid": 18,
+    "dim": 20,
+    "label": "sched3_t2"
+   },
+   "priority": 64,
+   "depends": [
+    "bipopa/f18/d20/tune_schedule/sched3_t2"
+   ]
+  }
+ ]
+}
