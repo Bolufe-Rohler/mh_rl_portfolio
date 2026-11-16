@@ -24,6 +24,17 @@ def main(key):
         print(f"no job {key}")
         return 2
     job = {"kind": j["kind"], "params": json.loads(j["params"])}
+    return _execute(key, job)
+
+
+def main_file(path):
+    """(2026-11-16) The cluster runner (mhrl/cluster.py) passes one manifest job as a JSON file
+    {"key", "kind", "params"} instead of a queue key; same TF guard, same execution."""
+    j = json.loads(open(path).read())
+    return _execute(j["key"], {"kind": j["kind"], "params": j["params"]})
+
+
+def _execute(key, job):
     if not _uses_tf(job):
         os.environ["MHRL_NO_TF"] = "1"  # keep TensorFlow out of torch processes (mhrl/__init__.py)
         sys.modules.setdefault("tensorflow", None)
@@ -40,4 +51,6 @@ def main(key):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--job-file":
+        sys.exit(main_file(sys.argv[2]))
     sys.exit(main(sys.argv[1]))
