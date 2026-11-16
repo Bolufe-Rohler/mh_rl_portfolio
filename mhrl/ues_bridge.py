@@ -217,6 +217,9 @@ def job_train_ues(p):
         if v == "" or v is None:
             continue
         argv += [f"--{k.replace('_', '-')}", str(v)]
+    from .env import BUDGET_FACTOR
+    if BUDGET_FACTOR != 10_000:  # MHRL_BUDGET_FACTOR: preflight smoke tests only (2026-11-16)
+        argv += ["--budget", str(BUDGET_FACTOR * dim)]
     (out / "mhrl_job.json").write_text(json.dumps(
         {"params": p, "argv": argv[1:], "suite": suite_of(fid),
          "train_instances": tr or "all 1001-2000",
@@ -272,6 +275,9 @@ def _make_policy(spec, seed):
         return StaticPolicy(replace(Action(), **spec["fields"]))
     if spec["type"] == "schedule":
         return _schedule_policy(spec["phases"])
+    if spec["type"] == "replay":  # open-loop replay of a learned policy (mhrl/replay.py, 2026-11-16)
+        from .replay import ues_replay_policy
+        return ues_replay_policy(spec)
     key = spec["checkpoint"]
     if key not in _POLICY_CACHE:
         run_arm = _load_experiment("run_arm")
