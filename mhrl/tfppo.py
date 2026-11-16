@@ -89,6 +89,7 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, k_stack, determinis
     st = StackedObs(k_stack, len(o))
     x = st.reset(o)
     O, U, LP, V, R, A, RAW = [], [], [], [], [], [], [o]
+    A64 = []  # applied actions in float64 (2026-11-16, exact replay)
     done, info, t = False, {"solved": False, "log_err": ep.cur_log_err, "nfe": 0}, 0
     while not done:
         sd = tf.constant([int(seed) % (2**31 - 1), t], tf.int64)
@@ -100,6 +101,7 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, k_stack, determinis
             r += 1.0 - info["nfe"] / ep.budget
         O.append(x); U.append(u.numpy()[0]); LP.append(float(logp.numpy()[0]))
         V.append(float(v.numpy()[0])); R.append(float(r)); A.append(a.astype(np.float32))
+        A64.append(np.array(a, dtype=np.float64))
         RAW.append(o)
         x = st.push(o)
         t += 1
@@ -113,7 +115,7 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, k_stack, determinis
                    reward=np.array(R, np.float32), cats=np.zeros((len(R), 0), np.int64))
     elif keep_traj:
         out.update(obs=np.array(RAW, np.float32), act=np.array(A, np.float32),
-                   rew=np.array(R, np.float32))
+                   rew=np.array(R, np.float32), act64=np.array(A64, np.float64))
     return out
 
 

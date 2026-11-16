@@ -139,8 +139,65 @@ def resolve_controller(algo, fid, dim, label):
     return spec
 
 
+def _pad64(arrs):
+    """_pad in float64 (the applied actions of the band evaluations, for exact replay)."""
+    T = max(len(a) for a in arrs)
+    out = np.full((len(arrs), T) + arrs[0].shape[1:], np.nan, dtype=np.float64)
+    for i, a in enumerate(arrs):
+        out[i, :len(a)] = a
+    return out
+
+
+def job_eval_band(p):
+    """(2026-11-16, analytics paper) Evaluation on a named band (mhrl/bands.py) other than
+    development: params algo, fid, dim, label, band, optional runs. Writes
+    cells/<cell>/<band>/eval_<label>.json and traj_<label>.npz (the development format plus
+    act64, the applied actions in float64). Never touches the portfolio report.
+    Replay labels (rpmed_/rpmean_/rpyoke_<source>, mhrl/replay.py) are resolved from the
+    source's extraction-band trajectories."""
+    from .bands import band_dir, band_pairs
+    algo, fid, dim, label, band = p["algo"], int(p["fid"]), int(p["dim"]), p["label"], p["band"]
+    if p.get("xeval_iid") is not None:
+        raise ValueError("xeval_iid and band are exclusive")
+    if algo == "ues":
+        from .ues_bridge import job_eval_ues
+        return job_eval_ues(p, settings()["workers"])
+    from .replay import is_replay
+    pairs = band_pairs(fid, band, p.get("runs"))
+    t0 = time.time()
+    if is_replay(label):
+        from .replay import mhrl_tasks
+        spec, tasks = mhrl_tasks(algo, fid, dim, label, pairs, BUDGET_FACTOR, N_INTERVALS)
+        res = run_tasks(tasks, settings()["workers"])
+    else:
+        spec = resolve_controller(algo, fid, dim, label)
+        res = run_many(algo, fid, dim, spec, pairs, settings()["workers"], keep_traj=True)
+    scores = [r["score"] for r in res]
+    out = {
+        "algo": algo, "fid": fid, "dim": dim, "label": label, "band": band, "controller": spec,
+        "budget_factor": BUDGET_FACTOR, "n_intervals": N_INTERVALS,
+        **_summary(scores, res),
+        "runs": [{k: r[k] for k in ("iid", "seed", "score", "final_log_err", "solved", "nfe")}
+                 for r in res],
+        "seconds": time.time() - t0,
+        "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    d = band_dir(cell_dir(algo, fid, dim), band)
+    np.savez_compressed(
+        d / f"traj_{label}.npz",
+        iid=np.array([r["iid"] for r in res]), seed=np.array([r["seed"] for r in res]),
+        curve=_pad([r["curve"] for r in res]), obs=_pad([r["obs"] for r in res]),
+        act=_pad([r["act"] for r in res]), rew=_pad([r["rew"] for r in res]),
+        act64=_pad64([r.get("act64", r["act"]) for r in res]))
+    (d / f"eval_{label}.json").write_text(json.dumps(out, indent=1))  # last: marks completion
+    return (f"{label} [{band}]: score_mean={out['score_mean']:.3f} "
+            f"success={out['success_rate']:.2f}")
+
+
 def job_eval(p):
     algo, fid, dim, label = p["algo"], int(p["fid"]), int(p["dim"]), p["label"]
+    if p.get("band", "development") != "development":  # 2026-11-16, analytics paper
+        return job_eval_band(p)
     if algo == "ues":  # UES-CMA-ES + TF PPO, run as provided (mhrl/ues_bridge.py)
         from .ues_bridge import job_eval_ues
         return job_eval_ues(p, settings()["workers"])

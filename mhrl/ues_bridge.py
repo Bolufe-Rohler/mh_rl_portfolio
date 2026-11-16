@@ -313,7 +313,11 @@ def _run_one(args):
             "segments": len(r.segments), "seconds": time.time() - t0,
             "act": np.array([t["z"] for t in trace], dtype=np.float32) if trace else
             np.zeros((0, 0), np.float32),
-            "act_budget_frac": np.array([t["budget_frac"] for t in trace], np.float32)}
+            "act_budget_frac": np.array([t["budget_frac"] for t in trace], np.float32),
+            # 2026-11-16: the categorical heads' choices (c0_source for g12), index per head;
+            # needed to replay a learned UES policy (mhrl/replay.py)
+            "act_cats": np.array([t["cats"] for t in trace], dtype=np.int64) if trace else
+            np.zeros((0, 0), np.int64)}
 
 
 def resolve(fid, dim, label):
@@ -343,16 +347,33 @@ def job_eval_ues(p, workers):
     from .env import BUDGET_FACTOR, N_INTERVALS
     fid, dim, label = int(p["fid"]), int(p["dim"]), p["label"]
     budget = BUDGET_FACTOR * dim
-    spec = resolve(fid, dim, label)
+    band = p.get("band", "development")  # 2026-11-16, analytics paper (mhrl/bands.py)
+    from .replay import is_replay
+    if is_replay(label):  # open-loop replay (R3a/R3b/R1'); needs the extraction band's traj
+        if band == "development":
+            raise ValueError("replay arms are evaluated on the analytics bands only")
+        spec = None
+    else:
+        spec = resolve(fid, dim, label)
     xiid = p.get("xeval_iid")
-    if xiid is None:
+    if band != "development":
+        if xiid is not None:
+            raise ValueError("xeval_iid and band are exclusive")
+        from .bands import band_pairs
+        pairs = band_pairs(fid, band, p.get("runs"))
+        prefix, suffix = "", ""
+    elif xiid is None:
         pairs = test_pairs(fid, p.get("runs_per_instance"))
         prefix, suffix = "", ""
     else:  # off-protocol: one instance x runs seeds, never read by the report
         xiid = int(xiid)
         pairs = [(xiid, 100_000 * xiid + r) for r in range(int(p.get("runs", 60)))]
         prefix, suffix = "x", f"_i{xiid}"
-    tasks = [(fid, iid, dim, seed, spec, budget) for iid, seed in pairs]
+    if spec is None:
+        from .replay import ues_tasks
+        spec, tasks = ues_tasks(fid, dim, label, pairs, budget)
+    else:
+        tasks = [(fid, iid, dim, seed, spec, budget) for iid, seed in pairs]
     t0 = time.time()
     if workers <= 1:
         res = [_run_one(t) for t in tasks]
@@ -377,21 +398,34 @@ def job_eval_ues(p, workers):
         out["xeval_iid"] = xiid
         out["note"] += "; OFF-PROTOCOL single-instance evaluation (not in the portfolio)"
     d = cell_dir("ues", fid, dim)
-    (d / f"{prefix}eval_{label}{suffix}.json").write_text(json.dumps(out, indent=1))
+    if band != "development":
+        from .bands import band_dir
+        d = band_dir(d, band)
+        out["band"] = band
+    else:
+        (d / f"{prefix}eval_{label}{suffix}.json").write_text(json.dumps(out, indent=1))
     T = max(len(r["act"]) for r in res)
     A = max((r["act"].shape[1] for r in res if r["act"].size), default=0)
+    C = max((r["act_cats"].shape[1] for r in res if r["act_cats"].size), default=0)
     act = np.full((len(res), T, A), np.nan, np.float32)
     frac = np.full((len(res), T), np.nan, np.float32)
+    cats = np.full((len(res), T, C), -1, np.int64)  # 2026-11-16; -1 = no decision
     for i, r in enumerate(res):
         if r["act"].size:
             act[i, :len(r["act"])] = r["act"]
             frac[i, :len(r["act_budget_frac"])] = r["act_budget_frac"]
+        if r["act_cats"].size:
+            cats[i, :len(r["act_cats"])] = r["act_cats"]
     np.savez_compressed(
         d / f"{prefix}traj_{label}{suffix}.npz", iid=np.array([r["iid"] for r in res]),
         seed=np.array([r["seed"] for r in res]),
         curve=np.stack([r["curve"] for r in res]).astype(np.float32),
-        act=act, act_budget_frac=frac,
+        act=act, act_budget_frac=frac, act_cats=cats,
         segments=np.array([r["segments"] for r in res]))
+    if band != "development":  # band results never enter the portfolio report
+        (d / f"eval_{label}.json").write_text(json.dumps(out, indent=1))  # last: completion
+        return (f"ues {label} [{band}]: score_mean={out['score_mean']:.3f} "
+                f"success={out['success_rate']:.2f}")
     report.build()
     return (f"ues {label}{suffix}: score_mean={out['score_mean']:.3f} "
             f"success={out['success_rate']:.2f}")

@@ -8,6 +8,8 @@ Reward per interval = decrease of log10(error), with error floored at 1e-8,
 so the episode return = log10(initial error) - log10(final error).
 (The optimum is only used for the reward, never in the observation.)
 """
+import os
+
 import gymnasium as gym
 import numpy as np
 
@@ -15,7 +17,9 @@ from .algorithms import get_algorithm
 from .bbob import TARGET
 from .suites import make_problem, train_instances
 
-BUDGET_FACTOR = 10_000
+# MHRL_BUDGET_FACTOR (2026-11-16) exists only for the cluster preflight's mini-budget smoke
+# tests; every result file records the budget_factor it ran with. Unset = 10,000 (the protocol).
+BUDGET_FACTOR = int(os.environ.get("MHRL_BUDGET_FACTOR", 10_000))
 N_INTERVALS = 50
 
 

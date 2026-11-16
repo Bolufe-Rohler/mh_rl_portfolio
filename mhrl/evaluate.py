@@ -30,6 +30,9 @@ def _run_one(args):
     if spec["type"] == "tflstm":  # TensorFlow LSTM arm (mhrl/tflstm.py, 2026-11-16)
         from .tflstm import eval_one
         return eval_one(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, keep_traj)
+    if spec["type"] == "replay":  # open-loop replay of recorded actions (mhrl/replay.py, 2026-11-16)
+        from .replay import eval_one
+        return eval_one(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, keep_traj)
     if spec["type"] == "default":
         policy = ConstantPolicy(np.zeros(get_algorithm(algo).ACTION_DIM))
     else:
@@ -57,6 +60,7 @@ def _run_one(args):
         out["obs"] = np.array(O, dtype=np.float32)
         out["act"] = np.array(A, dtype=np.float32)
         out["rew"] = np.array(R, dtype=np.float32)
+        out["act64"] = np.array(A, dtype=np.float64)  # 2026-11-16: band evals (exact replay)
     return out
 
 

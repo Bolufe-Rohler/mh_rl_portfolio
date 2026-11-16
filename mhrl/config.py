@@ -3,10 +3,13 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results"
+# (2026-11-16, analytics paper) The cluster keeps results, models and state on scratch:
+# MHRL_RESULTS / MHRL_MODELS / MHRL_STATE relocate them. Unset (the desktop) = the paths below,
+# exactly as before.
+RESULTS = Path(os.environ["MHRL_RESULTS"]) if os.environ.get("MHRL_RESULTS") else ROOT / "results"
 CELLS = RESULTS / "cells"
-MODELS = ROOT / "models"
-STATE = ROOT / "state"
+MODELS = Path(os.environ["MHRL_MODELS"]) if os.environ.get("MHRL_MODELS") else ROOT / "models"
+STATE = Path(os.environ["MHRL_STATE"]) if os.environ.get("MHRL_STATE") else ROOT / "state"
 LOGS = ROOT / "logs"
 INBOX = ROOT / "inbox"
 

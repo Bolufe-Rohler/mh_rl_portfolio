@@ -169,6 +169,7 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, deterministic,
     o = ep.reset()
     state = net.zero_state()
     O, U, LP, V, R, A, RAW = [], [], [], [], [], [], [o]
+    A64 = []  # applied actions in float64 (2026-11-16, exact replay)
     done, info, t = False, {"solved": False, "log_err": ep.cur_log_err, "nfe": 0}, 0
     while not done:
         x = np.asarray(o, np.float32)
@@ -181,6 +182,7 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, deterministic,
             r += 1.0 - info["nfe"] / ep.budget
         O.append(x); U.append(u.numpy()[0]); LP.append(float(logp.numpy()[0]))
         V.append(float(v.numpy()[0])); R.append(float(r)); A.append(a.astype(np.float32))
+        A64.append(np.array(a, dtype=np.float64))
         RAW.append(o)
         t += 1
     out = {"fid": fid, "iid": iid, "seed": seed, "final_log_err": info["log_err"],
@@ -193,7 +195,7 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, deterministic,
                    reward=np.array(R, np.float32))
     elif keep_traj:
         out.update(obs=np.array(RAW, np.float32), act=np.array(A, np.float32),
-                   rew=np.array(R, np.float32))
+                   rew=np.array(R, np.float32), act64=np.array(A64, np.float64))
     return out
 
 
