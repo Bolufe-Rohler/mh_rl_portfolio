@@ -261,6 +261,9 @@ def _report_md(rep):
                 L.append(f"| {a['arm']} | {a['runs']} | {a['identical_runs']} | "
                          f"{a['success_cluster']:.2f} | {a['success_desktop']:.2f} | "
                          f"{a['R_cluster']} | {a['R_desktop']} | {a['wall_ratio']} |")
+        errs = [a for a in t["arms"] if "error" in a]
+        if errs:  # the first failure in full (the others are in report.json)
+            L += ["", f"Error of {errs[0]['arm']} (tail of its log):", "```", errs[0]["error"], "```"]
     return "\n".join(L) + "\n"
 
 

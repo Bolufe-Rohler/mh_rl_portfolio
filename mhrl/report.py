@@ -143,9 +143,10 @@ def build():
             "ert": winner["ert"], "group": group_of(fid),
         })
     with open(RESULTS / "portfolio.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(port[0].keys()))
-        w.writeheader()
-        w.writerows(port)
+        if port:  # (2026-11-17) a tree with no default evaluation (cluster preflight) has no rows
+            w = csv.DictWriter(f, fieldnames=list(port[0].keys()))
+            w.writeheader()
+            w.writerows(port)
 
     lines = [f"# MH-RL portfolio  (updated {time.strftime('%Y-%m-%d %H:%M')})", "",
              "Score: lower is better. Unsolved runs score their final log10 error; runs that "
