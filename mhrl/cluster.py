@@ -325,9 +325,17 @@ def line_wall(line, speed, node_cores):
 
 def make_slices(stage, target_hours=2.0, node_cores=None, walltime_hours=3.0):
     node_cores = node_cores or node_cores_default()
-    lines = load_lines(stage)
+    # every round slices only what is left: incomplete lines that are not stuck
+    lines = [l for l in load_lines(stage)
+             if not line_done(stage, l) and fail_count(stage, l["id"]) < MAX_FAILS]
     speed = speed_factor()
     target = target_hours * 3600
+    if not lines:
+        out = {"stage": stage, "tasks": [], "predicted_hours": [], "speed_factor": speed,
+               "node_cores": node_cores, "target_hours": target_hours, "multi_round_lines": [],
+               "written": time.strftime("%Y-%m-%d %H:%M:%S")}
+        (stage_dir(stage) / "slices.json").write_text(json.dumps(out, indent=1))
+        return out
     ns = {l["id"]: l["cost"] * speed / (node_cores * NODE_EFF) for l in lines}
     n = max(1, min(len(lines), math.ceil(sum(ns.values()) / target)))
     bins = [[] for _ in range(n)]
@@ -348,6 +356,14 @@ def make_slices(stage, target_hours=2.0, node_cores=None, walltime_hours=3.0):
 
 
 # ------------------------------------------------------------------ completion
+MAX_FAILS = 2  # a line that fails (not at the deadline) twice is stuck: not retried
+
+
+def fail_count(stage, line_id):
+    f = stage_dir(stage) / "failed" / f"{line_id}.count"
+    return int(f.read_text()) if f.exists() else 0
+
+
 def job_done(stage, job):
     return (stage_dir(stage) / "done" / f"{_sha(job['key'])}.ok").exists()
 
@@ -367,6 +383,7 @@ def status(stage, verbose=True):
         tasks = [i for i, b in enumerate(json.loads(sl.read_text())["tasks"]) if ids & set(b)]
     failed = sorted(p.stem for p in (d / "failed").glob("*.txt")
                     if p.stem in {l["id"] for l in todo})
+    stuck = [l["id"] for l in todo if fail_count(stage, l["id"]) >= MAX_FAILS]
     if verbose:
         n_jobs = sum(len(l["jobs"]) for l in lines)
         n_done = sum(job_done(stage, j) for l in lines for j in l["jobs"])
@@ -374,7 +391,8 @@ def status(stage, verbose=True):
         if todo:
             print(f"  incomplete tasks: {','.join(map(str, tasks)) or '(no slices yet)'}")
             for x in failed[:20]:
-                print(f"  failed: {x}  ({d / 'failed' / (x + '.txt')})")
+                print(f"  failed{' (STUCK, not retried)' if x in stuck else ''}: {x}  "
+                      f"({d / 'failed' / (x + '.txt')})")
     return todo, tasks, failed
 
 
@@ -413,6 +431,9 @@ class LineRunner(threading.Thread):
                      "finished": time.strftime("%Y-%m-%d %H:%M:%S")}))
                 continue
             tail = log.read_text().splitlines()[-40:] if log.exists() else []
+            if not self.stopping:
+                cf = d / "failed" / f"{self.line['id']}.count"
+                cf.write_text(str(fail_count(self.stage, self.line["id"]) + 1))
             (d / "failed" / f"{self.line['id']}.txt").write_text(
                 f"{job['key']} exit {rc}{' (stopped at the deadline)' if self.stopping else ''}\n"
                 + "\n".join(tail) + "\n")
@@ -559,6 +580,9 @@ def main():
         th = a.target_hours or TARGET_HOURS[a.stage]
         out = make_slices(a.stage, th, a.node_cores, a.walltime_hours)
         ph = out["predicted_hours"]
+        if not ph:
+            print(f"stage {a.stage}: nothing left to run")
+            return
         print(f"stage {a.stage}: {len(out['tasks'])} tasks, predicted {min(ph):.2f}-{max(ph):.2f} h "
               f"per task (speed factor {out['speed_factor']}); lines needing several 3 h rounds: "
               f"{len(out['multi_round_lines'])}")
