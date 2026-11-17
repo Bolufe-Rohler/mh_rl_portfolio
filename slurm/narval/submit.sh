@@ -23,14 +23,14 @@ source "$HERE/lib.sh"
 TIME="${TIME:-3:00:00}"
 ROUND="${ROUND:-1}"
 MAX_ROUNDS="${MAX_ROUNDS:-8}"
-NODE_CORES="${NODE_CORES:-64}"   # Narval CPU nodes; the slices are sized for this, not for the caller
+# NODE_CORES (64) and MEM (Narval: 0 = whole node; 192-core clusters: 128G) come from lib.sh
 THEN="${THEN:-}"; THEN="${THEN//+/ }"   # travels through --export as B+C+D
 run() { if [[ -n "${DRY:-}" ]]; then echo "DRY: $*" >&2; echo 0; else "$@"; fi; }
 
 if [[ -z "${SLURM_JOB_ID:-}" ]]; then mhrl_activate >/dev/null; fi  # the gate is already active
 cd "$PROJECT_ROOT"
 mkdir -p "$MHRL_RUN/logs/$STAGE"
-EXPORTS="ALL,PROJECT_ROOT=$PROJECT_ROOT,MHRL_RUN=$MHRL_RUN,VENV=$VENV,PYVER=$PYVER,ACCOUNT=$ACCOUNT"
+EXPORTS="ALL,PROJECT_ROOT=$PROJECT_ROOT,MHRL_RUN=$MHRL_RUN,VENV=$VENV,PYVER=$PYVER,ACCOUNT=$ACCOUNT,NODE_CORES=$NODE_CORES,MEM=$MEM"
 
 # ---------------------------------------------------------------- predecessor
 if [[ -z "${FORCE:-}" ]]; then
@@ -81,7 +81,7 @@ if [[ "$N" == "0" ]]; then
 fi
 
 JID=$(run sbatch --parsable --account="$ACCOUNT" --job-name="mhrl-$STAGE" --array="0-$((N - 1))" \
-    --nodes=1 --ntasks=1 --cpus-per-task="$NODE_CORES" --mem=0 --time="$TIME" \
+    --nodes=1 --ntasks=1 --cpus-per-task="$NODE_CORES" --mem="$MEM" --time="$TIME" \
     --output="$MHRL_RUN/logs/$STAGE/%x-r${ROUND}-%A_%a.out" \
     --export="$EXPORTS,STAGE=$STAGE,TIME=$TIME" "$HERE/stage.sh")
 GID=$(run sbatch --parsable --account="$ACCOUNT" --job-name="mhrl-gate-$STAGE" \
@@ -89,4 +89,4 @@ GID=$(run sbatch --parsable --account="$ACCOUNT" --job-name="mhrl-gate-$STAGE" \
     --output="$MHRL_RUN/logs/$STAGE/%x-r${ROUND}-%j.out" \
     --export="$EXPORTS,STAGE=$STAGE,TIME=$TIME,ROUND=$ROUND,MAX_ROUNDS=$MAX_ROUNDS,THEN=${THEN// /+}" \
     "$HERE/gate.sh")
-echo "stage $STAGE round $ROUND: array $JID ($N tasks x $NODE_CORES cores, $TIME), gate $GID${THEN:+, then: $THEN}"
+echo "stage $STAGE round $ROUND: array $JID ($N tasks x $NODE_CORES cores, mem $MEM, $TIME, on $MHRL_CLUSTER), gate $GID${THEN:+, then: $THEN}"

@@ -17,6 +17,21 @@ MHRL_RUN="${MHRL_RUN:-${SCRATCH:-$HOME/scratch}/mhrl-analytics}"
 export PROJECT_ROOT VENV PYVER MHRL_RUN
 export MHRL_RESULTS="$MHRL_RUN/results" MHRL_MODELS="$MHRL_RUN/models" MHRL_STATE="$MHRL_RUN/state"
 
+# Task shape per cluster (2026-11-17). Every task is 64 cores (the shape the slices and the
+# preflight were built for: two 32-worker lines at a time). Narval nodes have 64 cores, so a task
+# is a whole node (--mem=0 = all of its memory). Fir, Nibi and Rorqual nodes have 192 cores and
+# ~750 GB: a task asks for 64 cores and 128 GB, three to a node; --mem=0 there would take a whole
+# node's memory for a third of its cores. CC_CLUSTER is set on every Alliance cluster.
+# NODE_CORES / MEM in the environment override these.
+MHRL_CLUSTER="${CC_CLUSTER:-unknown}"
+case "$MHRL_CLUSTER" in
+    narval) _cores=64; _mem=0 ;;
+    *)      _cores=64; _mem=128G ;;
+esac
+NODE_CORES="${NODE_CORES:-$_cores}"
+MEM="${MEM:-$_mem}"
+export MHRL_CLUSTER NODE_CORES MEM
+
 mhrl_activate() {
     if [[ -n "${MHRL_LOCAL_TEST:-}" ]]; then
         echo "  MHRL_LOCAL_TEST=1: no module load, no venv activation"
@@ -39,7 +54,7 @@ mhrl_activate() {
 
 mhrl_banner() {
     echo "=== $(date -Is) ==="
-    echo "  host    : $(hostname)"
+    echo "  host    : $(hostname) (cluster $MHRL_CLUSTER)"
     echo "  job     : ${SLURM_JOB_ID:-none} task ${SLURM_ARRAY_TASK_ID:-none}"
     echo "  cpus    : ${SLURM_CPUS_PER_TASK:-?}"
     echo "  python  : $(command -v python3)"

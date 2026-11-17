@@ -1,5 +1,6 @@
 #!/bin/bash
-# Preflight (experiments doc §7): one whole node, about 45 minutes (limit 1.5 h).
+# Preflight (experiments doc §7): one 64-core task (a whole Narval node; a third of a 192-core
+# Fir / Nibi / Rorqual node, 128 GB), about 10 minutes (limit 1.5 h).
 #
 #     ACCOUNT=<cpu-account> bash slurm/narval/01-preflight.sh      # from a login node: submits
 #
@@ -21,7 +22,8 @@ if [[ -z "${SLURM_JOB_ID:-}" ]]; then
     source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
     mkdir -p "$MHRL_RUN/logs"
     sbatch --account="$ACCOUNT" --output="$MHRL_RUN/logs/preflight-%j.out" \
-        --export=ALL,PROJECT_ROOT="$PROJECT_ROOT",MHRL_RUN="$MHRL_RUN",VENV="$VENV",PYVER="$PYVER" \
+        --cpus-per-task="$NODE_CORES" --mem="$MEM" \
+        --export=ALL,PROJECT_ROOT="$PROJECT_ROOT",MHRL_RUN="$MHRL_RUN",VENV="$VENV",PYVER="$PYVER",NODE_CORES="$NODE_CORES",MEM="$MEM" \
         "${BASH_SOURCE[0]}"
     echo "log: $MHRL_RUN/logs/preflight-<jobid>.out; report: $MHRL_RUN/campaign/preflight/report.md"
     exit 0

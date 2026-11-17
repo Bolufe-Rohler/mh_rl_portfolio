@@ -1,4 +1,4 @@
-# Analytics campaign on Narval (branch `analytics-paper`)
+# Analytics campaign on Narval, Fir or Nibi (branch `analytics-paper`)
 
 Plan: `claude/analytics-paper-experiments-2026-11.md` (Research Program project), §5-§7.
 Code: `mhrl/bands.py`, `mhrl/replay.py`, `mhrl/ledger.py` (+ `analytics/seed_ledger.json`),
@@ -27,12 +27,21 @@ squeue -u $USER -o "%.18i %.12j %.8T %.10M %.6D %R"
 Stages may also be submitted one at a time (`submit.sh B`, `submit.sh C`, `submit.sh D`); each
 refuses to start before its predecessor is complete (`FORCE=1` overrides).
 
+## Other clusters (Fir, Nibi, Rorqual)
+
+The scripts run unchanged on any Alliance cluster (same module stack); `lib.sh` reads
+`CC_CLUSTER`. Every task is 64 cores: a whole node on Narval (`--mem=0`), a third of a
+192-core node elsewhere (`--mem=128G`). Run setup and the preflight on the cluster that will
+run the campaign: the preflight measures that cluster's speed factor, which sizes the slices.
+Keep all stages of the campaign on one cluster. The CPU account name differs by cluster
+(Narval: `def-bolufe_cpu`); setup prints it.
+
 ## Layout
 
 | Where | What |
 |---|---|
 | `~/mh_rl_portfolio` | the code (this branch) |
-| `~/venvs/mhrl_portfolio` | Python 3.12 venv, tensorflow-cpu 2.20.0, cma 4.5.0, ioh 0.4.0, numpy 2.5.4; no PyTorch |
+| `~/venvs/mhrl_portfolio` | Python 3.12 venv (built per cluster by setup), tensorflow-cpu 2.20.0, cma 4.5.0, ioh 0.4.0, numpy 2.5.4; no PyTorch |
 | `$SCRATCH/mhrl-analytics/results/cells/<cell>/` | tuned configurations (copied from the repository by `init`; cluster tuner outputs added); `extraction/`, `confirmation/`, `confirmation_regen/` hold the band evaluations |
 | `$SCRATCH/mhrl-analytics/models/` | cluster-trained policies (seeds 3-5) |
 | `$SCRATCH/mhrl-analytics/campaign/<stage>/` | manifest, slices, completion marks, per-line logs, failures |
@@ -44,7 +53,7 @@ refuses to start before its predecessor is complete (`FORCE=1` overrides).
 `submit.sh X` builds the stage's manifest once (one line per unit of work; never rewritten),
 slices the lines still to do into whole-node tasks of about 2 h (A) or 1 h (B, C) at the speed
 factor measured by the preflight, and submits an array (`--time=3:00:00`, 64 cores, `--mem=0`)
-plus a gate (`afterany`). Each task runs its lines two at a time (32 workers each, one thread
+plus a gate (`afterany`); on 192-core clusters each task is 64 cores and 128 GB. Each task runs its lines two at a time (32 workers each, one thread
 per process), skips finished jobs, does not start a tuner or evaluation it cannot finish, and
 stops trainings 4 minutes before the limit (they checkpoint every update). The gate resubmits
 what is left until the stage is complete (at most 8 rounds; the longest UES trainings need 2-3);
