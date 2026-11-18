@@ -163,7 +163,10 @@ def _cached_net(arch_json, wkey, weights):
 # --------------------------------------------------------------------------- episode
 def run_episode(net, algo, fid, iid, dim, seed, base, scale, deterministic,
                 reward_mode="score", keep_traj=False, budget_factor=BUDGET_FACTOR,
-                n_intervals=N_INTERVALS):
+                n_intervals=N_INTERVALS, override=None):
+    # (2026-11-18) base: 1-D constant or 2-D per-phase schedule (X3); override: partial
+    # replay of some knobs (X1). Defaults reproduce the previous behaviour exactly.
+    from .replay import apply_override, base_at
     tf, _ = _tf()
     ep = Episode(algo, fid, iid, dim, seed, budget_factor, n_intervals)
     o = ep.reset()
@@ -176,7 +179,8 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, deterministic,
         sd = tf.constant([int(seed) % (2**31 - 1), t], tf.int64)
         z, logp, v, u, state = net.act(x[None, :], state, deterministic=deterministic,
                                        seed=None if deterministic else sd)
-        a = np.clip(base + scale * z.numpy()[0].astype(float), -1.0, 1.0)
+        a = apply_override(np.clip(base_at(base, t, n_intervals)
+                                   + scale * z.numpy()[0].astype(float), -1.0, 1.0), override, t)
         o, r, done, info = ep.step(a)
         if reward_mode == "score" and info["solved"]:
             r += 1.0 - info["nfe"] / ep.budget
@@ -363,6 +367,11 @@ def job_train_lstm(p):
     if p.get("base") == "static":
         base = np.array(json.loads((cell_dir(algo, fid, dim) / "static_best.json")
                                    .read_text())["action"], dtype=float)
+    elif str(p.get("base", "")).startswith("schedule:"):
+        # (2026-11-18, X3) residual around a tuned schedule: base = its phase actions (P x A)
+        lab = p["base"].split(":", 1)[1]
+        base = np.array(json.loads((cell_dir(algo, fid, dim) / f"schedule_{lab}.json")
+                                   .read_text())["actions"], dtype=float)
     elif p.get("base") is not None:
         raise ValueError(f"unknown base {p.get('base')}")
     workers = int(p.get("workers", settings()["workers"]))
@@ -467,4 +476,4 @@ def eval_one(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, keep_t
     return run_episode(net, algo, fid, iid, dim, seed, rn.base, rn.scale,
                        deterministic=spec.get("deterministic", True), reward_mode="logerr",
                        keep_traj=bool(keep_traj), budget_factor=budget_factor,
-                       n_intervals=n_intervals)
+                       n_intervals=n_intervals, override=spec.get("override"))

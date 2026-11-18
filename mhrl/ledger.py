@@ -106,6 +106,65 @@ def rl_labels(algo):
 # results/cells/ues_*/eval_{ppo_g12,sched3}.json: F4 +0.77, f15 +0.55, f23 +0.27).
 UES_BUDGET_CLOCK_FIDS = [1004, 15, 23]
 
+# ------------------------------------------------------------------ campaign 2 (2026-11-18)
+# claude/analytics-paper-extension-plan-2026-11.md: X1 knob-level partial replay, X3 residual
+# around the budget-matched tuned schedule (MLP only), X4 L-SHADE on BBOB f15-f24. Frozen here
+# before any campaign-2 run; predictions in analytics/predictions-2026-11.md.
+CELLS_X4 = {"lshade": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]}
+TUNER_SEEDS_X4 = list(range(1, 10))  # t0 (static_best, sched3) exists from the desktop
+KNOB_GROUPS = {  # X1: knob index groups; in-run = read while a local run is in progress
+    "bipop": {"in": [0, 1], "rs": [2, 3]},   # sigma kick, tolerance scale | pop scale, regime
+    "bipopa": {"in": [0, 1], "rs": [2, 3]},
+}
+# X3 base per cell: the budget-matched tuned schedule (R2bm) the first campaign's analysis chose
+# on the extraction band (analytics/results/costs.csv; identical for both residual recipes).
+X3_BASES = {
+    ("bipop", 1004): "sched3", ("bipop", 1011): "sched3", ("bipop", 15): "sched3_t2",
+    ("bipop", 16): "sched3_t2", ("bipop", 18): "sched3", ("bipop", 19): "sched3",
+    ("bipop", 20): "sched3_t1", ("bipop", 21): "sched3_t1", ("bipop", 22): "sched3_t2",
+    ("bipop", 23): "sched3_t2", ("bipop", 24): "sched3_t2",
+    ("bipopa", 1007): "sched3_t2", ("bipopa", 1008): "sched3_t3", ("bipopa", 15): "sched3_t3",
+    ("bipopa", 16): "sched3_t2", ("bipopa", 18): "sched3_t3", ("bipopa", 19): "sched3_t2",
+    ("bipopa", 20): "sched3_t1", ("bipopa", 21): "sched3_t1", ("bipopa", 22): "sched3_t2",
+    ("bipopa", 23): "sched3", ("bipopa", 24): "sched3_t3",
+    ("jso", 1006): "sched3_t2", ("lshade", 1010): "sched3_t1",
+}
+X3_RECIPE = "ppo_ressched_e10"
+RECIPES2 = {
+    X3_RECIPE: {"engines": ["bipop", "bipopa", "lshade", "jso"], "kind": "train_tf",
+                "label": "ppo_ressched_e10_s{seed}_tf",
+                "params": {**RECIPES["ppo_res_e10"]["params"], "base": "schedule:<X3_BASES>"}},
+}
+
+
+def x4_cell_list():
+    return [(a, f) for a, fs in CELLS_X4.items() for f in fs]
+
+
+def all_cell_list():
+    """Both campaigns' engine-cells (43 + the ten X4 cells)."""
+    return cell_list() + x4_cell_list()
+
+
+def rl_labels2(algo, fid):
+    """Campaign-2 trained arms of a cell (X3), (recipe, seed, deterministic label)."""
+    if (algo, fid) not in X3_BASES:
+        return []
+    return [(X3_RECIPE, s, RECIPES2[X3_RECIPE]["label"].format(seed=s)) for s in TRAIN_SEEDS_CLUSTER]
+
+
+def all_rl_labels(algo, fid):
+    return rl_labels(algo) + rl_labels2(algo, fid)
+
+
+def all_recipes_for(algo, fid):
+    return recipes_for(algo) + ([X3_RECIPE] if (algo, fid) in X3_BASES else [])
+
+
+def recipe_params(recipe):
+    return (RECIPES.get(recipe) or RECIPES2[recipe])["params"]
+
+
 # ------------------------------------------------------------------ analysis
 BOOTSTRAP_SEED = 20261117
 BOOTSTRAP_REPS = 10_000
@@ -156,6 +215,19 @@ def build():
                               "chain (static + sched3)); among the static and sched3 arms of tuner "
                               "seeds t0..t(k-1), the one with the lowest mean portfolio score on the "
                               "extraction band; reported on the confirmation bands",
+        "campaign2": {
+            "doc": "claude/analytics-paper-extension-plan-2026-11.md; analytics/predictions-2026-11.md",
+            "x4_cells": {a: list(fs) for a, fs in CELLS_X4.items()},
+            "x4_tuner_seeds": TUNER_SEEDS_X4,
+            "x1_knob_groups": KNOB_GROUPS,
+            "x1_arms": {"prin": "det policy, in-run knobs replaced by their median replay",
+                        "prrs": "det policy, restart-level knobs replaced by their median replay",
+                        "prinyk": "sampled policy, in-run knobs yoked to extraction run i mod n",
+                        "prrsyk": "sampled policy, restart-level knobs yoked"},
+            "x3_recipe": RECIPES2,
+            "x3_bases": {f"{a}/{tag(f)}": v for (a, f), v in sorted(X3_BASES.items())},
+            "training_seeds": TRAIN_SEEDS_CLUSTER,
+        },
         "analysis": {"bootstrap_seed": BOOTSTRAP_SEED, "bootstrap_reps": BOOTSTRAP_REPS,
                      "resampling_unit": "instance (multi-instance bands), run (CEC'22 official)"},
     }
@@ -202,7 +274,7 @@ def check(verbose=True):
     problems = []
     existing = _existing_pairs()
     used_iids = {s: {i for i, _ in p} for s, p in existing.items()}
-    fids = sorted({f for _, f in cell_list()})
+    fids = sorted({f for _, f in all_cell_list()})
     for fid in fids:
         s = suite_of(fid)
         dev = set(test_pairs(fid))
@@ -226,7 +298,7 @@ def check(verbose=True):
         if not {i for i, _ in sets["extraction"]} <= set(train_instances(fid)):
             problems.append(f"{tag(fid)}: extraction instances outside the training range")
     ext_seeds = {s for _, s in bands.band_pairs(15, "extraction")}
-    for name, rec in RECIPES.items():
+    for name, rec in {**RECIPES, **RECIPES2}.items():
         n_ep = rec["params"]["updates"] * rec["params"]["episodes_per_update"]
         for seed in TRAIN_SEEDS_CLUSTER:
             if rec["kind"] == "train_ues":

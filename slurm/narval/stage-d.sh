@@ -4,7 +4,7 @@ set -euo pipefail
 source "${PROJECT_ROOT:?}/slurm/narval/lib.sh"
 mhrl_activate
 mhrl_banner
-python -m mhrl.analytics
+python -m mhrl.analytics ${MHRL_ANALYTICS_ARGS:-}
 echo
 echo "To bring the tables home (small files):"
 echo "  rsync -a $MHRL_RUN/analysis/ $PROJECT_ROOT/analytics/results/ && cd $PROJECT_ROOT && git add analytics/results && git commit -m 'Analytics campaign: stage D tables' && git push"

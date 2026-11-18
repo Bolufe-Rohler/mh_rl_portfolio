@@ -140,6 +140,9 @@ def _tree_env(root, budget_factor=None):
 
 
 # ------------------------------------------------------------------ smoke pipeline
+SMOKE_STAGES = ("A", "B", "C", "A2", "B2", "C2")  # campaign 2 (2026-11-18) builds on A-C
+
+
 def smoke(base, log, cores):
     root = base / "smoke"
     if root.exists():
@@ -148,7 +151,7 @@ def smoke(base, log, cores):
     env["MHRL_NODE_CORES"] = str(cores)
     py = [sys.executable, "-m"]
     steps = [py + ["mhrl.cluster", "init", "--smoke"]]
-    for s in ("A", "B", "C"):
+    for s in SMOKE_STAGES:
         steps += [py + ["mhrl.cluster", "manifest", "--stage", s, "--smoke"],
                   py + ["mhrl.cluster", "slices", "--stage", s, "--node-cores", str(cores)]]
     t0 = time.time()
@@ -156,7 +159,7 @@ def smoke(base, log, cores):
         if _run(cmd, env, log)[0] != 0:
             return {"ok": False, "failed": " ".join(cmd[2:])}
     stages = {}
-    for s in ("A", "B", "C"):
+    for s in SMOKE_STAGES:
         n = len(json.loads((root / "campaign" / s / "slices.json").read_text())["tasks"])
         for t in range(n):
             e = dict(env, MHRL_DEADLINE=str(time.time() + 3000), MHRL_TASK_SECONDS="3300")
@@ -166,7 +169,7 @@ def smoke(base, log, cores):
         if rc != 0:
             return {"ok": False, "stages": stages, "failed": f"stage {s} incomplete",
                     "seconds": round(time.time() - t0)}
-    rc, _ = _run(py + ["mhrl.analytics", "--smoke"], env, log)
+    rc, _ = _run(py + ["mhrl.analytics", "--smoke", "--campaign2"], env, log)
     out = root / "analysis"
     ok = rc == 0 and (out / "ladder.md").exists()
     return {"ok": ok, "stages": stages, "analysis": ok, "seconds": round(time.time() - t0),
@@ -241,7 +244,7 @@ def _report_md(rep):
               f"{f['n']} (function, instance) sets, worst relative difference {f['worst_rel_diff']:.2e} "
               f"against the reference computed with {f['reference_versions']}"]
         L += ["- " + p for p in f["problems"]]
-    for k, title in (("tests", "Unit tests"), ("smoke", "Smoke pipeline (stages A-C + analysis)")):
+    for k, title in (("tests", "Unit tests"), ("smoke", "Smoke pipeline (stages A-C, A2-C2 + analysis)")):
         if k in rep:
             L += ["", f"## {title}: {'OK' if rep[k]['ok'] else 'FAILED'}", "",
                   "```", json.dumps({x: y for x, y in rep[k].items() if x != "tail"}, indent=1),

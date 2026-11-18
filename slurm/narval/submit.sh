@@ -5,6 +5,11 @@
 #     ACCOUNT=<cpu-account> THEN="B C D" bash slurm/narval/submit.sh A   # A, then B, C, D
 #     ACCOUNT=<cpu-account> bash slurm/narval/submit.sh B            # B (needs A complete)
 #     DRY=1 ... bash slurm/narval/submit.sh A                        # print, submit nothing
+#     ACCOUNT=<cpu-account> THEN="B2 C2 D2" bash slurm/narval/submit.sh A2  # campaign 2
+#
+# Campaign 2 (2026-11-18): A2 (X4 tuning + trainings, X3 trainings) needs a preflight passed
+# after the campaign-2 commit; B2 needs A2; C2 needs B2 and campaign 1's C; D2 = analysis of
+# both campaigns (python -m mhrl.analytics --campaign2).
 #
 # A, B, C: the stage's manifest (built once, never rewritten), cost-balanced slices of the lines
 # still to do, one array of whole-node tasks (TIME, default 3:00:00, which keeps every node
@@ -16,7 +21,7 @@
 # preflight), unless FORCE=1.
 
 set -euo pipefail
-STAGE="${1:?usage: submit.sh A|B|C|D}"
+STAGE="${1:?usage: submit.sh A|B|C|D|A2|B2|C2|D2}"
 : "${ACCOUNT:?set ACCOUNT=<cpu account>}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/lib.sh"
@@ -44,16 +49,26 @@ PY
         B) python -m mhrl.cluster status --stage A >/dev/null || { echo "stage A is not complete" >&2; exit 1; } ;;
         C) python -m mhrl.cluster status --stage B >/dev/null || { echo "stage B is not complete" >&2; exit 1; } ;;
         D) python -m mhrl.cluster status --stage C >/dev/null || { echo "stage C is not complete" >&2; exit 1; } ;;
+        A2) python - <<PY || { echo "stage A2 needs a preflight passed with the campaign-2 smoke (FORCE=1 to override)" >&2; exit 1; }
+import json, sys
+r = json.load(open("$MHRL_RUN/campaign/preflight/report.json"))
+sys.exit(0 if r.get("ok") and "C2" in (r.get("smoke") or {}).get("stages", {}) else 1)
+PY
+           ;;
+        B2) python -m mhrl.cluster status --stage A2 >/dev/null || { echo "stage A2 is not complete" >&2; exit 1; } ;;
+        C2) { python -m mhrl.cluster status --stage B2 >/dev/null && python -m mhrl.cluster status --stage C >/dev/null; } || { echo "stage C2 needs B2 and C complete" >&2; exit 1; } ;;
+        D2) python -m mhrl.cluster status --stage C2 >/dev/null || { echo "stage C2 is not complete" >&2; exit 1; } ;;
         *) echo "unknown stage $STAGE" >&2; exit 1 ;;
     esac
 fi
 
 # ---------------------------------------------------------------- stage D
-if [[ "$STAGE" == "D" ]]; then
-    JID=$(run sbatch --parsable --account="$ACCOUNT" --job-name=mhrl-D --nodes=1 --ntasks=1 \
-        --cpus-per-task=8 --mem=32G --time=1:00:00 --output="$MHRL_RUN/logs/D/%x-%j.out" \
+if [[ "$STAGE" == "D" || "$STAGE" == "D2" ]]; then
+    [[ "$STAGE" == "D2" ]] && EXPORTS="$EXPORTS,MHRL_ANALYTICS_ARGS=--campaign2"
+    JID=$(run sbatch --parsable --account="$ACCOUNT" --job-name=mhrl-$STAGE --nodes=1 --ntasks=1 \
+        --cpus-per-task=8 --mem=32G --time=1:00:00 --output="$MHRL_RUN/logs/$STAGE/%x-%j.out" \
         --export="$EXPORTS" "$HERE/stage-d.sh")
-    echo "stage D: job $JID -> $MHRL_RUN/analysis/"
+    echo "stage $STAGE: job $JID -> $MHRL_RUN/analysis/"
     exit 0
 fi
 

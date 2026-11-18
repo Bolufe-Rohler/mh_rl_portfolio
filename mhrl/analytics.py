@@ -40,6 +40,18 @@ single official CEC'22 instance), B = 10,000, seed ledger.BOOTSTRAP_SEED):
   vs_best10_det     R4det - T10          total_det       R4det - R0
   clock             R3a(budget clock) - R3a          (UES F4, f15, f23)
 Outputs: runs.csv.gz, arms.csv, tuned_bars.csv, gains.csv, costs.csv, ladder.md.
+
+Campaign 2 (--campaign2; 2026-11-18, claude/analytics-paper-extension-plan-2026-11.md; committed
+before any campaign-2 run, predictions in analytics/predictions-2026-11.md). Adds the X4 cells
+(L-SHADE, BBOB f15-f24), the X3 recipe ppo_ressched_e10 (residual around the R2bm schedule) and:
+  partial_in_det      R4det - PRin       (in-run knobs replayed: what feedback on them buys)
+  partial_rs_det      R4det - PRrs       (restart-level knobs replayed)
+  partial_in_sampled  R4sampled - PRinyk     partial_rs_sampled  R4sampled - PRrsyk
+  vs_schedule_det     R4det - R2bm       vs_schedule_sampled  R4sampled - R2bm
+and time_dependence.csv (X2): per trained arm and knob, on its deterministic extraction-band
+runs, the share of the applied action's variance that lies between decision indices (a pure
+function of time would be 1) and within them (what depends on the run's state and instance).
+Without the flag the output is exactly the first campaign's.
 """
 import argparse
 import csv
@@ -74,6 +86,20 @@ COMPARISONS = [  # (name, arm a, arm b): a - b; per trained arm unless the arms 
     ("clock", "R3a_budget", "R3a"),
 ]
 TUNED_ONLY = {"configuration", "schedule_tuned"}
+COMPARISONS2 = [
+    ("partial_in_det", "R4det", "PRin"),
+    ("partial_rs_det", "R4det", "PRrs"),
+    ("partial_in_sampled", "R4sampled", "PRinyk"),
+    ("partial_rs_sampled", "R4sampled", "PRrsyk"),
+    ("vs_schedule_det", "R4det", "R2bm"),
+    ("vs_schedule_sampled", "R4sampled", "R2bm"),
+]
+CAMPAIGN2 = False  # set by main(--campaign2)
+PARTIAL_RUNGS = (("prinyk_", "PRinyk"), ("prrsyk_", "PRrsyk"), ("prin_", "PRin"), ("prrs_", "PRrs"))
+
+
+def comparisons():
+    return COMPARISONS + (COMPARISONS2 if CAMPAIGN2 else [])
 STATIC_RUNS = (128 + 1) * 8  # tune_static screening with the default parameters; + 32 per refined
 
 
@@ -104,7 +130,7 @@ def chain_runs(cell, n):
 
 
 def training_episodes(recipe):
-    p = ledger.RECIPES[recipe]["params"]
+    p = ledger.recipe_params(recipe)
     n = p["updates"] * p["episodes_per_update"]
     if p.get("det_eval_every"):
         n += (p["updates"] // p["det_eval_every"]) * p.get("det_eval_seeds", 0)
@@ -138,11 +164,14 @@ def analyse_cell(algo, fid, smoke, writers):
     cell = f"{algo}_{tag(fid)}_d{ledger.DIM}"
     r1, r2 = ledger.tuned_labels()
     if smoke:  # the smoke campaign tunes t0 and one cluster seed only
-        from .cluster import _tuned_labels
-        s1, s2 = _tuned_labels(algo, True)
+        from .cluster import SMOKE2_X4, _tuned_labels, _x4_tuned_labels
+        s1, s2 = _x4_tuned_labels(True) if (algo, fid) in SMOKE2_X4 else _tuned_labels(algo, True)
         r1 = [l if l in s1 else None for l in r1]
         r2 = [l if l in s2 else None for l in r2]
-    rl = ledger.rl_labels(algo)
+    rl = ledger.all_rl_labels(algo, fid) if CAMPAIGN2 else ledger.rl_labels(algo)
+    if smoke and CAMPAIGN2:  # the smoke trains X3 on its own two cells only
+        from .cluster import SMOKE2_X3
+        rl = ledger.rl_labels(algo) + (ledger.rl_labels2(algo, fid) if (algo, fid) in SMOKE2_X3 else [])
     if smoke:
         rl = [a for a in rl if a[1] == ledger.TRAIN_SEEDS_CLUSTER[0]]
     costs = {n: chain_runs(cell, n) for n in range(ledger.K_TUNE)}
@@ -156,7 +185,7 @@ def analyse_cell(algo, fid, smoke, writers):
     ext = {l: load_eval(cell, "extraction", l) for l in r1 + r2}
     r1, r2 = r1_all, r2_all  # indexable by tuner seed below; absent labels are skipped
     bars = {}
-    for recipe in ledger.recipes_for(algo):
+    for recipe in (ledger.all_recipes_for(algo, fid) if CAMPAIGN2 else ledger.recipes_for(algo)):
         k = max(1, int(training_episodes(recipe) // mean_chain)) if mean_chain else 1
         k = min(k, len(have))
         pick = lambda labels: min(labels, key=lambda l: ext[l]["score_mean"]) if labels else None  # noqa: E731
@@ -177,6 +206,8 @@ def analyse_cell(algo, fid, smoke, writers):
         for _, _, src in rl:
             labels += [src, src + "_stoch", f"rpmed_{src}", f"rpyoke_{src}", f"rpmean_{src}",
                        f"rpmedb_{src}"]
+            if CAMPAIGN2 and algo in ledger.KNOB_GROUPS:
+                labels += [f"{p}{src}" for p, _ in PARTIAL_RUNGS]
         ref_keys = None
         for l in labels:
             ev = load_eval(cell, band, l)
@@ -209,7 +240,7 @@ def analyse_cell(algo, fid, smoke, writers):
             if l in r2:
                 return "R2"
             for p, r in (("rpmedb_", "R3a_budget"), ("rpmed_", "R3a"), ("rpyoke_", "R3b"),
-                         ("rpmean_", "R1p")):
+                         ("rpmean_", "R1p")) + PARTIAL_RUNGS:
                 if l.startswith(p):
                     return r
             return "R4sampled" if l.endswith("_stoch") else "R4det"
@@ -251,9 +282,10 @@ def analyse_cell(algo, fid, smoke, writers):
             names = {"R0": "default", "R3a": f"rpmed_{src}", "R3b": f"rpyoke_{src}",
                      "R1p": f"rpmean_{src}", "R3a_budget": f"rpmedb_{src}", "R4det": src,
                      "R4sampled": f"{src}_stoch"}
+            names.update({r: f"{p}{src}" for p, r in PARTIAL_RUNGS})
             b = bars[recipe if recipe != "-" else ledger.recipes_for(algo)[0]]
             names.update({x: b[x] for x in ("R1bm", "R2bm", "Tbm", "T10")})
-            for comp, a, c in COMPARISONS:
+            for comp, a, c in comparisons():
                 if (recipe == "-") != (comp in TUNED_ONLY):
                     continue
                 la, lc = names.get(a), names.get(c)
@@ -273,6 +305,58 @@ def analyse_cell(algo, fid, smoke, writers):
         out["bands"][band] = {"arms": {l: (rung_of(l), float(v[1].mean()), float(v[0].mean()))
                                        for l, v in evs.items()}, "gains": bres}
     return out
+
+
+# ------------------------------------------------------------------ X2: time dependence
+def knob_group(algo, j):
+    if algo in ledger.KNOB_GROUPS:
+        return next(g for g, idx in ledger.KNOB_GROUPS[algo].items() if j in idx)
+    return "rs" if algo == "ues" else "in"  # UES g12: restart-level; L-SHADE / jSO: in-run
+
+
+def variance_shares(seqs):
+    """seqs: list of (T_i, A) action arrays. Per knob: (total variance over every decision,
+    between-index share, within-index share); shares sum to 1 (nan if the knob is constant)."""
+    X = np.concatenate(seqs)
+    t = np.concatenate([np.arange(len(s)) for s in seqs])
+    tot = X.var(axis=0)
+    mu = np.array([X[t == k].mean(axis=0) for k in range(t.max() + 1)])
+    between = ((mu[t] - X.mean(axis=0)) ** 2).mean(axis=0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        b = np.where(tot > 0, between / tot, np.nan)
+    return tot, b, 1 - b
+
+
+def time_dependence(cells, smoke, path):
+    from .replay import unpad
+    rows = []
+    for algo, fid in cells:
+        cell = f"{algo}_{tag(fid)}_d{ledger.DIM}"
+        rl = ledger.all_rl_labels(algo, fid)
+        if smoke:
+            rl = [x for x in rl if x[1] == ledger.TRAIN_SEEDS_CLUSTER[0]]
+        for recipe, seed, src in rl:
+            f = CELLS / cell / "extraction" / f"traj_{src}.npz"
+            if not f.exists():
+                continue
+            with np.load(f) as z:
+                arr = z["act64"] if "act64" in z.files else z["act"]
+            seqs = [s for s in unpad(arr) if len(s)]
+            if not seqs:
+                continue
+            tot, b, w = variance_shares(seqs)
+            for j in range(len(tot)):
+                rows.append({"cell": cell, "algo": algo, "fid": fid, "recipe": recipe,
+                             "training_seed": seed, "label": src, "knob": j,
+                             "group": knob_group(algo, j), "n_runs": len(seqs),
+                             "variance": round(float(tot[j]), 6),
+                             "between_index_share": None if np.isnan(b[j]) else round(float(b[j]), 4),
+                             "within_index_share": None if np.isnan(w[j]) else round(float(w[j]), 4)})
+    with open(path, "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ["cell"])
+        wr.writeheader()
+        wr.writerows(rows)
+    return rows
 
 
 # ------------------------------------------------------------------ report
@@ -299,9 +383,11 @@ def ladder_md(results, smoke):
                 L.append(f"| {g} | {l} | {s:.2f} | {r:.2f} |")
             L += ["", "| comparison | recipe | dR per seed |", "|---|---|---|"]
             for (comp, recipe), rows in sorted(b["gains"].items(),
-                                               key=lambda x: ([c[0] for c in COMPARISONS].index(x[0][0]), x[0][1])):
+                                               key=lambda x: ([c[0] for c in comparisons()].index(x[0][0]), x[0][1])):
                 L.append(f"| {comp} | {recipe} | {_fmt(rows)} |")
-                if comp in ("feedback_det", "feedback_sampled", "vs_bar_det", "discovery"):
+                if comp in ("feedback_det", "feedback_sampled", "vs_bar_det", "discovery",
+                            "partial_in_det", "partial_rs_det", "partial_in_sampled",
+                            "partial_rs_sampled", "vs_schedule_det"):
                     c = count.setdefault((comp, recipe, band if band != "confirmation_regen" else band),
                                          [0, 0, 0])
                     for r in rows:
@@ -322,14 +408,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true", help="the preflight's smoke cells only")
+    ap.add_argument("--campaign2", action="store_true", help="both campaigns (X1-X4)")
     a = ap.parse_args()
+    global CAMPAIGN2
+    CAMPAIGN2 = a.campaign2
     out = Path(a.out) if a.out else Path(os.environ.get("MHRL_RUN", ".")) / "analysis"
     out.mkdir(parents=True, exist_ok=True)
     if a.smoke:
         from .cluster import SMOKE_CELLS
-        cells = SMOKE_CELLS
+        from .cluster import SMOKE2_X4
+        cells = SMOKE_CELLS + (SMOKE2_X4 if CAMPAIGN2 else [])
     else:
-        cells = ledger.cell_list()
+        cells = ledger.all_cell_list() if CAMPAIGN2 else ledger.cell_list()
     fields = {
         "arms": ["cell", "algo", "fid", "function", "band", "label", "rung", "n", "success",
                  "R_mean", "R_median", "ETT_median", "score_mean"],
@@ -356,6 +446,8 @@ def main():
     for fh in handles:
         fh.close()
     (out / "ladder.md").write_text(ladder_md(results, a.smoke))
+    if CAMPAIGN2:
+        time_dependence(cells, a.smoke, out / "time_dependence.csv")
     n_missing = sum(len(r["missing"]) for r in results)
     print(f"analysis: {len(results)} engine-cells -> {out} "
           f"({n_missing} expected evaluations missing)")

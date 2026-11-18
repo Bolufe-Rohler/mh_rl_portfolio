@@ -3,6 +3,7 @@
 # Fir / Nibi / Rorqual node, 128 GB), about 10 minutes (limit 1.5 h).
 #
 #     ACCOUNT=<cpu-account> bash slurm/narval/01-preflight.sh      # from a login node: submits
+#     ACCOUNT=<cpu-account> bash slurm/narval/01-preflight.sh --skip-timing   # campaign 2
 #
 # Runs python -m mhrl.preflight: versions and seed ledger; function values against the desktop
 # references; unit tests; smoke run of every job kind through the real runner (stages A-C at a
@@ -22,9 +23,9 @@ if [[ -z "${SLURM_JOB_ID:-}" ]]; then
     source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
     mkdir -p "$MHRL_RUN/logs"
     sbatch --account="$ACCOUNT" --output="$MHRL_RUN/logs/preflight-%j.out" \
-        --cpus-per-task="$NODE_CORES" --mem="$MEM" \
+        --cpus-per-task="$NODE_CORES" --mem="$MEM" --time="${TIME:-3:00:00}" \
         --export=ALL,PROJECT_ROOT="$PROJECT_ROOT",MHRL_RUN="$MHRL_RUN",VENV="$VENV",PYVER="$PYVER",NODE_CORES="$NODE_CORES",MEM="$MEM" \
-        "${BASH_SOURCE[0]}"
+        "${BASH_SOURCE[0]}" "$@"   # e.g. --skip-timing (campaign 2 keeps the measured speed)
     echo "log: $MHRL_RUN/logs/preflight-<jobid>.out; report: $MHRL_RUN/campaign/preflight/report.md"
     exit 0
 fi

@@ -21,6 +21,15 @@ Labels (never reused for anything else):
                       held constant.
 <src> is a deterministic label of the same cell (e.g. ppo_res_e10_s3_tf, ppo_g12_s3).
 
+Campaign 2 (2026-11-18, X1 knob-level partial replay; mhrl engines with ledger.KNOB_GROUPS only).
+The policy runs closed loop, but the knobs of one group take recorded values instead of its own:
+  prin_<src>     deterministic <src>; in-run knobs (ledger.KNOB_GROUPS[algo]["in"]) replaced by
+                      the rpmed table's entries for those knobs (decision index clock, last held)
+  prrs_<src>     the same for the restart-level knobs (["rs"])
+  prinyk_<src>   sampled <src>_stoch; in-run knobs yoked to extraction run i mod n of <src>_stoch
+  prrsyk_<src>   sampled; restart-level knobs yoked
+Hypothesis H predicts prin < <src> and prrs ~ <src> wherever <src> beats its own replay.
+
 What is replayed: mhrl engines (lshade, jso, bipop, bipopa) the APPLIED action
 (clip(base + scale * tanh(u), -1, 1) for residual arms; stored as act64, float64); every engine
 casts the action to float64 in set_action, so the replay is exact. UES: the policy's own
@@ -33,7 +42,9 @@ import json
 
 import numpy as np
 
-PREFIXES = ("rpmed", "rpmedb", "rpyoke", "rpmean")
+PREFIXES = ("rpmed", "rpmedb", "rpyoke", "rpmean", "prin", "prrs", "prinyk", "prrsyk")
+PARTIAL = {"prin": ("in", False), "prrs": ("rs", False),  # kind -> (knob group, yoked/sampled)
+           "prinyk": ("in", True), "prrsyk": ("rs", True)}
 
 
 def parse(label):
@@ -46,6 +57,28 @@ def parse(label):
 
 def is_replay(label):
     return parse(label) is not None
+
+
+# ------------------------------------------------------------------ campaign 2 helpers (2026-11-18)
+def base_at(base, t, n_intervals):
+    """The residual base at decision t: a constant (1-D) or a per-phase schedule (2-D, phases of
+    equal length, phase = min(t * P // n_intervals, P - 1): exactly SchedulePolicy's rule)."""
+    if base.ndim == 1:
+        return base
+    P = len(base)
+    return base[min(t * P // n_intervals, P - 1)]
+
+
+def apply_override(a, override, t):
+    """Partial replay (X1): the policy's applied action with the masked knobs replaced by the
+    table's entry for decision t (the last entry held past the table's end)."""
+    if override is None:
+        return a
+    a = np.array(a, dtype=np.float64)
+    mask = np.asarray(override["mask"], dtype=bool)
+    tab = override["table"]
+    a[mask] = np.asarray(tab[min(t, len(tab) - 1)], dtype=np.float64)[mask]
+    return a
 
 
 # ------------------------------------------------------------------ tables (pure functions)
@@ -130,6 +163,8 @@ def mhrl_tasks(algo, fid, dim, label, pairs, budget_factor, n_intervals):
     """(controller summary for the eval json, task tuples for evaluate.run_tasks)."""
     kind, src = parse(label)
     _check_source(kind, src)
+    if kind in PARTIAL:
+        return _partial_tasks(algo, fid, dim, kind, src, label, pairs, budget_factor, n_intervals)
     if kind == "rpyoke":
         data, meta = _load_source(algo, fid, dim, src + "_stoch")
         seqs = _nonempty(unpad(data["act64"]), label)
@@ -147,6 +182,41 @@ def mhrl_tasks(algo, fid, dim, label, pairs, budget_factor, n_intervals):
     tasks = [(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, True)
              for iid, seed in pairs]
     return spec, tasks
+
+
+def partial_mask(algo, kind):
+    from .algorithms import get_algorithm
+    from .ledger import KNOB_GROUPS
+    if algo not in KNOB_GROUPS:
+        raise ValueError(f"partial replay ({kind}) needs ledger.KNOB_GROUPS[{algo!r}]")
+    mask = np.zeros(get_algorithm(algo).ACTION_DIM, dtype=bool)
+    mask[KNOB_GROUPS[algo][PARTIAL[kind][0]]] = True
+    return mask
+
+
+def _partial_tasks(algo, fid, dim, kind, src, label, pairs, budget_factor, n_intervals):
+    from .jobs import resolve_controller
+    group, yoked = PARTIAL[kind]
+    mask = partial_mask(algo, kind).tolist()
+    pol = resolve_controller(algo, fid, dim, src + "_stoch" if yoked else src)
+    summary = {"type": "partial_replay", "kind": kind, "group": group, "mask": mask,
+               "policy": pol}
+    if yoked:
+        data, meta = _load_source(algo, fid, dim, src + "_stoch")
+        seqs = _nonempty(unpad(data["act64"]), label)
+        summary.update(source=meta, rule="test run i: masked knobs from extraction run i mod n "
+                                         "of the sampled policy, the rest from the live policy")
+        tasks = [(algo, fid, iid, dim, seed,
+                  {**pol, "override": {"mask": mask, "table": seqs[i % len(seqs)].tolist()}},
+                  budget_factor, n_intervals, True)
+                 for i, (iid, seed) in enumerate(pairs)]
+        return summary, tasks
+    data, meta = _load_source(algo, fid, dim, src)
+    table = median_table(_nonempty(unpad(data["act64"]), label))
+    summary.update(source=meta, table=table.tolist())
+    spec = {**pol, "override": {"mask": mask, "table": table.tolist()}}
+    return summary, [(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, True)
+                     for iid, seed in pairs]
 
 
 def eval_one(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, keep_traj):
