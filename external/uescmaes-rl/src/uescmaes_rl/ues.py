@@ -281,8 +281,17 @@ class _Counter:
 
 # --------------------------------------------------------------------- driver
 
-def run_ues(objective,
+def run_ues(objective, **kw) -> "UESResult":
+    """Run UES (see `_run_ues_g`).  2026-11-19 (mh_rl_portfolio X5): the body became the
+    generator `_run_ues_g` so a controller can act at in-run checkpoints; without a
+    checkpointer it never yields and this wrapper returns exactly what run_ues returned."""
+    from uescmaes_rl.inrun import drain
+    return drain(_run_ues_g(objective, **kw))
+
+
+def _run_ues_g(objective,
             *,
+            ck=None,
             dimension: int,
             bound: float,
             budget: int,
@@ -407,6 +416,8 @@ def run_ues(objective,
             ext = external_used_fn() if external_used_fn is not None else 0
             remaining_fraction = (clock_budget - counter.used - ext) / clock_budget
         min_step = _threshold(p, remaining_fraction, step_diameter)
+        if ck is not None:  # X5 in-run threshold knob: a multiplier on the schedule
+            min_step = min_step * ck.thr_mult
         max_step = p.step_ratio * min_step
         if iteration == 0:
             min_step_first = min_step
@@ -474,6 +485,12 @@ def run_ues(objective,
         population[write] = trials
         population_f[write] = trial_f
         iteration += 1
+        if ck is not None and ck.due():  # X5: in-run checkpoint (UES phase)
+            yield from ck.checkpoint("ues", {
+                "thr_frac": (min_step / step_diameter) if step_diameter > 0 else 0.0,
+                "ues_remaining": float(remaining_fraction),
+                "follower_updates": follower_updates, "trials": trials_total,
+                "merges": merges, "iterations": iteration})
 
     # -- final merge so the reported best includes the last generation --------
     finite = np.isfinite(population_f)

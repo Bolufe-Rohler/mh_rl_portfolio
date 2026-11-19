@@ -45,7 +45,7 @@ from dataclasses import dataclass, field, asdict
 
 import numpy as np
 
-from uescmaes_rl.ues import UESParams, min_ues_budget, run_ues
+from uescmaes_rl.ues import UESParams, _run_ues_g, min_ues_budget, run_ues
 from uescmaes_rl.cmaes import (CMAParams, LocalOptimizer, NumpyCMAES, PyCMAAdapter,
                                covariance_from_population, default_local_optimizer)
 
@@ -98,7 +98,15 @@ class _Pool:
         return self.cap - self.used
 
 
-def run_segment(objective, *, dimension: int, bound: float, budget: int,
+def run_segment(objective, **kw) -> "SegmentResult":
+    """One segment (see `_run_segment_g`).  2026-11-19 (X5): the body became a generator
+    so in-run checkpoints can reach the controller; without a checkpointer it never
+    yields and this returns exactly what run_segment returned before."""
+    from uescmaes_rl.inrun import drain
+    return drain(_run_segment_g(objective, **kw))
+
+
+def _run_segment_g(objective, *, ck=None, dimension: int, bound: float, budget: int,
                 ues_params: UESParams | None = None,
                 hybrid_params: HybridParams | None = None,
                 cma_params: CMAParams | None = None,
@@ -139,12 +147,16 @@ def run_segment(objective, *, dimension: int, bound: float, budget: int,
     def wrapped(X):
         X = np.atleast_2d(X)
         counted.used += X.shape[0]
-        return np.asarray(objective(X), dtype=float).ravel()
+        f = np.asarray(objective(X), dtype=float).ravel()
+        if ck is not None:
+            ck.observe(f)
+        return f
 
     # ------------------------------------------------------------- exploration
     if ues_live:
-        r = run_ues(wrapped, dimension=d, bound=bound, budget=ues_alloc, params=up,
-                    start_point=start_point, rng=rng, min_iterations=min_iterations)
+        r = yield from _run_ues_g(wrapped, ck=ck, dimension=d, bound=bound, budget=ues_alloc,
+                                  params=up, start_point=start_point, rng=rng,
+                                  min_iterations=min_iterations)
         leaders, leader_f = r.leaders, r.leader_f
         ues_used, ues_best_f = r.evaluations_used, r.best_f
         best_x, best_f = r.best_x.copy(), r.best_f
@@ -177,8 +189,14 @@ def run_segment(objective, *, dimension: int, bound: float, budget: int,
             raise ValueError(f"unknown c0_source {cp.c0_source!r}")
 
         before = counted.used
-        cma_res = opt.run(wrapped, best_x, sigma0=sigma0, budget=cma_alloc,
-                          params=cp, rng=rng, c0=c0)
+        if ck is None:
+            cma_res = opt.run(wrapped, best_x, sigma0=sigma0, budget=cma_alloc,
+                              params=cp, rng=rng, c0=c0)
+        else:
+            if not hasattr(opt, "run_g"):
+                raise ValueError("in-run checkpoints need the pycma local optimizer")
+            cma_res = yield from opt.run_g(wrapped, best_x, sigma0=sigma0, budget=cma_alloc,
+                                           params=cp, rng=rng, c0=c0, ck=ck)
         cma_used = counted.used - before
         if cma_res.best_f < best_f:
             best_f, best_x = float(cma_res.best_f), cma_res.best_x.copy()

@@ -137,6 +137,25 @@ RECIPES2 = {
 }
 
 
+# ------------------------------------------------------------------ campaign 3 (X5, 2026-11-19)
+# UES-CMA-ES with in-run knobs ("ues13", mhrl/ues_inrun.py, uescmaes_rl/inrun.py): the threshold
+# multiplier (UES), step-size kick and tolerance scale (CMA-ES), at checkpoints every 2 % of the
+# budget, plus the g12 structural knobs at segment starts. Same 19 cells as campaign 1's UES;
+# bars re-tuned over all knobs (t0 = tune_seed None, t1-t9); recipe = ppo_g12's parameters.
+CELLS_X5 = {"ues13": list(CELLS["ues"])}
+TUNER_SEEDS_X5 = list(range(1, 10))
+KNOB_GROUPS["ues13"] = {"in": [9, 10, 11], "rs": list(range(9))}  # z: 9 g12 continuous + 3
+X5_RECIPE = "ppo_g13"
+RECIPES3 = {
+    X5_RECIPE: {"engines": ["ues13"], "kind": "train_ues", "label": "ppo_g13_s{seed}",
+                "params": {**RECIPES["ppo_g12"]["params"], "algo": "ues13"}},
+}
+
+
+def x5_cell_list():
+    return [(a, f) for a, fs in CELLS_X5.items() for f in fs]
+
+
 def x4_cell_list():
     return [(a, f) for a, fs in CELLS_X4.items() for f in fs]
 
@@ -144,6 +163,17 @@ def x4_cell_list():
 def all_cell_list():
     """Both campaigns' engine-cells (43 + the ten X4 cells)."""
     return cell_list() + x4_cell_list()
+
+
+def all_cell_list3():
+    """Campaigns 1-3: 43 + 10 (X4) + 19 (X5, engine ues13)."""
+    return all_cell_list() + x5_cell_list()
+
+
+def rl_labels3(algo):
+    if algo not in CELLS_X5:
+        return []
+    return [(X5_RECIPE, s, RECIPES3[X5_RECIPE]["label"].format(seed=s)) for s in TRAIN_SEEDS_CLUSTER]
 
 
 def rl_labels2(algo, fid):
@@ -154,15 +184,16 @@ def rl_labels2(algo, fid):
 
 
 def all_rl_labels(algo, fid):
-    return rl_labels(algo) + rl_labels2(algo, fid)
+    return rl_labels(algo) + rl_labels2(algo, fid) + rl_labels3(algo)
 
 
 def all_recipes_for(algo, fid):
-    return recipes_for(algo) + ([X3_RECIPE] if (algo, fid) in X3_BASES else [])
+    return (recipes_for(algo) + ([X3_RECIPE] if (algo, fid) in X3_BASES else [])
+            + ([X5_RECIPE] if algo in CELLS_X5 else []))
 
 
 def recipe_params(recipe):
-    return (RECIPES.get(recipe) or RECIPES2[recipe])["params"]
+    return (RECIPES.get(recipe) or RECIPES2.get(recipe) or RECIPES3[recipe])["params"]
 
 
 # ------------------------------------------------------------------ analysis
@@ -228,6 +259,18 @@ def build():
             "x3_bases": {f"{a}/{tag(f)}": v for (a, f), v in sorted(X3_BASES.items())},
             "training_seeds": TRAIN_SEEDS_CLUSTER,
         },
+        "campaign3": {
+            "doc": "claude/analytics-paper-extension-plan-2026-11.md (X5); analytics/predictions-x5-2026-11.md",
+            "x5_cells": {a: list(fs) for a, fs in CELLS_X5.items()},
+            "x5_tuner_seeds": [None] + TUNER_SEEDS_X5,
+            "x5_knob_groups": KNOB_GROUPS["ues13"],
+            "x5_recipe": RECIPES3,
+            "inrun": {"interval_frac": 0.02, "thr": "4**z x threshold schedule",
+                      "kick": "sigma *= 2**z at a CMA-ES checkpoint",
+                      "tol": "tolx, tolfunrel, tolxstagnation x 10**(6z)"},
+            "x5_arms": ["rpmed", "rpev", "rpyoke", "rpmean", "prin", "prrs", "prinyk",
+                        "prrsyk", "prinev", "prrsev"],
+        },
         "analysis": {"bootstrap_seed": BOOTSTRAP_SEED, "bootstrap_reps": BOOTSTRAP_REPS,
                      "resampling_unit": "instance (multi-instance bands), run (CEC'22 official)"},
     }
@@ -274,7 +317,7 @@ def check(verbose=True):
     problems = []
     existing = _existing_pairs()
     used_iids = {s: {i for i, _ in p} for s, p in existing.items()}
-    fids = sorted({f for _, f in all_cell_list()})
+    fids = sorted({f for _, f in all_cell_list3()})
     for fid in fids:
         s = suite_of(fid)
         dev = set(test_pairs(fid))
@@ -298,7 +341,7 @@ def check(verbose=True):
         if not {i for i, _ in sets["extraction"]} <= set(train_instances(fid)):
             problems.append(f"{tag(fid)}: extraction instances outside the training range")
     ext_seeds = {s for _, s in bands.band_pairs(15, "extraction")}
-    for name, rec in {**RECIPES, **RECIPES2}.items():
+    for name, rec in {**RECIPES, **RECIPES2, **RECIPES3}.items():
         n_ep = rec["params"]["updates"] * rec["params"]["episodes_per_update"]
         for seed in TRAIN_SEEDS_CLUSTER:
             if rec["kind"] == "train_ues":

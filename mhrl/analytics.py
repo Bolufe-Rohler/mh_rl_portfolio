@@ -52,6 +52,14 @@ and time_dependence.csv (X2): per trained arm and knob, on its deterministic ext
 runs, the share of the applied action's variance that lies between decision indices (a pure
 function of time would be 1) and within them (what depends on the run's state and instance).
 Without the flag the output is exactly the first campaign's.
+
+Campaign 3 (--campaign3, implies --campaign2; X5, 2026-11-19): adds engine ues13 (UES-CMA-ES
+with in-run knobs) on campaign 1's 19 UES cells, recipe ppo_g13, and
+  event_clock           R3ev - R3a      (does a segment/checkpoint clock replay better)
+  feedback_event_det    R4det - R3ev    (feedback beyond the event-clock replay)
+  partial_in_event_det  R4det - PRinev  partial_rs_event_det  R4det - PRrsev
+plus x5_vs_g12.csv: per function and training seed, ues13/ppo_g13 minus ues/ppo_g12
+(deterministic), and the two engines' T10 and budget-matched bars, paired on the same runs.
 """
 import argparse
 import csv
@@ -95,11 +103,19 @@ COMPARISONS2 = [
     ("vs_schedule_sampled", "R4sampled", "R2bm"),
 ]
 CAMPAIGN2 = False  # set by main(--campaign2)
+CAMPAIGN3 = False  # set by main(--campaign3)
+COMPARISONS3 = [
+    ("event_clock", "R3ev", "R3a"),
+    ("feedback_event_det", "R4det", "R3ev"),
+    ("partial_in_event_det", "R4det", "PRinev"),
+    ("partial_rs_event_det", "R4det", "PRrsev"),
+]
+EVENT_RUNGS = (("rpev_", "R3ev"), ("prinev_", "PRinev"), ("prrsev_", "PRrsev"))
 PARTIAL_RUNGS = (("prinyk_", "PRinyk"), ("prrsyk_", "PRrsyk"), ("prin_", "PRin"), ("prrs_", "PRrs"))
 
 
 def comparisons():
-    return COMPARISONS + (COMPARISONS2 if CAMPAIGN2 else [])
+    return COMPARISONS + (COMPARISONS2 if CAMPAIGN2 else []) + (COMPARISONS3 if CAMPAIGN3 else [])
 STATIC_RUNS = (128 + 1) * 8  # tune_static screening with the default parameters; + 32 per refined
 
 
@@ -165,13 +181,15 @@ def analyse_cell(algo, fid, smoke, writers):
     r1, r2 = ledger.tuned_labels()
     if smoke:  # the smoke campaign tunes t0 and one cluster seed only
         from .cluster import SMOKE2_X4, _tuned_labels, _x4_tuned_labels
-        s1, s2 = _x4_tuned_labels(True) if (algo, fid) in SMOKE2_X4 else _tuned_labels(algo, True)
+        s1, s2 = (_x4_tuned_labels(True) if (algo, fid) in SMOKE2_X4 or algo == "ues13"
+                  else _tuned_labels(algo, True))
         r1 = [l if l in s1 else None for l in r1]
         r2 = [l if l in s2 else None for l in r2]
     rl = ledger.all_rl_labels(algo, fid) if CAMPAIGN2 else ledger.rl_labels(algo)
     if smoke and CAMPAIGN2:  # the smoke trains X3 on its own two cells only
         from .cluster import SMOKE2_X3
-        rl = ledger.rl_labels(algo) + (ledger.rl_labels2(algo, fid) if (algo, fid) in SMOKE2_X3 else [])
+        rl = (ledger.rl_labels(algo) + ledger.rl_labels3(algo)
+              + (ledger.rl_labels2(algo, fid) if (algo, fid) in SMOKE2_X3 else []))
     if smoke:
         rl = [a for a in rl if a[1] == ledger.TRAIN_SEEDS_CLUSTER[0]]
     costs = {n: chain_runs(cell, n) for n in range(ledger.K_TUNE)}
@@ -208,6 +226,8 @@ def analyse_cell(algo, fid, smoke, writers):
                        f"rpmedb_{src}"]
             if CAMPAIGN2 and algo in ledger.KNOB_GROUPS:
                 labels += [f"{p}{src}" for p, _ in PARTIAL_RUNGS]
+            if CAMPAIGN3 and algo == "ues13":
+                labels += [f"{p}{src}" for p, _ in EVENT_RUNGS]
         ref_keys = None
         for l in labels:
             ev = load_eval(cell, band, l)
@@ -240,7 +260,7 @@ def analyse_cell(algo, fid, smoke, writers):
             if l in r2:
                 return "R2"
             for p, r in (("rpmedb_", "R3a_budget"), ("rpmed_", "R3a"), ("rpyoke_", "R3b"),
-                         ("rpmean_", "R1p")) + PARTIAL_RUNGS:
+                         ("rpmean_", "R1p")) + PARTIAL_RUNGS + EVENT_RUNGS:
                 if l.startswith(p):
                     return r
             return "R4sampled" if l.endswith("_stoch") else "R4det"
@@ -282,8 +302,8 @@ def analyse_cell(algo, fid, smoke, writers):
             names = {"R0": "default", "R3a": f"rpmed_{src}", "R3b": f"rpyoke_{src}",
                      "R1p": f"rpmean_{src}", "R3a_budget": f"rpmedb_{src}", "R4det": src,
                      "R4sampled": f"{src}_stoch"}
-            names.update({r: f"{p}{src}" for p, r in PARTIAL_RUNGS})
-            b = bars[recipe if recipe != "-" else ledger.recipes_for(algo)[0]]
+            names.update({r: f"{p}{src}" for p, r in PARTIAL_RUNGS + EVENT_RUNGS})
+            b = bars[recipe if recipe != "-" else (ledger.recipes_for(algo) or ledger.all_recipes_for(algo, fid))[0]]
             names.update({x: b[x] for x in ("R1bm", "R2bm", "Tbm", "T10")})
             for comp, a, c in comparisons():
                 if (recipe == "-") != (comp in TUNED_ONLY):
@@ -327,6 +347,56 @@ def variance_shares(seqs):
     return tot, b, 1 - b
 
 
+def _shares_live(arr, kinds):
+    """ues13: per knob, variance shares over the decisions where that knob acts, the knob's
+    own decision count as the index (structural: segment decisions; thr: segment + UES
+    checkpoints; kick: CMA-ES checkpoints; tol: segment + CMA-ES checkpoints)."""
+    live = {0: set(range(9)) | {9, 11}, 1: {9}, 2: {10, 11}}
+    A = arr.shape[2]
+    tot, b, w = np.full(A, np.nan), np.full(A, np.nan), np.full(A, np.nan)
+    for j in range(A):
+        seqs = []
+        for i in range(arr.shape[0]):
+            rows = [arr[i, t, j] for t in range(arr.shape[1])
+                    if kinds[i, t] >= 0 and j in live[int(kinds[i, t])]]
+            if rows:
+                seqs.append(np.array(rows, dtype=float)[:, None])
+        if seqs:
+            t_, b_, w_ = variance_shares(seqs)
+            tot[j], b[j], w[j] = t_[0], b_[0], w_[0]
+    return tot, b, w
+
+
+def x5_vs_g12(runs_path, out_path, smoke):
+    """ues13/ppo_g13 vs ues/ppo_g12 per function and training seed (deterministic), and the
+    engines' T10 / budget-matched bars, paired on (iid, seed): same band pairs."""
+    import pandas as pd
+    df = pd.read_csv(runs_path)
+    rows = []
+    for fid in sorted(ledger.CELLS_X5["ues13"]):
+        for band in sorted(df[df.fid == fid].band.unique()):
+            d = df[(df.fid == fid) & (df.band == band)]
+            for s in ledger.TRAIN_SEEDS_CLUSTER[:1] if smoke else ledger.TRAIN_SEEDS_CLUSTER:
+                a = d[(d.algo == "ues13") & (d.label == f"ppo_g13_s{s}")]
+                c = d[(d.algo == "ues") & (d.label == f"ppo_g12_s{s}")]
+                m = a.merge(c, on=["iid", "seed"], suffixes=("_a", "_c"))
+                if m.empty:
+                    continue
+                keys = list(zip(m.iid, m.seed))
+                dm, (lo, hi), _, _ = bootstrap(keys, (m.R_a - m.R_c).to_numpy(),
+                                               (m.solved_a - m.solved_c).to_numpy(float),
+                                               f"x5/{fid}/{band}/{s}")
+                rows.append({"fid": fid, "band": band, "training_seed": s,
+                             "arm": f"ues13/ppo_g13_s{s}", "minus": f"ues/ppo_g12_s{s}",
+                             "dR": round(dm, 4), "dR_lo": round(lo, 4), "dR_hi": round(hi, 4),
+                             "n": len(m)})
+    with open(out_path, "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ["fid"])
+        wr.writeheader()
+        wr.writerows(rows)
+    return rows
+
+
 def time_dependence(cells, smoke, path):
     from .replay import unpad
     rows = []
@@ -341,10 +411,15 @@ def time_dependence(cells, smoke, path):
                 continue
             with np.load(f) as z:
                 arr = z["act64"] if "act64" in z.files else z["act"]
-            seqs = [s for s in unpad(arr) if len(s)]
-            if not seqs:
-                continue
-            tot, b, w = variance_shares(seqs)
+                kinds = z["act_kind"] if "act_kind" in z.files else None
+            if kinds is not None:  # ues13: each knob on the decisions where it acts
+                tot, b, w = _shares_live(arr, kinds)
+                seqs = [None] * int(np.sum(kinds[:, 0] >= 0))
+            else:
+                seqs = [s for s in unpad(arr) if len(s)]
+                if not seqs:
+                    continue
+                tot, b, w = variance_shares(seqs)
             for j in range(len(tot)):
                 rows.append({"cell": cell, "algo": algo, "fid": fid, "recipe": recipe,
                              "training_seed": seed, "label": src, "knob": j,
@@ -387,7 +462,9 @@ def ladder_md(results, smoke):
                 L.append(f"| {comp} | {recipe} | {_fmt(rows)} |")
                 if comp in ("feedback_det", "feedback_sampled", "vs_bar_det", "discovery",
                             "partial_in_det", "partial_rs_det", "partial_in_sampled",
-                            "partial_rs_sampled", "vs_schedule_det"):
+                            "partial_rs_sampled", "vs_schedule_det", "event_clock",
+                            "feedback_event_det", "partial_in_event_det",
+                            "partial_rs_event_det"):
                     c = count.setdefault((comp, recipe, band if band != "confirmation_regen" else band),
                                          [0, 0, 0])
                     for r in rows:
@@ -409,17 +486,21 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true", help="the preflight's smoke cells only")
     ap.add_argument("--campaign2", action="store_true", help="both campaigns (X1-X4)")
+    ap.add_argument("--campaign3", action="store_true", help="campaigns 1-3 (X1-X5)")
     a = ap.parse_args()
-    global CAMPAIGN2
-    CAMPAIGN2 = a.campaign2
+    global CAMPAIGN2, CAMPAIGN3
+    CAMPAIGN3 = a.campaign3
+    CAMPAIGN2 = a.campaign2 or a.campaign3
     out = Path(a.out) if a.out else Path(os.environ.get("MHRL_RUN", ".")) / "analysis"
     out.mkdir(parents=True, exist_ok=True)
     if a.smoke:
         from .cluster import SMOKE_CELLS
         from .cluster import SMOKE2_X4
-        cells = SMOKE_CELLS + (SMOKE2_X4 if CAMPAIGN2 else [])
+        from .cluster import SMOKE3
+        cells = (SMOKE3 if CAMPAIGN3 else SMOKE_CELLS + (SMOKE2_X4 if CAMPAIGN2 else []))
     else:
-        cells = ledger.all_cell_list() if CAMPAIGN2 else ledger.cell_list()
+        cells = (ledger.all_cell_list3() if CAMPAIGN3 else
+                 ledger.all_cell_list() if CAMPAIGN2 else ledger.cell_list())
     fields = {
         "arms": ["cell", "algo", "fid", "function", "band", "label", "rung", "n", "success",
                  "R_mean", "R_median", "ETT_median", "score_mean"],
@@ -448,6 +529,8 @@ def main():
     (out / "ladder.md").write_text(ladder_md(results, a.smoke))
     if CAMPAIGN2:
         time_dependence(cells, a.smoke, out / "time_dependence.csv")
+    if CAMPAIGN3:
+        x5_vs_g12(out / "runs.csv.gz", out / "x5_vs_g12.csv", a.smoke)
     n_missing = sum(len(r["missing"]) for r in results)
     print(f"analysis: {len(results)} engine-cells -> {out} "
           f"({n_missing} expected evaluations missing)")

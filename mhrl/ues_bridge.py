@@ -181,6 +181,9 @@ class UESInstanceFactory:
                         reward=self.reward, authority=self.authority,
                         local_optimizer=self.local_optimizer,
                         observation_mode=self.observation_mode)
+        if os.environ.get("MHRL_UES_INRUN") == "1":  # X5 (2026-11-19): engine "ues13"
+            from uescmaes_rl.inrun import make_inrun_env
+            return make_inrun_env(UESCMAESEnv)(sampler, cfg)
         return UESCMAESEnv(sampler, cfg)
 
 
@@ -197,7 +200,14 @@ def job_train_ues(p):
     variant = p["variant"]
     from .config import settings
     workers = int(p.get("workers", settings()["workers"]))
-    out = model_dir("ues", fid, dim, variant)
+    algo = p.get("algo", "ues")
+    out = model_dir(algo, fid, dim, variant)
+    if algo == "ues13":  # X5: in-run knobs (uescmaes_rl/inrun.py); workers inherit the flag
+        os.environ["MHRL_UES_INRUN"] = "1"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "inrun.json").write_text(json.dumps({"engine": "ues13", "interval_frac": 0.02}))
+    else:
+        os.environ.pop("MHRL_UES_INRUN", None)
     tr = [int(i) for i in p.get("train_instances", [])]
     if tr:
         allowed = set(train_instances(fid))
@@ -292,6 +302,9 @@ def _run_one(args):
     fid, iid, dim, seed, spec, budget = args
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     _ensure_path()
+    if spec.get("inrun"):  # X5 (2026-11-19): UES-CMA-ES with in-run knobs (mhrl/ues_inrun.py)
+        from .ues_inrun import run_one
+        return run_one(args)
     if spec["type"] == "checkpoint":
         from uescmaes_rl.policy_net import set_cpu_threads
         set_cpu_threads(1)
@@ -326,7 +339,10 @@ def _run_one(args):
             np.zeros((0, 0), np.int64)}
 
 
-def resolve(fid, dim, label):
+def resolve(fid, dim, label, algo="ues"):
+    if algo == "ues13":  # X5 (2026-11-19)
+        from .ues_inrun import resolve as resolve13
+        return resolve13(fid, dim, label)
     if label == "default":
         return {"type": "ref", "final_segment": "rest"}
     if label == "static" or label.startswith("static_t"):
@@ -354,6 +370,7 @@ def job_eval_ues(p, workers):
     from . import report
     from .env import BUDGET_FACTOR, N_INTERVALS
     fid, dim, label = int(p["fid"]), int(p["dim"]), p["label"]
+    algo = p.get("algo", "ues")  # "ues13" = with in-run knobs (X5, 2026-11-19)
     budget = BUDGET_FACTOR * dim
     band = p.get("band", "development")  # 2026-11-16, analytics paper (mhrl/bands.py)
     from .replay import is_replay
@@ -362,7 +379,7 @@ def job_eval_ues(p, workers):
             raise ValueError("replay arms are evaluated on the analytics bands only")
         spec = None
     else:
-        spec = resolve(fid, dim, label)
+        spec = resolve(fid, dim, label, algo)
     xiid = p.get("xeval_iid")
     if band != "development":
         if xiid is not None:
@@ -378,8 +395,12 @@ def job_eval_ues(p, workers):
         pairs = [(xiid, 100_000 * xiid + r) for r in range(int(p.get("runs", 60)))]
         prefix, suffix = "x", f"_i{xiid}"
     if spec is None:
-        from .replay import ues_tasks
-        spec, tasks = ues_tasks(fid, dim, label, pairs, budget)
+        if algo == "ues13":
+            from .ues_inrun import replay_tasks
+            spec, tasks = replay_tasks(fid, dim, label, pairs, budget)
+        else:
+            from .replay import ues_tasks
+            spec, tasks = ues_tasks(fid, dim, label, pairs, budget)
     else:
         tasks = [(fid, iid, dim, seed, spec, budget) for iid, seed in pairs]
     t0 = time.time()
@@ -390,7 +411,7 @@ def job_eval_ues(p, workers):
             res = pool.map(_run_one, tasks, chunksize=1)
     s = np.array([r["score"] for r in res])
     out = {
-        "algo": "ues", "fid": fid, "dim": dim, "label": label, "controller": spec,
+        "algo": algo, "fid": fid, "dim": dim, "label": label, "controller": spec,
         "budget_factor": BUDGET_FACTOR, "n_intervals": N_INTERVALS,
         "n_runs": len(s), "score_mean": float(s.mean()), "score_median": float(np.median(s)),
         "success_rate": float(np.mean([r["solved"] for r in res])),
@@ -405,7 +426,7 @@ def job_eval_ues(p, workers):
     if xiid is not None:
         out["xeval_iid"] = xiid
         out["note"] += "; OFF-PROTOCOL single-instance evaluation (not in the portfolio)"
-    d = cell_dir("ues", fid, dim)
+    d = cell_dir(algo, fid, dim)
     if band != "development":
         from .bands import band_dir
         d = band_dir(d, band)
@@ -429,12 +450,18 @@ def job_eval_ues(p, workers):
         seed=np.array([r["seed"] for r in res]),
         curve=np.stack([r["curve"] for r in res]).astype(np.float32),
         act=act, act_budget_frac=frac, act_cats=cats,
-        segments=np.array([r["segments"] for r in res]))
+        segments=np.array([r["segments"] for r in res]),
+        # X5: decision kind (0 segment, 1 UES checkpoint, 2 CMA-ES checkpoint), segment and
+        # checkpoint-within-segment of every decision (-1 = no decision); ues13 only
+        **({k: np.stack([np.pad(np.asarray(r[k], np.int64), (0, T - len(r[k])),
+                                constant_values=-1) for r in res])
+            for k in ("act_kind", "act_seg", "act_ck")} if algo == "ues13" else {}))
     if band != "development":  # band results never enter the portfolio report
         (d / f"eval_{label}.json").write_text(json.dumps(out, indent=1))  # last: completion
         return (f"ues {label} [{band}]: score_mean={out['score_mean']:.3f} "
                 f"success={out['success_rate']:.2f}")
-    report.build()
+    if algo == "ues":
+        report.build()
     return (f"ues {label}{suffix}: score_mean={out['score_mean']:.3f} "
             f"success={out['success_rate']:.2f}")
 
@@ -467,6 +494,8 @@ def job_tune_static_ues(p, workers):
     from uescmaes_rl.actions import CATEGORICAL, CONTINUOUS
     from uescmaes_rl.restart import Action
     fid, dim = int(p["fid"]), int(p["dim"])
+    algo = p.get("algo", "ues")
+    n_in = 3 if algo == "ues13" else 0  # X5: + the three in-run knobs (thr, kick, tol)
     knobs = tuple(p.get("authority", G12))
     n_cand = int(p.get("n_candidates", 128))
     screen_runs = int(p.get("screen_runs", 8))
@@ -481,14 +510,20 @@ def job_tune_static_ues(p, workers):
     rng = np.random.default_rng(1234 + fid if ts is None else [1234 + fid, int(ts)])
     ref = Action()
     cands = [{k.name: getattr(ref, k.name) for k in cont} | {cat.name: ref.c0_source}]
+    if n_in:
+        cands[0]["inrun"] = {"thr": 0.0, "kick": 0.0, "tol": 0.0}
     sob_seed = fid if ts is None else fid + 100_003 * int(ts)
-    for u in qmc.Sobol(len(cont) + 1, scramble=True, seed=sob_seed).random(n_cand):
-        cands.append(_decode_candidate(cont, cat, u))
+    for u in qmc.Sobol(len(cont) + 1 + n_in, scramble=True, seed=sob_seed).random(n_cand):
+        cands.append(_decode_candidate(cont, cat, u[:len(cont) + 1]) if not n_in else
+                     dict(_decode_candidate(cont, cat, u[:len(cont) + 1]),
+                          inrun=dict(zip(("thr", "kick", "tol"),
+                                         (2.0 * u[len(cont) + 1:] - 1.0).tolist()))))
 
     def evaluate(cl, n_runs):
         iids = rng.choice(train_instances(fid), n_runs, replace=False)
         pairs = [(int(i), int(rng.integers(0, 2**31 - 1))) for i in iids]
-        tasks = [(fid, iid, dim, seed, {"type": "static", "fields": c, "final_segment": "rest"},
+        tasks = [(fid, iid, dim, seed, {"type": "static", "fields": c, "final_segment": "rest",
+                                        **({"inrun": True} if n_in else {})},
                   budget) for c in cl for iid, seed in pairs]
         if workers <= 1:
             res = [_run_one(t) for t in tasks]
@@ -504,7 +539,8 @@ def job_tune_static_ues(p, workers):
         order.append(0)  # always re-check REF
     refine = evaluate([cands[i] for i in order], refine_runs)
     best = order[int(np.argmin(refine))]
-    out = {"algo": "ues", "fid": fid, "dim": dim, "knobs": list(knobs),
+    out = {"algo": algo, "fid": fid, "dim": dim,
+           "knobs": list(knobs) + (["inrun.thr", "inrun.kick", "inrun.tol"] if n_in else []),
            "fields": cands[best], "best_is_default": best == 0,
            "refine": [{"fields": cands[i], "score_mean": float(s), "cand": i}
                       for i, s in zip(order, refine)],
@@ -515,7 +551,7 @@ def job_tune_static_ues(p, workers):
     else:
         out["tune_seed"] = int(ts)
         out_name = f"static_t{int(ts)}.json"
-    (cell_dir("ues", fid, dim) / out_name).write_text(json.dumps(out, indent=1))
+    (cell_dir(algo, fid, dim) / out_name).write_text(json.dumps(out, indent=1))
     ref_ref = float(refine[order.index(0)])
     return (f"ues static: picked cand {best} refine={float(np.min(refine)):.3f} "
             f"(REF={ref_ref:.3f}, default={best == 0})")
@@ -556,10 +592,12 @@ def job_tune_schedule_ues(p, workers):
     refine_runs = int(p.get("refine_runs", 32))
     sigma0 = float(p.get("sigma0", 0.3))
     budget = int(p.get("budget", BUDGET_FACTOR * dim))
+    algo = p.get("algo", "ues")
+    n_in = 3 if algo == "ues13" else 0  # X5: + the three in-run knobs per phase
     knobs = tuple(p.get("authority", G12))
     cont = tuple(k for k in CONTINUOUS if k.name in knobs)
     cat = next(c for c in CATEGORICAL if c.name == "c0_source")
-    A = len(cont) + 1
+    A = len(cont) + 1 + n_in
     # tune_seed (2026-11-16): as jobs.job_tune_schedule; warm start from static_t<N>.json
     ts = p.get("tune_seed")
     if ts is not None and not label.endswith(f"_t{int(ts)}"):
@@ -569,24 +607,32 @@ def job_tune_schedule_ues(p, workers):
 
     ref = Action()
     ref_z = np.array([k.encode(getattr(ref, k.name)) for k in cont]
-                     + [_cat_center(cat, ref.c0_source)])
-    sf = cell_dir("ues", fid, dim) / ("static_best.json" if ts is None
-                                      else f"static_t{int(ts)}.json")
+                     + [_cat_center(cat, ref.c0_source)] + [0.0] * n_in)
+    sf = cell_dir(algo, fid, dim) / ("static_best.json" if ts is None
+                                     else f"static_t{int(ts)}.json")
     if sf.exists():
         fs = json.loads(sf.read_text())["fields"]
-        st_z = np.array([k.encode(fs[k.name]) for k in cont] + [_cat_center(cat, fs[cat.name])])
+        st_z = np.array([k.encode(fs[k.name]) for k in cont] + [_cat_center(cat, fs[cat.name])]
+                        + [fs["inrun"][q] for q in ("thr", "kick", "tol")][:n_in])
     else:
         st_z = ref_z.copy()
     x0 = np.tile(st_z, K)
 
     def phases(x):
+        if n_in:
+            return [dict(_decode_z(cont, cat, x[k * A:(k + 1) * A - n_in]),
+                         inrun=dict(zip(("thr", "kick", "tol"),
+                                        np.clip(x[(k + 1) * A - n_in:(k + 1) * A], -1, 1)
+                                        .tolist())))
+                    for k in range(K)]
         return [_decode_z(cont, cat, x[k * A:(k + 1) * A]) for k in range(K)]
 
     def evaluate(cands, n_runs):
         iids = rng.choice(train_instances(fid), n_runs, replace=False)
         pairs = [(int(i), int(rng.integers(0, 2**31 - 1))) for i in iids]
         tasks = [(fid, iid, dim, seed,
-                  {"type": "schedule", "phases": phases(c), "final_segment": "rest"}, budget)
+                  {"type": "schedule", "phases": phases(c), "final_segment": "rest",
+                   **({"inrun": True} if n_in else {})}, budget)
                  for c in cands for iid, seed in pairs]
         if workers <= 1:
             res = [_run_one(t) for t in tasks]
@@ -610,7 +656,7 @@ def job_tune_schedule_ues(p, workers):
     names = ["cma_mean", "static_tiled", "ref_tiled"] + [f"best_seen_{i}" for i in range(5)]
     refine = evaluate(finalists, refine_runs)
     b = int(np.argmin(refine))
-    out = {"algo": "ues", "fid": fid, "dim": dim, "label": label, "phases_k": K,
+    out = {"algo": algo, "fid": fid, "dim": dim, "label": label, "phases_k": K,
            "knobs": list(knobs), "phase_rule": "floor(K*used/total_budget) at decision time",
            "phases": phases(finalists[b]), "z": np.clip(finalists[b], -1, 1).tolist(),
            "picked": names[b],
@@ -621,6 +667,6 @@ def job_tune_schedule_ues(p, workers):
            "seconds": time.time() - t0}
     if ts is not None:
         out["tune_seed"] = int(ts)
-    (cell_dir("ues", fid, dim) / f"schedule_{label}.json").write_text(json.dumps(out, indent=1))
+    (cell_dir(algo, fid, dim) / f"schedule_{label}.json").write_text(json.dumps(out, indent=1))
     return (f"ues {label}: picked {names[b]} refine={refine[b]:.3f} "
             f"(static_tiled={refine[1]:.3f}, ref={refine[2]:.3f})")

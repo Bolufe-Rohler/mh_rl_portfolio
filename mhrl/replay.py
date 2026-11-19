@@ -42,7 +42,8 @@ import json
 
 import numpy as np
 
-PREFIXES = ("rpmed", "rpmedb", "rpyoke", "rpmean", "prin", "prrs", "prinyk", "prrsyk")
+PREFIXES = ("rpmed", "rpmedb", "rpyoke", "rpmean", "prin", "prrs", "prinyk", "prrsyk",
+            "rpev", "prinev", "prrsev")  # rpev: event-clock replay, engine ues13 only (mhrl/ues_inrun.py, X5)
 PARTIAL = {"prin": ("in", False), "prrs": ("rs", False),  # kind -> (knob group, yoked/sampled)
            "prinyk": ("in", True), "prrsyk": ("rs", True)}
 

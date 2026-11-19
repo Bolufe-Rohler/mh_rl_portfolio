@@ -388,8 +388,14 @@ class PyCMAAdapter(LocalOptimizer):
         common case, and what happens next is a controller-owned decision.
     """
 
-    def run(self, objective, x0, *, sigma0, budget, params: CMAParams, rng,
-            c0=None, next_starts=None) -> LocalResult:
+    def run(self, objective, x0, **kw) -> LocalResult:
+        """See `run_g`.  2026-11-19 (X5): without a checkpointer the generator never
+        yields and this returns exactly what `run` returned before."""
+        from uescmaes_rl.inrun import drain
+        return drain(self.run_g(objective, x0, **kw))
+
+    def run_g(self, objective, x0, *, sigma0, budget, params: CMAParams, rng,
+              c0=None, next_starts=None, ck=None):
         import cma  # deferred: the package is optional for the numpy-only path
 
         d = int(np.asarray(x0).size)
@@ -452,6 +458,10 @@ class PyCMAAdapter(LocalOptimizer):
                 es.sm.C = C
                 es.sm._decompose_C()      # no public setter; B and D must follow C
 
+            if ck is not None:  # X5 in-run tolerance knob: scales the stopping tolerances
+                base_tol = (opts["tolx"], opts["tolfunrel"], opts["tolxstagnation"][0])
+                ck.set_tolerances(es, base_tol)
+
             while used + lam <= budget and not es.stop():
                 X = es.ask()
                 f = np.asarray(objective(np.asarray(X)), dtype=float).ravel()
@@ -462,6 +472,19 @@ class PyCMAAdapter(LocalOptimizer):
                 if f[i] < best_f:
                     best_f = float(f[i])
                     best_x = np.asarray(X[i], dtype=float).copy()
+                if ck is not None and ck.due():  # X5: in-run checkpoint (CMA-ES phase)
+                    try:
+                        lc = float(math.log10(float(es.sm.condition_number)))
+                    except (ValueError, OverflowError, ZeroDivisionError):
+                        lc = 0.0
+                    a = yield from ck.checkpoint("cma", {
+                        "log_sigma_ratio": math.log10(max(float(es.sigma), 1e-300)
+                                                      / max(float(sigma0), 1e-300)),
+                        "log_cond": lc, "generations": gens,
+                        "cma_used_frac": used / max(1, budget)})
+                    if a.get("kick", 0.0) != 0.0:
+                        es.sigma *= 2.0 ** float(a["kick"])
+                    ck.set_tolerances(es, base_tol)
 
             stop = es.stop()
             reason = _stop_reason(stop) if stop else "budget"

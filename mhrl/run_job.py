@@ -12,7 +12,7 @@ def _uses_tf(job):
     """TF may load only in jobs that need it and never import torch: UES jobs and, since
     2026-11-09, the TF arms of the other engines (kind train_tf, eval labels "*_tf[_stoch]")."""
     p = job["params"]
-    if p.get("algo") == "ues" or job["kind"] in ("train_ues", "setup_ues", "train_tf"):
+    if p.get("algo") in ("ues", "ues13") or job["kind"] in ("train_ues", "setup_ues", "train_tf"):
         return True
     lab = str(p.get("label", ""))
     return lab.endswith("_tf") or lab.endswith("_tf_stoch")

@@ -162,7 +162,7 @@ def job_eval_band(p):
     algo, fid, dim, label, band = p["algo"], int(p["fid"]), int(p["dim"]), p["label"], p["band"]
     if p.get("xeval_iid") is not None:
         raise ValueError("xeval_iid and band are exclusive")
-    if algo == "ues":
+    if algo in ("ues", "ues13"):
         from .ues_bridge import job_eval_ues
         return job_eval_ues(p, settings()["workers"])
     from .replay import is_replay
@@ -201,7 +201,7 @@ def job_eval(p):
     algo, fid, dim, label = p["algo"], int(p["fid"]), int(p["dim"]), p["label"]
     if p.get("band", "development") != "development":  # 2026-11-16, analytics paper
         return job_eval_band(p)
-    if algo == "ues":  # UES-CMA-ES + TF PPO, run as provided (mhrl/ues_bridge.py)
+    if algo in ("ues", "ues13"):  # UES-CMA-ES + TF PPO, run as provided (mhrl/ues_bridge.py)
         from .ues_bridge import job_eval_ues
         return job_eval_ues(p, settings()["workers"])
     spec = resolve_controller(algo, fid, dim, label)
@@ -245,7 +245,7 @@ def job_tune_static(p):
     from .algorithms import get_algorithm
 
     algo, fid, dim = p["algo"], int(p["fid"]), int(p["dim"])
-    if algo == "ues":  # constant Action over the g12 knobs (mhrl/ues_bridge.py; tune_seed 2026-11-16)
+    if algo in ("ues", "ues13"):  # constant Action over the g12 knobs (mhrl/ues_bridge.py; tune_seed 2026-11-16)
         from .ues_bridge import job_tune_static_ues
         return job_tune_static_ues(p, settings()["workers"])
     n_cand = int(p.get("n_candidates", 128))
@@ -303,7 +303,7 @@ def job_tune_schedule(p):
     from .cmaes import CMAES
 
     algo, fid, dim = p["algo"], int(p["fid"]), int(p["dim"])
-    if algo == "ues":  # open-loop K-phase schedule of UES Actions (mhrl/ues_bridge.py; tune_seed 2026-11-16)
+    if algo in ("ues", "ues13"):  # open-loop K-phase schedule of UES Actions (mhrl/ues_bridge.py; tune_seed 2026-11-16)
         from .ues_bridge import job_tune_schedule_ues
         return job_tune_schedule_ues(p, settings()["workers"])
     label = p.get("label", "sched3")

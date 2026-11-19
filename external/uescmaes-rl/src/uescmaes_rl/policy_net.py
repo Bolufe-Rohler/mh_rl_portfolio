@@ -172,6 +172,51 @@ class ActorCritic(tf.keras.Model):
             ent -= tf.reduce_sum(tf.exp(log_probs) * log_probs, axis=-1)
         return logp, ent, v
 
+    # ---- 2026-11-19 (mh_rl_portfolio X5): per-decision action masks.  At an in-run
+    # checkpoint only the in-run dimensions act, so only they enter the log-probability and
+    # the entropy.  mask = [B, n_continuous + n_heads] of 0/1.  Unused by every other path.
+    def act_masked(self, obs, mask, deterministic=False, seed=None):
+        mu, log_std, logits, v = self(obs, training=False)
+        if deterministic:
+            u = mu
+        else:
+            if seed is None:
+                raise ValueError("stochastic actions require an explicit seed")
+            seeds = tf.random.experimental.stateless_split(seed, len(logits) + 1)
+            u = mu + tf.random.stateless_normal(tf.shape(mu), seeds[0]) * tf.exp(log_std)
+        z = tf.tanh(u)
+        mask = tf.convert_to_tensor(mask, tf.float32)
+        n = self.n_continuous
+        logp = self._logp_continuous_masked(mu, log_std, u, mask[:, :n])
+        cats = []
+        for i, lg in enumerate(logits):
+            c = (tf.argmax(lg, axis=-1, output_type=tf.int64) if deterministic else
+                 tf.squeeze(tf.random.stateless_categorical(lg, 1, seeds[i + 1]), -1))
+            cats.append(c)
+            logp -= mask[:, n + i] * tf.nn.sparse_softmax_cross_entropy_with_logits(
+                labels=c, logits=lg)
+        return z, cats, logp, v, u
+
+    def evaluate_masked(self, obs, u, cats, mask):
+        mu, log_std, logits, v = self(obs, training=True)
+        n = self.n_continuous
+        logp = self._logp_continuous_masked(mu, log_std, u, mask[:, :n])
+        ent = tf.reduce_sum(mask[:, :n] * (log_std + 0.5 * math.log(2 * math.pi * math.e)),
+                            axis=-1)
+        for i, lg in enumerate(logits):
+            logp -= mask[:, n + i] * tf.nn.sparse_softmax_cross_entropy_with_logits(
+                labels=cats[:, i], logits=lg)
+            log_probs = tf.nn.log_softmax(lg)
+            ent -= mask[:, n + i] * tf.reduce_sum(tf.exp(log_probs) * log_probs, axis=-1)
+        return logp, ent, v
+
+    @staticmethod
+    def _logp_continuous_masked(mu, log_std, u, m):
+        gauss = -0.5 * ((u - mu) ** 2 / tf.exp(2 * log_std)
+                        + 2 * log_std + math.log(2 * math.pi))
+        jac = 2 * (math.log(2) - u - tf.nn.softplus(-2 * u))
+        return tf.reduce_sum(m * (gauss - jac), axis=-1)
+
     @staticmethod
     def _logp_continuous(mu, log_std, u):
         # Correct transformed density. In a PPO ratio evaluated at the SAME

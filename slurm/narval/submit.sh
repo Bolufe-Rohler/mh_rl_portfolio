@@ -21,7 +21,7 @@
 # preflight), unless FORCE=1.
 
 set -euo pipefail
-STAGE="${1:?usage: submit.sh A|B|C|D|A2|B2|C2|D2}"
+STAGE="${1:?usage: submit.sh A|B|C|D|A2|B2|C2|D2|A3|B3|C3|D3}"
 : "${ACCOUNT:?set ACCOUNT=<cpu account>}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/lib.sh"
@@ -58,13 +58,23 @@ PY
         B2) python -m mhrl.cluster status --stage A2 >/dev/null || { echo "stage A2 is not complete" >&2; exit 1; } ;;
         C2) { python -m mhrl.cluster status --stage B2 >/dev/null && python -m mhrl.cluster status --stage C >/dev/null; } || { echo "stage C2 needs B2 and C complete" >&2; exit 1; } ;;
         D2) python -m mhrl.cluster status --stage C2 >/dev/null || { echo "stage C2 is not complete" >&2; exit 1; } ;;
+        A3) python - <<PY || { echo "stage A3 needs a preflight passed with --campaign3 (FORCE=1 to override)" >&2; exit 1; }
+import json, sys
+r = json.load(open("$MHRL_RUN/campaign/preflight/report.json"))
+sys.exit(0 if r.get("ok") and "C3" in (r.get("smoke") or {}).get("stages", {}) else 1)
+PY
+           ;;
+        B3) python -m mhrl.cluster status --stage A3 >/dev/null || { echo "stage A3 is not complete" >&2; exit 1; } ;;
+        C3) python -m mhrl.cluster status --stage B3 >/dev/null || { echo "stage B3 is not complete" >&2; exit 1; } ;;
+        D3) python -m mhrl.cluster status --stage C3 >/dev/null || { echo "stage C3 is not complete" >&2; exit 1; } ;;
         *) echo "unknown stage $STAGE" >&2; exit 1 ;;
     esac
 fi
 
 # ---------------------------------------------------------------- stage D
-if [[ "$STAGE" == "D" || "$STAGE" == "D2" ]]; then
+if [[ "$STAGE" == "D" || "$STAGE" == "D2" || "$STAGE" == "D3" ]]; then
     [[ "$STAGE" == "D2" ]] && EXPORTS="$EXPORTS,MHRL_ANALYTICS_ARGS=--campaign2"
+    [[ "$STAGE" == "D3" ]] && EXPORTS="$EXPORTS,MHRL_ANALYTICS_ARGS=--campaign3"
     JID=$(run sbatch --parsable --account="$ACCOUNT" --job-name=mhrl-$STAGE --nodes=1 --ntasks=1 \
         --cpus-per-task=8 --mem=32G --time=1:00:00 --output="$MHRL_RUN/logs/$STAGE/%x-%j.out" \
         --export="$EXPORTS" "$HERE/stage-d.sh")

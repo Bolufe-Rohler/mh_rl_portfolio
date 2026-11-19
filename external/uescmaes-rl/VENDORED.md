@@ -16,3 +16,18 @@ tensorflow-cpu==2.20.0, cma==4.5.0 (installed by the `setup_ues` job).
 Runs on Python 3.12 (the repo's pyproject says <3.12 only because of opfunu, which BBOB does not
 need); 191 of the repo's non-slow tests pass here, the failures being CEC'13/COCO/matplotlib/Slurm
 environment tests.
+
+## Local modifications (2026-11-19, analytics paper X5: engine `ues13`)
+
+Antonio's decision (19 Nov): the in-run knobs live in this vendored copy, not upstream, so
+`uescmaes-rl`, B1 and the LION code stay untouched. Every change is inert unless a checkpointer
+is attached, and the tests show existing episodes are bit-identical:
+
+- `inrun.py` (new): checkpoint clock, the three in-run knobs (UES threshold multiplier, CMA-ES
+  step-size kick, CMA-ES tolerance scale), `UESInRunEnv`, `LearnedInRun`, `run_episode_inrun`.
+- `ues.py`, `hybrid.py`, `cmaes.py` (`PyCMAAdapter`): bodies became generators
+  (`_run_ues_g`, `_run_segment_g`, `run_g`) that yield at checkpoints; the original functions
+  drain them and return exactly what they returned before.
+- `restart.py`: `episode_steps(..., inrun=None)`.
+- `policy_net.py`, `ppo.py`, `rollout.py`: per-decision action masks (`act_masked`,
+  `evaluate_masked`, `_minibatch_masked`), used only when the environment has `live_mask`.

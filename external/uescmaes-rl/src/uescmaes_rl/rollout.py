@@ -17,10 +17,20 @@ def run_episode_with(net, env, seed, deterministic=False):
     if info.get("terminated_immediately"):
         raise ValueError("Episode budget produced no controller decisions")
     ep = {k: [] for k in ("obs", "u", "cats", "logp", "value", "reward")}
+    masked = hasattr(env, "live_mask")   # 2026-11-19 (X5): in-run checkpoints
+    if masked:
+        ep["mask"], ep["kind"] = [], []
     while True:
         step = len(ep["reward"])
         o = np.asarray(obs, np.float32)[None, :]
-        z, cats, logp, v, u = net.act(o, deterministic=deterministic, seed=(seed, step))
+        if masked:
+            m = env.live_mask()
+            ep["mask"].append(m)
+            ep["kind"].append(env.kind())
+            z, cats, logp, v, u = net.act_masked(o, m[None, :], deterministic=deterministic,
+                                                 seed=(seed, step))
+        else:
+            z, cats, logp, v, u = net.act(o, deterministic=deterministic, seed=(seed, step))
         ep["obs"].append(np.asarray(obs, np.float32))
         ep["u"].append(u.numpy()[0])
         ep["cats"].append([int(c.numpy()[0]) for c in cats])

@@ -50,7 +50,7 @@ import numpy as np
 
 from uescmaes_rl.ues import UESParams
 from uescmaes_rl.cmaes import CMAParams
-from uescmaes_rl.hybrid import HybridParams, SegmentResult, run_segment
+from uescmaes_rl.hybrid import HybridParams, SegmentResult, _run_segment_g, run_segment
 from uescmaes_rl.observations import EpisodeState, build_observation, to_vector, windowed
 
 
@@ -281,8 +281,13 @@ def _accept(mode: str, new_f: float, incumbent_f: float, s0: float,
 def episode_steps(objective, *, dimension: int, bound: float,
                   config: EpisodeConfig | None = None,
                   rng: np.random.Generator | None = None,
-                  local_optimizer=None):
+                  local_optimizer=None, inrun=None):
     """The episode loop, inverted: a generator that ASKS for each action.
+
+    2026-11-19 (mh_rl_portfolio X5): with `inrun` (an `inrun.InRun`), every segment after
+    the first also yields `inrun.CheckpointRequest`s at a fixed budget clock while UES or
+    CMA-ES runs, and a segment decision is sent as `(Action, level)` where `level` holds
+    the in-run knobs' values for the segment start.  Without it nothing changes.
 
     `run_episode` drives it with a `Policy`; the RL environment drives it with
     `send()` from `step()`.  One loop, two callers -- which is the point.  Every
@@ -326,6 +331,7 @@ def episode_steps(objective, *, dimension: int, bound: float,
     if cfg.final_segment not in ("cap", "rest"):
         raise ValueError(f"final_segment must be 'cap' or 'rest', got {cfg.final_segment!r}")
     rest = cfg.final_segment == "rest"
+    level = None                                  # X5: in-run knob levels (segment start)
     idx = 0
     while True:
         remaining = cfg.total_budget - state.used
@@ -345,6 +351,8 @@ def episode_steps(objective, *, dimension: int, bound: float,
             if idx < cfg.max_segments:
                 action = yield StepRequest(windowed(state, observations[-1]),
                                            observations[-1], state)
+                if inrun is not None:
+                    action, level = action
             if rest and idx >= cfg.max_segments - 1:
                 seg_budget = remaining            # the final segment takes the rest
             else:
@@ -362,11 +370,14 @@ def episode_steps(objective, *, dimension: int, bound: float,
         seg_budget = min(seg_budget, remaining)
 
         up, hp, cp = to_params(action)
-        seg = run_segment(objective, dimension=d, bound=bound, budget=seg_budget,
-                          ues_params=up, hybrid_params=hp, cma_params=cp,
-                          local_optimizer=local_optimizer, start_point=start,
-                          retained_C=retained_C, rng=rng,
-                          min_iterations=cfg.min_iterations)
+        ck = (inrun.segment(state.used, incumbent_f, level, state)
+              if inrun is not None and idx > 0 else None)
+        seg = yield from _run_segment_g(objective, ck=ck, dimension=d, bound=bound,
+                                        budget=seg_budget,
+                                        ues_params=up, hybrid_params=hp, cma_params=cp,
+                                        local_optimizer=local_optimizer, start_point=start,
+                                        retained_C=retained_C, rng=rng,
+                                        min_iterations=cfg.min_iterations)
         state.used += seg.evaluations_used
         retained_C = seg.retained_C
 

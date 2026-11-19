@@ -52,13 +52,17 @@ from .bands import band_pairs, bands_for
 from .config import ROOT
 from .suites import tag
 
-STAGES = ("A", "B", "C", "A2", "B2", "C2")  # A2-C2: campaign 2 (X1, X3, X4; 2026-11-18)
+STAGES = ("A", "B", "C", "A2", "B2", "C2", "A3", "B3", "C3")
+# A2-C2: campaign 2 (X1, X3, X4; 2026-11-18); A3-C3: campaign 3 (X5, engine ues13; 2026-11-19)
+UES13_OVERHEAD = 1.3  # ues13 cost = ues cost x this (checkpoints, ~50 more network calls/run)
 NODE_EFF = 0.7          # parallel efficiency assumed when converting core-seconds to wall time
 EVAL_OVERHEAD = 100.0   # core-seconds per evaluation job (pool start-up, imports)
 STOP_S = 240            # stop resumable lines this long before the deadline
 TERM_GRACE = 90         # then SIGKILL the process group after this many seconds
 
-TARGET_HOURS = {"A": 2.0, "B": 1.0, "C": 1.0, "A2": 2.0, "B2": 1.0, "C2": 1.0}  # shorter slices = more nodes = faster B, C
+TARGET_HOURS = {"A": 2.0, "B": 1.0, "C": 1.0, "A2": 2.0, "B2": 1.0, "C2": 1.0,
+                "A3": 2.0, "B3": 1.0, "C3": 1.0}
+SMOKE3 = [("ues13", 15), ("ues13", 1004)]  # campaign-3 smoke cells  # shorter slices = more nodes = faster B, C
 
 SMOKE_CELLS = [("ues", 15), ("ues", 1004), ("bipop", 16), ("bipopa", 1007), ("lshade", 1010)]
 SMOKE_PARAMS = {
@@ -120,6 +124,8 @@ def _desktop_workers():
 
 
 def chain_cost(algo, fid):
+    if algo == "ues13":
+        return UES13_OVERHEAD * chain_cost("ues", fid)
     q, pre = _queue(), f"{algo}/{tag(fid)}/d20/"
     own = [q[k] for k in q if k.startswith(pre + "tune_static")]
     own += [q[k] for k in q if k.startswith(pre + "tune_schedule/sched3")]
@@ -135,6 +141,8 @@ DESKTOP_RL = {"ppo_g12": ["ppo_g12", "ppo_g12_s1", "ppo_g12_s2"],
 
 
 def train_cost(algo, fid, recipe):
+    if algo == "ues13":
+        return UES13_OVERHEAD * train_cost("ues", fid, "ppo_g12")
     q, pre = _queue(), f"{algo}/{tag(fid)}/d20/train/"
     own = [q[pre + v] for v in DESKTOP_RL[recipe] if pre + v in q]
     if own:
@@ -148,6 +156,11 @@ def train_cost(algo, fid, recipe):
 
 def run_cost(algo, fid, label):
     """Desktop core-seconds per evaluation run of an arm (from the development-band evals)."""
+    if algo == "ues13":
+        lab = label.replace("ppo_g13", "ppo_g12")
+        if lab.startswith(("rpev_", "prinev_", "prrsev_")):
+            lab = "rpmed_" + lab.split("_", 1)[1]
+        return UES13_OVERHEAD * run_cost("ues", fid, lab)
     d = ROOT / "results" / "cells" / f"{algo}_{tag(fid)}_d20"
 
     def per_run(lab):
@@ -335,7 +348,81 @@ def build_lines2(stage, smoke=False):
     return lines
 
 
+X5_RL_ARMS = ("", "_stoch", "rpmed_", "rpev_", "rpyoke_", "rpmean_", "prin_", "prrs_",
+              "prinyk_", "prrsyk_", "prinev_", "prrsev_")
+
+
+def _x5_label(prefix, label):
+    return label + prefix if prefix.startswith("_") or prefix == "" else prefix + label
+
+
+def build_lines3(stage, smoke=False):
+    """Campaign 3 = X5 (claude/analytics-paper-extension-plan-2026-11.md): engine ues13 on
+    campaign 1's 19 UES cells. A3 = tuning chains t0-t9 over all knobs (t0 = tune_seed None,
+    labels static / sched3) + ppo_g13 trainings; B3 = extraction band (trained arms det +
+    sampled, 20 tuned arms); C3 = confirmation bands: default + tuned rungs, and per trained
+    arm the full ladder with the event-clock replays and the partial replays."""
+    cells = SMOKE3 if smoke else ledger.x5_cell_list()
+    seeds = [0] + (ledger.TUNER_SEEDS_X5[:1] if smoke else ledger.TUNER_SEEDS_X5)
+    lines = []
+    for algo, fid in cells:
+        t, D = tag(fid), ledger.DIM
+        rl = ledger.rl_labels3(algo)
+        if smoke:
+            rl = [a for a in rl if a[1] == ledger.TRAIN_SEEDS_CLUSTER[0]]
+        r1 = ["static" if n == 0 else f"static_t{n}" for n in seeds]
+        r2 = ["sched3" if n == 0 else f"sched3_t{n}" for n in seeds]
+        if stage == "A3":
+            for n in seeds:
+                ps = {"algo": algo, "fid": fid, "dim": D}
+                pr = {**ps, "label": "sched3" if n == 0 else f"sched3_t{n}", "phases": 3}
+                if n:
+                    ps["tune_seed"] = pr["tune_seed"] = n
+                if smoke:
+                    ps.update(SMOKE_PARAMS["tune_static"])
+                    pr.update(SMOKE_PARAMS["tune_schedule"])
+                c = chain_cost(algo, fid) / 2
+                lines.append(_line("A3", f"A3-tune-{algo}-{t}-t{n}", [
+                    ({"key": f"{algo}/{t}/tune_static/t{n}", "kind": "tune_static",
+                      "params": ps}, c),
+                    ({"key": f"{algo}/{t}/tune_schedule/{pr['label']}", "kind": "tune_schedule",
+                      "params": pr}, c)], cores=32, resumable=False))
+            for rc, s, label in rl:
+                lines.append(_train_line3(algo, fid, rc, s, label, smoke))
+        elif stage == "B3":
+            for _, _, label in rl:
+                lines.append(_line("B3", f"B3-ext-{algo}-{t}-{label}", [
+                    _eval(algo, fid, label, "extraction", smoke),
+                    _eval(algo, fid, label + "_stoch", "extraction", smoke)], cores=32,
+                    resumable=False))
+            lines.append(_line("B3", f"B3-tuned-{algo}-{t}",
+                               [_eval(algo, fid, l, "extraction", smoke) for l in r1 + r2],
+                               cores=32, resumable=False))
+        else:
+            for band in bands_for(fid):
+                lines.append(_line("C3", f"C3-rungs-{algo}-{t}-{band}",
+                                   [_eval(algo, fid, l, band, smoke) for l in ["default"] + r1 + r2],
+                                   cores=32, resumable=False))
+                for _, _, label in rl:
+                    lines.append(_line("C3", f"C3-rl-{algo}-{t}-{label}-{band}",
+                                       [_eval(algo, fid, _x5_label(p, label), band, smoke)
+                                        for p in X5_RL_ARMS], cores=32, resumable=False))
+    return lines
+
+
+def _train_line3(algo, fid, recipe, seed, label, smoke):
+    r = ledger.RECIPES3[recipe]
+    p = {**r["params"], "fid": fid, "dim": ledger.DIM, "variant": label, "seed": seed}
+    if smoke:
+        p.update(SMOKE_PARAMS[r["kind"]])
+    return _line("A3", f"A3-train-{algo}-{tag(fid)}-{label}", [
+        ({"key": f"{algo}/{tag(fid)}/train/{label}", "kind": r["kind"], "params": p},
+         train_cost(algo, fid, recipe))], cores=32, resumable=True)
+
+
 def build_lines(stage, smoke=False):
+    if stage in ("A3", "B3", "C3"):
+        return _finish(build_lines3(stage, smoke), smoke)
     if stage in ("A2", "B2", "C2"):
         return _finish(build_lines2(stage, smoke), smoke)
     cells = SMOKE_CELLS if smoke else ledger.cell_list()

@@ -141,6 +141,7 @@ def _tree_env(root, budget_factor=None):
 
 # ------------------------------------------------------------------ smoke pipeline
 SMOKE_STAGES = ("A", "B", "C", "A2", "B2", "C2")  # campaign 2 (2026-11-18) builds on A-C
+SMOKE_ANALYSIS = "--campaign2"                      # --campaign3: A3-C3 only (X5)
 
 
 def smoke(base, log, cores):
@@ -169,7 +170,7 @@ def smoke(base, log, cores):
         if rc != 0:
             return {"ok": False, "stages": stages, "failed": f"stage {s} incomplete",
                     "seconds": round(time.time() - t0)}
-    rc, _ = _run(py + ["mhrl.analytics", "--smoke", "--campaign2"], env, log)
+    rc, _ = _run(py + ["mhrl.analytics", "--smoke", SMOKE_ANALYSIS], env, log)
     out = root / "analysis"
     ok = rc == 0 and (out / "ladder.md").exists()
     return {"ok": ok, "stages": stages, "analysis": ok, "seconds": round(time.time() - t0),
@@ -276,7 +277,12 @@ def main():
     ap.add_argument("--skip-tests", action="store_true")
     ap.add_argument("--skip-smoke", action="store_true")
     ap.add_argument("--skip-timing", action="store_true")
+    ap.add_argument("--campaign3", action="store_true",
+                    help="smoke = stages A3-C3 only (X5, engine ues13) + analysis --campaign3")
     a = ap.parse_args()
+    global SMOKE_STAGES, SMOKE_ANALYSIS
+    if a.campaign3:
+        SMOKE_STAGES, SMOKE_ANALYSIS = ("A3", "B3", "C3"), "--campaign3"
     if a.write_reference:
         write_reference()
         return

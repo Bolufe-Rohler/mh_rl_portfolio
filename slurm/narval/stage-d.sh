@@ -8,4 +8,5 @@ python -m mhrl.analytics ${MHRL_ANALYTICS_ARGS:-}
 echo
 echo "To bring the tables home (small files):"
 DEST=results; [[ "${MHRL_ANALYTICS_ARGS:-}" == *--campaign2* ]] && DEST=results2
+[[ "${MHRL_ANALYTICS_ARGS:-}" == *--campaign3* ]] && DEST=results3
 echo "  rsync -a $MHRL_RUN/analysis/ $PROJECT_ROOT/analytics/$DEST/ && cd $PROJECT_ROOT && git add analytics/$DEST && git commit -m 'Analytics campaign: stage D tables' && git push"

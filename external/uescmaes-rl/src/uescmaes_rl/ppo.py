@@ -85,6 +85,16 @@ class PPOTrainer:
             tf.TensorSpec((None, n_continuous), tf.float32),
             tf.TensorSpec((None, len(logit_sizes)), tf.int64),
             tf.TensorSpec((), tf.float32)])
+        # 2026-11-19 (mh_rl_portfolio X5): the masked minibatch, used only when the
+        # episodes carry per-decision action masks (in-run checkpoints).
+        n_mask = n_continuous + len(logit_sizes)
+        self._minibatch_masked = tf.function(self._minibatch_masked_py, autograph=False,
+                                             input_signature=[
+            tf.TensorSpec((None, obs_dim), tf.float32),
+            tf.TensorSpec((None, n_continuous), tf.float32),
+            tf.TensorSpec((None, len(logit_sizes)), tf.int64),
+            *[tf.TensorSpec((None,), tf.float32) for _ in range(3)],
+            tf.TensorSpec((None, n_mask), tf.float32)])
         if self.cfg.adv_norm not in ("batch", "per_fn"):
             raise ValueError(f"adv_norm must be batch or per_fn, got {self.cfg.adv_norm!r}")
         self.adv_scale = {}          # per_fn: running mean square of advantages, by function
@@ -97,6 +107,27 @@ class PPOTrainer:
     def _minibatch(self, obs, u, cats, old, adv, ret):
         with tf.GradientTape() as tape:
             lp, ent, v = self.net.evaluate(obs, u, cats)
+            log_ratio = lp - old
+            ratio = tf.exp(log_ratio)
+            pg = -tf.reduce_mean(tf.minimum(ratio * adv,
+                tf.clip_by_value(ratio, 1 - self.cfg.clip, 1 + self.cfg.clip) * adv))
+            vl = tf.reduce_mean(tf.square(v - ret))
+            ent_m = tf.reduce_mean(ent)
+            loss = pg + self.cfg.value_coef * vl - self.entropy_coef * ent_m
+        grads = tape.gradient(loss, self.net.trainable_variables)
+        pairs = [(g, w) for g, w in zip(grads, self.net.trainable_variables) if g is not None]
+        tf.debugging.assert_all_finite(loss, "non-finite PPO loss")
+        for g, _ in pairs:
+            tf.debugging.assert_all_finite(g, "non-finite PPO gradient")
+        clipped_grads, _ = tf.clip_by_global_norm([g for g, _ in pairs], self.cfg.max_grad_norm)
+        self.opt.apply_gradients(zip(clipped_grads, [w for _, w in pairs]))
+        kl = tf.reduce_mean(tf.maximum(tf.math.expm1(log_ratio) - log_ratio, 0.0))
+        clipped = tf.reduce_mean(tf.cast(tf.abs(ratio - 1) > self.cfg.clip, tf.float32))
+        return pg, vl, ent_m, kl, clipped
+
+    def _minibatch_masked_py(self, obs, u, cats, old, adv, ret, mask):
+        with tf.GradientTape() as tape:
+            lp, ent, v = self.net.evaluate_masked(obs, u, cats, mask)
             log_ratio = lp - old
             ratio = tf.exp(log_ratio)
             pg = -tf.reduce_mean(tf.minimum(ratio * adv,
@@ -187,6 +218,11 @@ class PPOTrainer:
             adv.append(a.astype(np.float32))
             ret.append(r.astype(np.float32))
         obs, u, cats, old, adv, ret = map(np.concatenate, (obs, u, cats, old, adv, ret))
+        masked = all("mask" in ep for ep in episodes)
+        if masked:
+            mask = np.concatenate([np.asarray(ep["mask"], np.float32) for ep in episodes])
+            if bc is not None:
+                raise ValueError("behaviour cloning is not supported with action masks")
         adv = self._normalise(adv, np.asarray(groups))
         use_bc = bc is not None and float(bc["weight"]) > 0
         if use_bc:
@@ -210,6 +246,8 @@ class PPOTrainer:
                     continue
                 values = (self._minibatch_bc(obs[b], u[b], cats[b], old[b], adv[b], ret[b],
                                              zt[b], ct[b], w) if use_bc else
+                          self._minibatch_masked(obs[b], u[b], cats[b], old[b], adv[b], ret[b],
+                                                 mask[b]) if masked else
                           self._minibatch(obs[b], u[b], cats[b], old[b], adv[b], ret[b]))
                 for k, v in zip(keys, values):
                     stats[k] += float(v.numpy())
