@@ -7,4 +7,5 @@ mhrl_banner
 python -m mhrl.analytics ${MHRL_ANALYTICS_ARGS:-}
 echo
 echo "To bring the tables home (small files):"
-echo "  rsync -a $MHRL_RUN/analysis/ $PROJECT_ROOT/analytics/results/ && cd $PROJECT_ROOT && git add analytics/results && git commit -m 'Analytics campaign: stage D tables' && git push"
+DEST=results; [[ "${MHRL_ANALYTICS_ARGS:-}" == *--campaign2* ]] && DEST=results2
+echo "  rsync -a $MHRL_RUN/analysis/ $PROJECT_ROOT/analytics/$DEST/ && cd $PROJECT_ROOT && git add analytics/$DEST && git commit -m 'Analytics campaign: stage D tables' && git push"
