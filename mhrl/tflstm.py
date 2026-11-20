@@ -173,6 +173,7 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, deterministic,
     state = net.zero_state()
     O, U, LP, V, R, A, RAW = [], [], [], [], [], [], [o]
     A64 = []  # applied actions in float64 (2026-11-16, exact replay)
+    ev = {}  # restart-clock replay state (campaign 4)
     done, info, t = False, {"solved": False, "log_err": ep.cur_log_err, "nfe": 0}, 0
     while not done:
         x = np.asarray(o, np.float32)
@@ -180,7 +181,8 @@ def run_episode(net, algo, fid, iid, dim, seed, base, scale, deterministic,
         z, logp, v, u, state = net.act(x[None, :], state, deterministic=deterministic,
                                        seed=None if deterministic else sd)
         a = apply_override(np.clip(base_at(base, t, n_intervals)
-                                   + scale * z.numpy()[0].astype(float), -1.0, 1.0), override, t)
+                                   + scale * z.numpy()[0].astype(float), -1.0, 1.0),
+                           override, t, o, ev)
         o, r, done, info = ep.step(a)
         if reward_mode == "score" and info["solved"]:
             r += 1.0 - info["nfe"] / ep.budget

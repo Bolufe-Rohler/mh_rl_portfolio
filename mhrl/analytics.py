@@ -104,6 +104,11 @@ COMPARISONS2 = [
 ]
 CAMPAIGN2 = False  # set by main(--campaign2)
 CAMPAIGN3 = False  # set by main(--campaign3)
+CAMPAIGN4 = False  # set by main(--campaign4): restart-clock rungs for BIPOP / BIPOP-aCMA too
+
+
+def event_algos():
+    return ({"ues13"} if CAMPAIGN3 else set()) | ({"bipop", "bipopa"} if CAMPAIGN4 else set())
 COMPARISONS3 = [
     ("event_clock", "R3ev", "R3a"),
     ("feedback_event_det", "R4det", "R3ev"),
@@ -226,7 +231,7 @@ def analyse_cell(algo, fid, smoke, writers):
                        f"rpmedb_{src}"]
             if CAMPAIGN2 and algo in ledger.KNOB_GROUPS:
                 labels += [f"{p}{src}" for p, _ in PARTIAL_RUNGS]
-            if CAMPAIGN3 and algo == "ues13":
+            if algo in event_algos():
                 labels += [f"{p}{src}" for p, _ in EVENT_RUNGS]
         ref_keys = None
         for l in labels:
@@ -487,17 +492,21 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="the preflight's smoke cells only")
     ap.add_argument("--campaign2", action="store_true", help="both campaigns (X1-X4)")
     ap.add_argument("--campaign3", action="store_true", help="campaigns 1-3 (X1-X5)")
+    ap.add_argument("--campaign4", action="store_true",
+                    help="campaigns 1-4 (+ restart-clock replays for BIPOP / BIPOP-aCMA)")
     a = ap.parse_args()
-    global CAMPAIGN2, CAMPAIGN3
-    CAMPAIGN3 = a.campaign3
-    CAMPAIGN2 = a.campaign2 or a.campaign3
+    global CAMPAIGN2, CAMPAIGN3, CAMPAIGN4
+    CAMPAIGN4 = a.campaign4
+    CAMPAIGN3 = a.campaign3 or a.campaign4
+    CAMPAIGN2 = a.campaign2 or CAMPAIGN3
     out = Path(a.out) if a.out else Path(os.environ.get("MHRL_RUN", ".")) / "analysis"
     out.mkdir(parents=True, exist_ok=True)
     if a.smoke:
         from .cluster import SMOKE_CELLS
         from .cluster import SMOKE2_X4
         from .cluster import SMOKE3
-        cells = (SMOKE3 if CAMPAIGN3 else SMOKE_CELLS + (SMOKE2_X4 if CAMPAIGN2 else []))
+        cells = (SMOKE_CELLS + SMOKE2_X4 if CAMPAIGN4 else
+                 SMOKE3 if CAMPAIGN3 else SMOKE_CELLS + (SMOKE2_X4 if CAMPAIGN2 else []))
     else:
         cells = (ledger.all_cell_list3() if CAMPAIGN3 else
                  ledger.all_cell_list() if CAMPAIGN2 else ledger.cell_list())

@@ -277,12 +277,17 @@ def main():
     ap.add_argument("--skip-tests", action="store_true")
     ap.add_argument("--skip-smoke", action="store_true")
     ap.add_argument("--skip-timing", action="store_true")
+    ap.add_argument("--campaign4", action="store_true",
+                    help="smoke = stages A-C, A2-C2, C4 + analysis --campaign4 (restart clock)")
     ap.add_argument("--campaign3", action="store_true",
                     help="smoke = stages A3-C3 only (X5, engine ues13) + analysis --campaign3")
     a = ap.parse_args()
     global SMOKE_STAGES, SMOKE_ANALYSIS
     if a.campaign3:
         SMOKE_STAGES, SMOKE_ANALYSIS = ("A3", "B3", "C3"), "--campaign3"
+    if a.campaign4:
+        SMOKE_STAGES = ("A", "B", "C", "A2", "B2", "C2", "C4")
+        SMOKE_ANALYSIS = "--campaign4"
     if a.write_reference:
         write_reference()
         return

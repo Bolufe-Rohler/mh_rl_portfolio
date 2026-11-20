@@ -448,6 +448,44 @@
    "prrsev"
   ]
  },
+ "campaign4": {
+  "doc": "analytics/predictions-c4-2026-11.md",
+  "cells": [
+   "bipop/f15",
+   "bipop/f16",
+   "bipop/f18",
+   "bipop/f19",
+   "bipop/f20",
+   "bipop/f21",
+   "bipop/f22",
+   "bipop/f23",
+   "bipop/f24",
+   "bipop/cec22_f04",
+   "bipop/cec22_f11",
+   "bipopa/f15",
+   "bipopa/f16",
+   "bipopa/f18",
+   "bipopa/f19",
+   "bipopa/f20",
+   "bipopa/f21",
+   "bipopa/f22",
+   "bipopa/f23",
+   "bipopa/f24",
+   "bipopa/cec22_f07",
+   "bipopa/cec22_f08"
+  ],
+  "sources": [
+   "ppo_res_e10_s{3,4,5}_tf",
+   "ppo_res_lstm_s{3,4,5}_tf",
+   "ppo_ressched_e10_s{3,4,5}_tf"
+  ],
+  "arms": {
+   "rpev": "every knob from the restart-clock tables",
+   "prinev": "in-run knobs from table_in[restart][decision in restart]",
+   "prrsev": "restart-level knobs from table_rs[next restart]"
+  },
+  "restart_cap": 20
+ },
  "analysis": {
   "bootstrap_seed": 20261117,
   "bootstrap_reps": 10000,

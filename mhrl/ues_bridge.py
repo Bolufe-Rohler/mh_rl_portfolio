@@ -613,7 +613,7 @@ def job_tune_schedule_ues(p, workers):
     if sf.exists():
         fs = json.loads(sf.read_text())["fields"]
         st_z = np.array([k.encode(fs[k.name]) for k in cont] + [_cat_center(cat, fs[cat.name])]
-                        + [fs["inrun"][q] for q in ("thr", "kick", "tol")][:n_in])
+                        + ([fs["inrun"][q] for q in ("thr", "kick", "tol")] if n_in else []))
     else:
         st_z = ref_z.copy()
     x0 = np.tile(st_z, K)

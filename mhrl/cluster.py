@@ -52,7 +52,7 @@ from .bands import band_pairs, bands_for
 from .config import ROOT
 from .suites import tag
 
-STAGES = ("A", "B", "C", "A2", "B2", "C2", "A3", "B3", "C3")
+STAGES = ("A", "B", "C", "A2", "B2", "C2", "A3", "B3", "C3", "C4")  # C4: 2026-11-20
 # A2-C2: campaign 2 (X1, X3, X4; 2026-11-18); A3-C3: campaign 3 (X5, engine ues13; 2026-11-19)
 UES13_OVERHEAD = 1.3  # ues13 cost = ues cost x this (checkpoints, ~50 more network calls/run)
 NODE_EFF = 0.7          # parallel efficiency assumed when converting core-seconds to wall time
@@ -61,7 +61,7 @@ STOP_S = 240            # stop resumable lines this long before the deadline
 TERM_GRACE = 90         # then SIGKILL the process group after this many seconds
 
 TARGET_HOURS = {"A": 2.0, "B": 1.0, "C": 1.0, "A2": 2.0, "B2": 1.0, "C2": 1.0,
-                "A3": 2.0, "B3": 1.0, "C3": 1.0}
+                "A3": 2.0, "B3": 1.0, "C3": 1.0, "C4": 1.0}
 SMOKE3 = [("ues13", 15), ("ues13", 1004)]  # campaign-3 smoke cells  # shorter slices = more nodes = faster B, C
 
 SMOKE_CELLS = [("ues", 15), ("ues", 1004), ("bipop", 16), ("bipopa", 1007), ("lshade", 1010)]
@@ -420,7 +420,24 @@ def _train_line3(algo, fid, recipe, seed, label, smoke):
          train_cost(algo, fid, recipe))], cores=32, resumable=True)
 
 
+def build_lines4(smoke=False):
+    """Campaign 4 (H' for BIPOP / BIPOP-aCMA): restart-clock replays rpev / prinev / prrsev of
+    every residual arm on the confirmation bands. Evaluation only; needs B and B2 done."""
+    cells = SMOKE2_X3 if smoke else ledger.EVENT_CELLS
+    lines = []
+    for algo, fid in cells:
+        srcs = [l for _, _, l in _rl(algo, smoke)] + [l for _, _, l in _x3_rl(algo, fid, smoke)]
+        for label in srcs:
+            for band in bands_for(fid):
+                lines.append(_line("C4", f"C4-ev-{algo}-{tag(fid)}-{label}-{band}",
+                                   [_eval(algo, fid, f"{k}_{label}", band, smoke)
+                                    for k in ledger.EVENT_LABELS], cores=32, resumable=False))
+    return lines
+
+
 def build_lines(stage, smoke=False):
+    if stage == "C4":
+        return _finish(build_lines4(smoke), smoke)
     if stage in ("A3", "B3", "C3"):
         return _finish(build_lines3(stage, smoke), smoke)
     if stage in ("A2", "B2", "C2"):

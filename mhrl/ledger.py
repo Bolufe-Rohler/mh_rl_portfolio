@@ -152,6 +152,13 @@ RECIPES3 = {
 }
 
 
+# ------------------------------------------------------------------ campaign 4 (2026-11-20)
+# H' for BIPOP / BIPOP-aCMA: restart-clock replays (mhrl/replay.py event_tables) of campaign 1's
+# e10 and LSTM arms and campaign 2's ppo_ressched_e10 arms. Evaluation only.
+EVENT_CELLS = [(a, f) for a in ("bipop", "bipopa") for f in CELLS[a]]
+EVENT_LABELS = ("rpev", "prinev", "prrsev")
+
+
 def x5_cell_list():
     return [(a, f) for a, fs in CELLS_X5.items() for f in fs]
 
@@ -270,6 +277,16 @@ def build():
                       "tol": "tolx, tolfunrel, tolxstagnation x 10**(6z)"},
             "x5_arms": ["rpmed", "rpev", "rpyoke", "rpmean", "prin", "prrs", "prinyk",
                         "prrsyk", "prinev", "prrsev"],
+        },
+        "campaign4": {
+            "doc": "analytics/predictions-c4-2026-11.md",
+            "cells": [f"{a}/{tag(f)}" for a, f in EVENT_CELLS],
+            "sources": ["ppo_res_e10_s{3,4,5}_tf", "ppo_res_lstm_s{3,4,5}_tf",
+                        "ppo_ressched_e10_s{3,4,5}_tf"],
+            "arms": {"rpev": "every knob from the restart-clock tables",
+                     "prinev": "in-run knobs from table_in[restart][decision in restart]",
+                     "prrsev": "restart-level knobs from table_rs[next restart]"},
+            "restart_cap": 20,
         },
         "analysis": {"bootstrap_seed": BOOTSTRAP_SEED, "bootstrap_reps": BOOTSTRAP_REPS,
                      "resampling_unit": "instance (multi-instance bands), run (CEC'22 official)"},

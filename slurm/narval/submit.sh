@@ -21,7 +21,7 @@
 # preflight), unless FORCE=1.
 
 set -euo pipefail
-STAGE="${1:?usage: submit.sh A|B|C|D|A2|B2|C2|D2|A3|B3|C3|D3}"
+STAGE="${1:?usage: submit.sh A|B|C|D|A2|B2|C2|D2|A3|B3|C3|D3|C4|D4}"
 : "${ACCOUNT:?set ACCOUNT=<cpu account>}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/lib.sh"
@@ -67,14 +67,25 @@ PY
         B3) python -m mhrl.cluster status --stage A3 >/dev/null || { echo "stage A3 is not complete" >&2; exit 1; } ;;
         C3) python -m mhrl.cluster status --stage B3 >/dev/null || { echo "stage B3 is not complete" >&2; exit 1; } ;;
         D3) python -m mhrl.cluster status --stage C3 >/dev/null || { echo "stage C3 is not complete" >&2; exit 1; } ;;
+        C4) python - <<PY || { echo "stage C4 needs B2 complete and a preflight passed with --campaign4 (FORCE=1 to override)" >&2; exit 1; }
+import json, subprocess, sys
+r = json.load(open("$MHRL_RUN/campaign/preflight/report.json"))
+ok = r.get("ok") and "C4" in (r.get("smoke") or {}).get("stages", {})
+ok = ok and subprocess.run([sys.executable, "-m", "mhrl.cluster", "status", "--stage", "B2"],
+                           capture_output=True).returncode == 0
+sys.exit(0 if ok else 1)
+PY
+           ;;
+        D4) python -m mhrl.cluster status --stage C4 >/dev/null || { echo "stage C4 is not complete" >&2; exit 1; } ;;
         *) echo "unknown stage $STAGE" >&2; exit 1 ;;
     esac
 fi
 
 # ---------------------------------------------------------------- stage D
-if [[ "$STAGE" == "D" || "$STAGE" == "D2" || "$STAGE" == "D3" ]]; then
+if [[ "$STAGE" == "D" || "$STAGE" == "D2" || "$STAGE" == "D3" || "$STAGE" == "D4" ]]; then
     [[ "$STAGE" == "D2" ]] && EXPORTS="$EXPORTS,MHRL_ANALYTICS_ARGS=--campaign2"
     [[ "$STAGE" == "D3" ]] && EXPORTS="$EXPORTS,MHRL_ANALYTICS_ARGS=--campaign3"
+    [[ "$STAGE" == "D4" ]] && EXPORTS="$EXPORTS,MHRL_ANALYTICS_ARGS=--campaign4"
     JID=$(run sbatch --parsable --account="$ACCOUNT" --job-name=mhrl-$STAGE --nodes=1 --ntasks=1 \
         --cpus-per-task=8 --mem=32G --time=1:00:00 --output="$MHRL_RUN/logs/$STAGE/%x-%j.out" \
         --export="$EXPORTS" "$HERE/stage-d.sh")

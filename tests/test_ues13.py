@@ -79,3 +79,16 @@ def test_tuners_train_and_ladder():
 def jobs_g12():
     from mhrl.ledger import G12
     return G12
+
+
+def test_ues_tuners_unchanged_path():
+    """Regression (found 2026-11-20): the campaign-1 UES tuners (no in-run knobs) still run
+    end to end, the schedule tuner warm-starting from a tuned constant."""
+    small = {"algo": "ues", "fid": 16, "dim": 20, "tune_seed": 1}
+    jobs.run({"kind": "tune_static", "params": dict(small, n_candidates=3, screen_runs=2,
+                                                     top_k=1, refine_runs=2)})
+    jobs.run({"kind": "tune_schedule", "params": dict(small, label="sched3_t1", phases=3,
+                                                       generations=1, runs=2, popsize=4,
+                                                       refine_runs=2)})
+    sc = json.loads((cell_dir("ues", 16, 20) / "schedule_sched3_t1.json").read_text())
+    assert len(sc["phases"]) == 3 and "inrun" not in sc["phases"][0]

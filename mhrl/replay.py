@@ -70,10 +70,70 @@ def base_at(base, t, n_intervals):
     return base[min(t * P // n_intervals, P - 1)]
 
 
-def apply_override(a, override, t):
+RESTART_FEATURE = -6   # BIPOP / BIPOP-aCMA observation: min(n_restarts / 20, 1)
+RESTART_CAP = 20
+
+
+def restart_count(o):
+    return min(int(round(float(o[RESTART_FEATURE]) * RESTART_CAP)), RESTART_CAP)
+
+
+def event_tables(obs, act64, in_idx, rs_idx):
+    """Restart-clock tables (campaign 4, 2026-11-20) from a source's extraction runs.
+    obs: [N, T+1, d] observations (decision t sees obs[:, t]); act64: [N, T, A] applied actions.
+    table_in[r][c] = median over runs of the in-run knobs at the c-th decision of restart r;
+    table_rs[k] = median over runs of the restart-level knobs in effect when restart k began
+    (the action of the last decision before it); restart counts capped at RESTART_CAP."""
+    cells, rs = {}, {}
+    for i, a in enumerate(unpad(act64)):
+        r_prev, c = None, 0
+        rt = [restart_count(obs[i, t]) for t in range(len(a))]
+        for t in range(len(a)):
+            c = 0 if rt[t] != r_prev else c + 1
+            r_prev = rt[t]
+            cells.setdefault((rt[t], c), []).append(a[t][in_idx])
+        for k in range(1, max(rt) + 1 if rt else 1):
+            before = [t for t in range(len(a)) if rt[t] < k]
+            if before:
+                rs.setdefault(k, []).append(a[before[-1]][rs_idx])
+    table_in = {}
+    for (r, c) in sorted(cells):
+        table_in.setdefault(str(r), []).append(np.median(np.stack(cells[(r, c)]), axis=0).tolist())
+    allrs = [a[t][rs_idx] for a in unpad(act64) for t in range(len(a))]
+    table_rs = [np.median(np.stack(allrs), axis=0).tolist() if allrs else []]
+    for k in range(1, max(rs) + 1 if rs else 1):
+        table_rs.append(np.median(np.stack(rs[k]), axis=0).tolist() if k in rs else table_rs[-1])
+    return table_in, table_rs
+
+
+def _event_row(table_in, r, c):
+    keys = sorted(int(k) for k in table_in)
+    below = [k for k in keys if k <= r]
+    rows = table_in[str(below[-1] if below else keys[0])]
+    return rows[min(c, len(rows) - 1)]
+
+
+def apply_override(a, override, t, o=None, ev=None):
     """Partial replay (X1): the policy's applied action with the masked knobs replaced by the
-    table's entry for decision t (the last entry held past the table's end)."""
+    table's entry for decision t (the last entry held past the table's end).
+    Event clock (campaign 4): override["clock"] == "event" replaces the in-run knobs by
+    table_in[r][c] (r = restarts so far, from the observation o; c = decisions since r last
+    changed, kept in ev) and the restart-level knobs by table_rs[r + 1], the value the next
+    restart will read."""
     if override is None:
+        return a
+    if override.get("clock") == "event":
+        r = restart_count(o)
+        if ev.get("r") != r:
+            ev["r"], ev["c"] = r, 0
+        else:
+            ev["c"] += 1
+        a = np.array(a, dtype=np.float64)
+        if override.get("in_idx"):
+            a[override["in_idx"]] = np.asarray(_event_row(override["table_in"], r, ev["c"]))
+        if override.get("rs_idx") and override["table_rs"] and len(override["table_rs"][0]):
+            tr = override["table_rs"]
+            a[override["rs_idx"]] = np.asarray(tr[min(r + 1, len(tr) - 1)])
         return a
     a = np.array(a, dtype=np.float64)
     mask = np.asarray(override["mask"], dtype=bool)
@@ -164,6 +224,8 @@ def mhrl_tasks(algo, fid, dim, label, pairs, budget_factor, n_intervals):
     """(controller summary for the eval json, task tuples for evaluate.run_tasks)."""
     kind, src = parse(label)
     _check_source(kind, src)
+    if kind in EVENT:
+        return _event_tasks(algo, fid, dim, kind, src, pairs, budget_factor, n_intervals)
     if kind in PARTIAL:
         return _partial_tasks(algo, fid, dim, kind, src, label, pairs, budget_factor, n_intervals)
     if kind == "rpyoke":
@@ -183,6 +245,34 @@ def mhrl_tasks(algo, fid, dim, label, pairs, budget_factor, n_intervals):
     tasks = [(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, True)
              for iid, seed in pairs]
     return spec, tasks
+
+
+EVENT = {"rpev": ("in", "rs"), "prinev": ("in",), "prrsev": ("rs",)}  # campaign 4
+
+
+def _event_tasks(algo, fid, dim, kind, src, pairs, budget_factor, n_intervals):
+    """Campaign 4 (2026-11-20, H' for BIPOP / BIPOP-aCMA): replay on the restart clock. rpev =
+    every knob from the tables (the policy's own output is discarded); prinev / prrsev = only
+    the in-run / restart-level group, the rest closed-loop. Deterministic source only."""
+    from .jobs import resolve_controller
+    from .ledger import KNOB_GROUPS
+    if algo not in KNOB_GROUPS or algo not in ("bipop", "bipopa"):
+        raise ValueError(f"restart-clock replay is defined for BIPOP / BIPOP-aCMA, not {algo}")
+    g = KNOB_GROUPS[algo]
+    data, meta = _load_source(algo, fid, dim, src)
+    table_in, table_rs = event_tables(data["obs"], data["act64"], g["in"], g["rs"])
+    groups = EVENT[kind]
+    override = {"clock": "event",
+                "in_idx": g["in"] if "in" in groups else [],
+                "rs_idx": g["rs"] if "rs" in groups else [],
+                "table_in": table_in, "table_rs": table_rs}
+    pol = resolve_controller(algo, fid, dim, src)
+    summary = {"type": "restart_clock_replay", "kind": kind, "groups": list(groups),
+               "policy": pol, "source": meta, "table_in": table_in, "table_rs": table_rs,
+               "restart_cap": RESTART_CAP}
+    spec = {**pol, "override": override}
+    return summary, [(algo, fid, iid, dim, seed, spec, budget_factor, n_intervals, True)
+                     for iid, seed in pairs]
 
 
 def partial_mask(algo, kind):
