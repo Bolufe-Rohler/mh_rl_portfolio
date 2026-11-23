@@ -27,9 +27,10 @@ symbolic rules, using the learned policy as a discovery tool. Our replay rung is
 a table of the policy's own actions, indexed by a clock, with no fitted model. The ladder measures how
 much of the policy's gain such a table keeps.
 
-\paragraph{The engines and threshold convergence.} The engines are CMA-ES \cite{Hansen2001} in restart
-form, BIPOP-CMA-ES \cite{Hansen2009} and its active-update variant \cite{Jastrebski2006} implemented
-with pycma \cite{pycma}; L-SHADE \cite{Tanabe2014} and jSO \cite{Brest2017}; and UES-CMA-ES. UES-CMA-ES
+\paragraph{The engines and threshold convergence.} The engines are CMA-ES \cite{Hansen2001} in two
+restart forms, BIPOP-CMA-ES \cite{Hansen2009} and BIPOP-aCMA-ES, which adds active covariance
+updates \cite{Jastrebski2006} and is built on pycma \cite{pycma}; the differential evolution variants
+L-SHADE \cite{Tanabe2014} and jSO \cite{Brest2017}; and UES-CMA-ES. UES-CMA-ES
 alternates, in each segment of its budget, Unbiased Exploratory Search \cite{TamayoVera2021} with a CMA-ES
 local search. UES belongs to the threshold-convergence family
 \cite{BolufeRohler2014,PiadMorffis2015}, which enforces a minimum step between a new sample and its
