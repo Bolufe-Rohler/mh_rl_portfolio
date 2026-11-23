@@ -4,7 +4,8 @@ if a restart that begins in the final decision interval is counted?
 event_tables() reads the restart count from the observations that precede each decision
 (obs[:, 0..T-1]). A restart that begins after the last decision is visible only in the terminal
 observation obs[:, T], so its restart-level settings (the last action's) never enter table_rs.
-This script rebuilds the tables of every campaign-4 source both ways and reports, per source,
+This script rebuilds the tables of every campaign-4 source both ways (the original builder,
+frozen below as event_tables_v1, and the fixed mhrl.replay.event_tables) and reports, per source,
 how many extraction runs had a final-interval restart and whether table_rs (or table_in) changes.
 Nothing is evaluated or written to the run tree.
 
@@ -30,21 +31,19 @@ def terminal_count(obs, i, L):
     return None
 
 
-def event_tables_terminal(obs, act64, in_idx, rs_idx):
-    """event_tables() with the terminal observation included for the restart-level table."""
+def event_tables_v1(obs, act64, in_idx, rs_idx):
+    """The table builder campaign 4 ran with (mhrl.replay.event_tables before 2026-11-23),
+    frozen here: restart counts read only from the observations preceding decisions."""
     cells, rs = {}, {}
     for i, a in enumerate(unpad(act64)):
-        L = len(a)
         r_prev, c = None, 0
-        rt = [restart_count(obs[i, t]) for t in range(L)]
-        for t in range(L):
+        rt = [restart_count(obs[i, t]) for t in range(len(a))]
+        for t in range(len(a)):
             c = 0 if rt[t] != r_prev else c + 1
             r_prev = rt[t]
             cells.setdefault((rt[t], c), []).append(a[t][in_idx])
-        r_end = terminal_count(obs, i, L)
-        top = max(rt + ([r_end] if r_end is not None else [])) if rt else 0
-        for k in range(1, top + 1):
-            before = [t for t in range(L) if rt[t] < k]
+        for k in range(1, max(rt) + 1 if rt else 1):
+            before = [t for t in range(len(a)) if rt[t] < k]
             if before:
                 rs.setdefault(k, []).append(a[before[-1]][rs_idx])
     table_in = {}
@@ -73,8 +72,8 @@ def main():
                     n_unknown += 1
                 elif r_end > restart_count(obs[i, len(a) - 1]):
                     n_final += 1
-            ti0, tr0 = event_tables(obs, act, g["in"], g["rs"])
-            ti1, tr1 = event_tables_terminal(obs, act, g["in"], g["rs"])
+            ti0, tr0 = event_tables_v1(obs, act, g["in"], g["rs"])
+            ti1, tr1 = event_tables(obs, act, g["in"], g["rs"])   # the fixed builder
             n = min(len(tr0), len(tr1))
             changed = [k for k in range(n) if not np.allclose(tr0[k], tr1[k], rtol=0, atol=0)]
             maxdiff = max((float(np.max(np.abs(np.subtract(tr0[k], tr1[k])))) for k in range(n)),
