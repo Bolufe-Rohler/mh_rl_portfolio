@@ -13,12 +13,14 @@ Nothing is evaluated or written to the run tree.
 """
 import csv
 import sys
+from pathlib import Path
 
 import numpy as np
 
-from mhrl import ledger
-from mhrl.cluster import _rl, _x3_rl
-from mhrl.replay import _load_source, event_tables, restart_count, unpad
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # the repository root
+from mhrl import ledger  # noqa: E402
+from mhrl.cluster import _rl, _x3_rl  # noqa: E402
+from mhrl.replay import _load_source, event_tables, restart_count, unpad  # noqa: E402
 
 
 def terminal_count(obs, i, L):
