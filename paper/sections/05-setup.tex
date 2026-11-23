@@ -1,0 +1,19 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{outline}
+\item Engines and knobs (one table): UES-CMA-ES (ten structural knobs at segment starts; categorical
+  restart source), UES-CMA-ES with in-run knobs (threshold multiplier $4^z$, step-size kick $2^z$,
+  tolerance scale $10^{6z}$, checkpoints every 2\% of the budget), BIPOP-CMA-ES and BIPOP-aCMA-ES
+  (pycma; kick, tolerance scale, population scale, regime ratio), L-SHADE and jSO (four knobs each).
+\item Functions and cells: BBOB f15--f24 and CEC'22 F2, F4, F6--F12 at $D=20$; 72 engine--function
+  cells; budget $10^4 D$.
+\item Controllers: PPO \cite{Schulman2017}; UES recipe (segment decisions, windowed observations);
+  residual recipes around the tuned constant (MLP, LSTM \cite{Hochreiter1997}) and around the
+  budget-matched schedule (MLP); training seeds 3--5; training episodes per recipe.
+\item Tuning: Sobol screening plus refinement for constants, CMA-ES over three phases for schedules,
+  ten tuner seeds; budget-matched $k$.
+\item Bands: development, extraction (60 runs), confirmation (BBOB instances 101--150, two runs each;
+  CEC'22 official instance, 60 runs; regenerated CEC'22 instances 6001--6020, five runs each).
+\item Compute: Digital Research Alliance clusters; core-hours per campaign; seed ledger.
+\end{outline}
