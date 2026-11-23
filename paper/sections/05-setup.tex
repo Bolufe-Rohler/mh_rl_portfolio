@@ -33,7 +33,8 @@ default population, and later runs alternate between a large regime that doubles
 each restart and a small regime with random smaller populations and step sizes, choosing the small one
 while its spent budget is below the large one's. BIPOP-aCMA-ES has the same restart scheme on pycma
 \cite{pycma}, whose default CMA-ES includes active covariance updates \cite{Jastrebski2006}. L-SHADE
-\cite{Tanabe2014} and jSO \cite{Brest2017} follow their published defaults. UES-CMA-ES divides its
+\cite{Tanabe2014} and jSO \cite{Brest2017} follow their published defaults. UES-CMA-ES, which descends
+from the multi-restart environment of Bolufé-Röhler and Xu \cite{BolufeRohler2026ITOR}, divides its
 budget into segments; each segment runs Unbiased Exploratory Search \cite{TamayoVera2021} and then a
 CMA-ES local search from the best point found, and the controller chooses each segment's knobs before
 it starts. Its in-run version adds checkpoints every 2\% of the total budget inside a segment, from the
