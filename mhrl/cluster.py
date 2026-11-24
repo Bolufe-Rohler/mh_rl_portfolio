@@ -774,11 +774,11 @@ def init_results(smoke=False):
         raise SystemExit("MHRL_RESULTS points at the repository's results; refusing")
     n = 0
     cells = (SMOKE_CELLS + SMOKE2_X4) if smoke else ledger.all_cell_list()
-    # the development tree keeps them under results/cells; the release ships the same files
-    # (as of 2026-11-16, before campaign 1) under inputs/cells
-    base = ROOT / "results" / "cells"
+    # the release ships them (as of 2026-11-16, before campaign 1) under inputs/cells; the
+    # development tree keeps them under results/cells
+    base = ROOT / "inputs" / "cells"
     if not base.exists():
-        base = ROOT / "inputs" / "cells"
+        base = ROOT / "results" / "cells"
     for algo, fid in cells:
         src = base / f"{algo}_{tag(fid)}_d20"
         dst = CELLS / src.name
