@@ -156,3 +156,32 @@ def test_restart_clock_restart_level_knobs_at_every_restart(algo):
     for k in range(1, rt[-1] + 1):
         t_k = max(t for t in range(len(A)) if rt[t] < k)
         np.testing.assert_array_equal(A2[t_k, g["rs"]], A[t_k, g["rs"]])
+
+
+def _rs_table(counts_per_run, rs_per_run):
+    """event_tables on padded synthetic runs: counts include the terminal observation."""
+    T = max(len(c) for c in counts_per_run)
+    obs = np.full((len(counts_per_run), T, 12), np.nan, np.float32)
+    act = np.full((len(counts_per_run), T - 1, 4), np.nan)
+    for i, (c, r) in enumerate(zip(counts_per_run, rs_per_run)):
+        obs[i, :len(c)] = _obs(c)
+        act[i, :len(r)] = 0.0
+        act[i, :len(r), 2] = r
+    return replay.event_tables(obs, act, [0, 1], [2, 3])[1]
+
+
+def test_event_tables_several_restarts_after_last_decision():
+    trs = _rs_table([[0, 1, 1, 3]], [[0.1, 0.2, 0.3]])
+    assert [r[0] for r in trs][1:] == [0.1, 0.3, 0.3]   # restarts 2 and 3 both began under a[2]
+
+
+def test_event_tables_runs_of_different_lengths():
+    # run 0: 3 decisions, a restart after the last; run 1: 1 decision (NaN-padded), then restart 1
+    trs = _rs_table([[0, 0, 0, 1], [0, 1]], [[0.1, 0.2, 0.3], [0.7]])
+    assert trs[1][0] == np.median([0.3, 0.7]) and len(trs) == 2
+
+
+def test_event_tables_restart_cap():
+    c = [18, 19, 20, 20]                                   # counts saturate at RESTART_CAP
+    trs = _rs_table([c], [[0.1, 0.2, 0.3]])
+    assert len(trs) == replay.RESTART_CAP + 1 and trs[20][0] == 0.2
