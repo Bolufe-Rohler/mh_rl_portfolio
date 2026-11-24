@@ -82,21 +82,21 @@
 - T10 (selected on extraction) ues13 - ues: mean +0.101; CEC F02: -0.51, CEC F04: +0.44, CEC F06: -0.05, CEC F07: +0.47, CEC F08: -0.00, CEC F09: -0.01, CEC F10: -0.04, CEC F11: -0.29, CEC F12: -0.00, f15: +0.84, f16: +0.23, f17: -0.02, f18: +0.30, f19: +0.02, f20: -0.03, f21: -0.09, f22: -0.03, f23: +0.71, f24: -0.04
 
 ## Campaign 4 (restart clock, BIPOP engines)
-- ppo_res_e10: feedback cells 8; event_clock up in 5; mean feedback 1.128 -> beyond restart clock 0.464; explained 59%
-- **C4 ppo_res_e10** `event_clock` [ppo_res_e10] n=22 cells: up 6 ['bipop f15', 'bipop f16', 'bipop f18', 'bipop f23', 'bipopa f15', 'bipopa f16']; down 0 []; mean +0.297
+- ppo_res_e10: feedback cells 8; event_clock up in 4; mean feedback 1.128 -> beyond restart clock 0.479; explained 58%
+- **C4 ppo_res_e10** `event_clock` [ppo_res_e10] n=22 cells: up 5 ['bipop f15', 'bipop f16', 'bipop f18', 'bipopa f15', 'bipopa f16']; down 0 []; mean +0.297
 - **C4 ppo_res_e10** `feedback_event_det` [ppo_res_e10] n=22 cells: up 4 ['bipop f15', 'bipop f20', 'bipop f23', 'bipopa f20']; down 0 []; mean +0.151
 - **C4 ppo_res_e10** `partial_in_event_det` [ppo_res_e10] n=22 cells: up 4 ['bipop f15', 'bipop f20', 'bipop f23', 'bipopa f20']; down 0 []; mean +0.158
-- **C4 ppo_res_e10** `partial_rs_event_det` [ppo_res_e10] n=22 cells: up 3 ['bipop f15', 'bipop f23', 'bipopa f20']; down 0 []; mean +0.208
-- ppo_res_lstm: feedback cells 6; event_clock up in 4; mean feedback 0.817 -> beyond restart clock 0.135; explained 83%
-- **C4 ppo_res_lstm** `event_clock` [ppo_res_lstm] n=22 cells: up 5 ['bipop f16', 'bipop f19', 'bipopa f15', 'bipopa f20', 'bipopa f23']; down 0 []; mean +0.260
-- **C4 ppo_res_lstm** `feedback_event_det` [ppo_res_lstm] n=22 cells: up 3 ['bipop f20', 'bipop f23', 'bipopa f20']; down 0 []; mean +0.069
+- **C4 ppo_res_e10** `partial_rs_event_det` [ppo_res_e10] n=22 cells: up 3 ['bipop f15', 'bipop f23', 'bipopa f15']; down 0 []; mean +0.226
+- ppo_res_lstm: feedback cells 6; event_clock up in 4; mean feedback 0.817 -> beyond restart clock 0.142; explained 83%
+- **C4 ppo_res_lstm** `event_clock` [ppo_res_lstm] n=22 cells: up 5 ['bipop f16', 'bipop f19', 'bipopa f15', 'bipopa f20', 'bipopa f23']; down 0 []; mean +0.251
+- **C4 ppo_res_lstm** `feedback_event_det` [ppo_res_lstm] n=22 cells: up 3 ['bipop f20', 'bipop f23', 'bipopa f20']; down 0 []; mean +0.079
 - **C4 ppo_res_lstm** `partial_in_event_det` [ppo_res_lstm] n=22 cells: up 3 ['bipop f20', 'bipop f23', 'bipopa f20']; down 0 []; mean +0.023
-- **C4 ppo_res_lstm** `partial_rs_event_det` [ppo_res_lstm] n=22 cells: up 2 ['bipop f20', 'bipop f23']; down 0 []; mean +0.080
-- ppo_ressched_e10: feedback cells 10; event_clock up in 5; mean feedback 0.565 -> beyond restart clock 0.265; explained 53%
-- **C4 ppo_ressched_e10** `event_clock` [ppo_ressched_e10] n=22 cells: up 6 ['bipop f16', 'bipop f18', 'bipop f20', 'bipopa f15', 'bipopa f16', 'bipopa f23']; down 0 []; mean +0.155
-- **C4 ppo_ressched_e10** `feedback_event_det` [ppo_ressched_e10] n=22 cells: up 3 ['bipop f20', 'bipop f23', 'bipopa f20']; down 1 ['bipopa CEC F08']; mean +0.176
+- **C4 ppo_res_lstm** `partial_rs_event_det` [ppo_res_lstm] n=22 cells: up 3 ['bipop f20', 'bipop f23', 'bipopa f20']; down 0 []; mean +0.102
+- ppo_ressched_e10: feedback cells 10; event_clock up in 5; mean feedback 0.565 -> beyond restart clock 0.252; explained 55%
+- **C4 ppo_ressched_e10** `event_clock` [ppo_ressched_e10] n=22 cells: up 6 ['bipop f16', 'bipop f18', 'bipop f20', 'bipopa f15', 'bipopa f16', 'bipopa f23']; down 0 []; mean +0.173
+- **C4 ppo_ressched_e10** `feedback_event_det` [ppo_ressched_e10] n=22 cells: up 3 ['bipop f20', 'bipop f23', 'bipopa f20']; down 1 ['bipopa CEC F08']; mean +0.158
 - **C4 ppo_ressched_e10** `partial_in_event_det` [ppo_ressched_e10] n=22 cells: up 4 ['bipop f20', 'bipop f23', 'bipopa f15', 'bipopa f20']; down 0 []; mean +0.178
-- **C4 ppo_ressched_e10** `partial_rs_event_det` [ppo_ressched_e10] n=22 cells: up 5 ['bipop CEC F04', 'bipop f20', 'bipop f23', 'bipopa f15', 'bipopa f20']; down 0 []; mean +0.338
+- **C4 ppo_ressched_e10** `partial_rs_event_det` [ppo_ressched_e10] n=22 cells: up 5 ['bipop CEC F04', 'bipop f20', 'bipop f23', 'bipopa f15', 'bipopa f20']; down 0 []; mean +0.336
 - ppo_g13: feedback cells ['ues13 f16', 'ues13 f23']; mean feedback 1.611 -> beyond event clock 0.152
 
 ## Map: cells with genuine feedback {(15, 'bipop'): [1, 3], (20, 'bipop'): [3, 3], (23, 'bipop'): [3, 3], (20, 'bipopa'): [3, 3]}
