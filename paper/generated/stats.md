@@ -100,3 +100,21 @@
 - ppo_g13: feedback cells ['ues13 f16', 'ues13 f23']; mean feedback 1.611 -> beyond event clock 0.152
 
 ## Map: cells with genuine feedback {(15, 'bipop'): [1, 3], (20, 'bipop'): [3, 3], (23, 'bipop'): [3, 3], (20, 'bipopa'): [3, 3]}
+
+## Revision numbers (2026-11-24; after the restart-clock correction)
+- all 22 BIPOP cells, ppo_res_e10: mean feedback 0.448 -> beyond restart clock 0.151; explained 66.3%
+- all 22 BIPOP cells, ppo_res_lstm: mean feedback 0.329 -> beyond restart clock 0.079; explained 76.1%
+- all 22 BIPOP cells, ppo_ressched_e10: mean feedback 0.331 -> beyond restart clock 0.158; explained 52.2%
+- tolerance 0.05 decades (1.12x): of 130 cell x recipe comparisons, table acceptable 25, policy better 10, unresolved 95 (significantly better yet within tolerance: 0); cells with a table acceptable for some recipe 20, for every recipe 15 of 72
+- tolerance 0.10 decades (1.26x): of 130 cell x recipe comparisons, table acceptable 41, policy better 10, unresolved 79 (significantly better yet within tolerance: 0); cells with a table acceptable for some recipe 31, for every recipe 21 of 72
+- tolerance 0.25 decades (1.78x): of 130 cell x recipe comparisons, table acceptable 62, policy better 10, unresolved 58 (significantly better yet within tolerance: 0); cells with a table acceptable for some recipe 40, for every recipe 36 of 72
+- bipop f23 ppo_ressched_e10 feedback_event_det: mean dR +1.740, dSuccess +0.170; per seed +1.678 [+0.987, +2.361], +1.475 [+0.799, +2.130], +2.067 [+1.312, +2.799]
+- bipop f23 ppo_ressched_e10 vs_bar_det: mean dR +1.771, dSuccess +0.193; per seed +1.835 [+1.102, +2.539], +1.434 [+0.722, +2.130], +2.043 [+1.284, +2.794]
+- bipop f15 ppo_res_e10 feedback_event_det: mean dR +0.579, dSuccess -0.050; per seed +0.890 [+0.096, +1.684], +1.113 [+0.134, +2.079], -0.264 [-1.202, +0.682]
+- bipop f15 ppo_res_e10 vs_bar_det: mean dR -1.018, dSuccess -0.480; per seed -0.779 [-1.376, -0.201], -0.860 [-1.528, -0.204], -1.416 [-2.050, -0.788]
+- bipop f20 ppo_res_e10 feedback_event_det: mean dR +0.350, dSuccess +0.000; per seed +0.337 [+0.271, +0.398], +0.360 [+0.299, +0.419], +0.354 [+0.295, +0.414]
+- bipopa f20 ppo_res_e10 feedback_event_det: mean dR +0.481, dSuccess +0.017; per seed +0.420 [+0.325, +0.517], +0.946 [+0.576, +1.347], +0.078 [-0.219, +0.324]
+- ressched vs its base schedule: cells up 5, down 0; cell means < 0: 8 of 24; lowest -0.307 (bipop CEC F04)
+- constant base = tuner chain t0 ('static'); the budget-matched constant is t0 in 3 of 24 X3 cells
+- runs by band: confirmation 466,080, confirmation_regen 148,800; total 614,880
+- ressched minus res_e10 (same runs, same seed label), 24 cells: mean +0.404; cells up 6, down 0
