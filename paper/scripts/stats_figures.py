@@ -320,7 +320,7 @@ ax.set_xlabel("Discovery credit, R3a $-$ R2 (decades)")
 ax.set_ylabel("Feedback gain, R4 $-$ R3a (decades)")
 ax.legend(frameon=False, loc="upper right")
 fig.tight_layout()
-fig.savefig(FIG / "ladder_split.pdf")
+fig.savefig(FIG / "ladder_split.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 
 # Figure: index clock vs event clock in feedback cells
@@ -354,7 +354,7 @@ for ax, (rec, cells, title) in zip(axes, panels):
 axes[1].legend(frameon=False, loc="lower right", fontsize=6.5)
 axes[-1].set_xlabel("Policy minus replay, mean R (decades)")
 fig.tight_layout()
-fig.savefig(FIG / "clock.pdf")
+fig.savefig(FIG / "clock.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 
 (OUT / "stats.md").write_text("# Numbers cited in sections 5-6 (generated)\n\n" + "\n".join(lines) + "\n")
